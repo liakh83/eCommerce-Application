@@ -19,6 +19,7 @@
 <a name="project-description"><h2>1. Description of the project and its purpose</h2></a>
 This project work was completed as part of the RS School course <a href="https://rs.school/"></a>. A learning project built using React and Vite. This is a single-page application (SPA) that supports user registration, authentication, profile editing, and photo card management. Developed as part of the Yandex Practicum curriculum.
 Project Goals:
+
 <ul>
   <li>Strengthen skills in React and Vite development</li>
   <li>Practice writing clean, typed code using TypeScript</li>
@@ -27,30 +28,28 @@ Project Goals:
   <li>Prepare for teamwork and collaborative coding</li>
  </ul>
 
-
 <h4>Link to layout:
 <a href="https://www.figma.com/design/P4ncEEvb8RZxhm7vaQNhZG/eCommerce-Template---Tech-Store--Community-?node-id=63-1059&t=yW374HW1S2KauAMx-0">https://www.figma.com/design/</a>
 <br>
 <br>
 <a href="https://github.com/internMichael-JS/eCommerce-Application/">Link to project: https://github.com/internMichael-JS/eCommerce-Application/</a></h4>
 
-
 <div align="right">(<a href="#summary">to the table of contents</a>)</div>
 
 <a name="technologies"><h2>2. Technology stack</h2></a>
 <span>
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Icon">
-  <img src="https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white" alt="React Router Icon">
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite Icon">
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript Icon">
-  <img src="https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white" alt="Sass Icon">
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3 Icon">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5 Icon">
-  <img src="https://img.shields.io/badge/ESLint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white" alt="ESLint Icon">
-  <img src="https://img.shields.io/badge/Prettier-F7B93E?style=for-the-badge&logo=prettier&logoColor=black" alt="Prettier Icon">
-  <img src="https://img.shields.io/badge/Stylelint-263238?style=for-the-badge&logo=stylelint&logoColor=white" alt="Stylelint Icon">
-  <img src="https://img.shields.io/badge/Husky-000000?style=for-the-badge&logo=github&logoColor=white" alt="Husky Icon">
-  <img src="https://img.shields.io/badge/dotenv-ECD53F?style=for-the-badge&logo=dotenv&logoColor=black" alt="Dotenv Icon">
+<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Icon">
+<img src="https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white" alt="React Router Icon">
+<img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite Icon">
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript Icon">
+<img src="https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white" alt="Sass Icon">
+<img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3 Icon">
+<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5 Icon">
+<img src="https://img.shields.io/badge/ESLint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white" alt="ESLint Icon">
+<img src="https://img.shields.io/badge/Prettier-F7B93E?style=for-the-badge&logo=prettier&logoColor=black" alt="Prettier Icon">
+<img src="https://img.shields.io/badge/Stylelint-263238?style=for-the-badge&logo=stylelint&logoColor=white" alt="Stylelint Icon">
+<img src="https://img.shields.io/badge/Husky-000000?style=for-the-badge&logo=github&logoColor=white" alt="Husky Icon">
+<img src="https://img.shields.io/badge/dotenv-ECD53F?style=for-the-badge&logo=dotenv&logoColor=black" alt="Dotenv Icon">
 </span>
 
 <div align="right">(<a href="#summary">to the table of contents</a>)</div>
@@ -58,6 +57,7 @@ Project Goals:
 <a name="installation"><h2>3. Installing and running the application in a local repository, operation</h2></a>
 
 <a name="scripts"><h3>Available Scripts</h3></a>
+
 <ul>
   <li>
     <code>npm run dev</code> – Starts the development server using Vite.
@@ -94,6 +94,7 @@ Project Goals:
 <div align="right">(<a href="#summary">to the table of contents</a>)</div>
 
 <a name="setup"><h3>Setup & Run Locally</h3></a>
+
 <ol>
   <li>
     <strong>Clone the repository:</strong>
@@ -125,6 +126,7 @@ Project Goals:
 <div align="right">(<a href="#summary">to the table of contents</a>)</div>
 
 <a name="api"><h3>Getting API client data</h3></a>
+
 <ul>
   <li>Subscribe to Composable Commerce.</li>
   <li>In the Merchant Center, click Settings &gt; Developer settings.</li>
@@ -141,8 +143,3 @@ Project Goals:
 </ul>
 
 <div align="right">(<a href="#summary">to the table of contents</a>)</div>
-
-
-
-
-

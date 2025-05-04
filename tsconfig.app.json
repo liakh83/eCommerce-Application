@@ -16,9 +16,9 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
-     /* Emit */
-     "esModuleInterop": true,
-     "forceConsistentCasingInFileNames": true,
+    /* Emit */
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
 
     /* Linting */
     "strict": true,
@@ -35,11 +35,11 @@
     "noImplicitThis": true,
     "alwaysStrict": true,
 
-     /* Aliases */
-     "baseUrl": "./",
-     "paths": {
-       "@/*": ["src/*"]
-     }
+    /* Aliases */
+    "baseUrl": "./",
+    "paths": {
+      "@/*": ["src/*"]
+    }
   },
   "include": ["src"]
 }
