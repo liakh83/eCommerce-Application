@@ -1,0 +1,10 @@
+.form{
+    display: flex;
+    flex-direction: column;
+}
+.email, .first-name, .last-name, .password{
+    width: 565px !important;
+}
+#email, #first-name, #last-name, #password{
+    height: 20px;
+}

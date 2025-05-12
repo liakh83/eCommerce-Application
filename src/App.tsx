@@ -1,14 +1,12 @@
 import './App.scss';
+import RegistrationForm from './registration/registration';
+
 
 const App = () => {
   return (
-    <div className="App">
-      <header className="header"></header>
-      <nav className="nav"></nav>
-      <div className="content"></div>
-      <footer className="footer"></footer>
-    </div>
+    <RegistrationForm />
   );
 };
 
 export default App;
+
