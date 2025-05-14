@@ -1,6 +1,7 @@
 import './App.scss';
 import Footer from './Footer/Footer.tsx';
 import Header from './Header/Header.tsx';
+import LoginPage from '@pages/LoginPage';
 
 const App = () => {
   return (

@@ -1,5 +1,13 @@
-* {
-  box-sizing: border-box;
+.app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.content {
+  display: flex;
+  align-items: center;
 }
 
 .app {

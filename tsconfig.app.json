@@ -38,6 +38,12 @@
     /* Aliases */
     "baseUrl": "./",
     "paths": {
+      "@assets/*": ["src/assets/*"],
+      "@components/*": ["src/components/*"],
+      "@hooks/*": ["src/hooks/*"],
+      "@utils/*": ["src/utils/*"],
+      "@pages/*": ["src/pages/*"],
+      "@UI/*": ["src/UI/*"],
       "@/*": ["src/*"]
     }
   },
