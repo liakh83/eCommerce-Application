@@ -1,15 +1,19 @@
-import './App.scss';
-import LoginPage from '@pages/LoginPage';
+import '@/App.scss';
+import Footer from '@/components/Footer/Footer.tsx';
+import Header from '@/components/Header/Header.tsx';
 
+//import LoginPage from '@pages/LoginPage';
 const App = () => {
   return (
     <div className="app">
-      <header className="header"></header>
+      <header className="header">
+        <Header />
+      </header>
       <nav className="nav"></nav>
-      <div className="content">
-        <LoginPage />
-      </div>
-      <footer className="footer"></footer>
+      <div className="content"></div>
+      <footer className="footer">
+        <Footer />
+      </footer>
     </div>
   );
 };
