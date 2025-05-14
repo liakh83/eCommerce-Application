@@ -1,7 +1,7 @@
 import { Box, Typography, IconButton, Link } from '@mui/material';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import InstagramIcon from '@mui/icons-material/Instagram';
-import { styles } from './blackPartComponents.styles';
+import { styles } from '@/components/Header/blackPartComponents/blackPartComponents.styles';
 
 export default function Contacts() {
   return (

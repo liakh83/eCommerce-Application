@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
 import { IconButton, Badge, Box } from '@mui/material';
-import { styles } from './Header.styles.ts';
+import { styles } from '@/components/Header/Header.styles.ts';
 import SearchIcon from '@mui/icons-material/Search';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import Avatars from './whitePartComponents/Avatar.tsx';
-import NavigationButtons from './whitePartComponents/NavButtons.tsx';
-import WorkingHours from './blackPartComponents/WorkingHours.tsx';
-import AdressPanel from './blackPartComponents/AdressPanel.tsx';
-import Contacts from './blackPartComponents/Contacts.tsx';
+import Avatars from '@/components/Header/whitePartComponents/Avatar.tsx';
+import NavigationButtons from '@/components/Header/whitePartComponents/NavButtons.tsx';
+import WorkingHours from '@/components/Header/blackPartComponents/WorkingHours.tsx';
+import AdressPanel from '@/components/Header/blackPartComponents/AdressPanel.tsx';
+import Contacts from '@/components/Header/blackPartComponents/Contacts.tsx';
 import { useMediaQuery } from '@mui/material';
 
 const Header = () => {

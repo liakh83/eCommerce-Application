@@ -1,7 +1,7 @@
 import { Box, Typography, IconButton, Menu, MenuItem } from '@mui/material';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import React from 'react';
-import { styles } from './blackPartComponents.styles';
+import { styles } from '@/components/Header/blackPartComponents/blackPartComponents.styles';
 
 const WorkingHours = () => {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);

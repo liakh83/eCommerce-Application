@@ -1,5 +1,5 @@
 import { Box, Typography, Link } from '@mui/material';
-import { styles } from './blackPartComponents.styles';
+import { styles } from '@/components/Header/blackPartComponents/blackPartComponents.styles';
 
 export default function AdressPanel() {
   return (

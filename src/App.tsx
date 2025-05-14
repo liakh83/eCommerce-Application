@@ -1,6 +1,6 @@
-import './App.scss';
-import Footer from './Footer/Footer.tsx';
-import Header from './Header/Header.tsx';
+import '@/App.scss';
+import Footer from '@/components/Footer/Footer.tsx';
+import Header from '@/components/Header/Header.tsx';
 
 const App = () => {
   return (
