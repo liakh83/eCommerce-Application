@@ -1,12 +1,18 @@
 import './App.scss';
+import Footer from './Footer/Footer.tsx';
+import Header from './Header/Header.tsx';
 
 const App = () => {
   return (
-    <div className="App">
-      <header className="header"></header>
+    <div className="app">
+      <header className="header">
+        <Header />
+      </header>
       <nav className="nav"></nav>
       <div className="content"></div>
-      <footer className="footer"></footer>
+      <footer className="footer">
+        <Footer />
+      </footer>
     </div>
   );
 };

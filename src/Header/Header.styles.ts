@@ -1,0 +1,60 @@
+export const styles = {
+  container: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  blackPart: {
+    height: '44px',
+    width: '100%',
+    background: '#020202',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    color: '#fff',
+    padding: '10px',
+  },
+  blackPartContainer: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '1398px',
+  },
+  whitePart: {
+    height: '92px',
+    background: '#fff',
+    width: '100%',
+    maxWidth: '1398px',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: '10px',
+  },
+  imgAvatar: {
+    width: 36,
+    height: 36,
+    backgroundColor: '#add8e6',
+  },
+  imgLogo: {
+    width: 33,
+    height: 32,
+    display: { md: 'block', sm: 'none', xs: 'none' },
+  },
+  navButtons: {
+    backgroundColor: '#fff',
+    color: '#000',
+    fontWeight: 600,
+    fontSize: '14px',
+    textAlign: { md: 'center', sm: 'start', xs: 'start' },
+    boxShadow: 'none',
+    '&:hover': {
+      backgroundColor: '#f5f5f5',
+    },
+  },
+  usersButtons: {
+    display: 'flex',
+    minWidth: '12%',
+    justifyContent: 'space-between',
+  },
+};
