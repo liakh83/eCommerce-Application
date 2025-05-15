@@ -45,6 +45,7 @@ const api = createApi({
           firstName: userInf.firstName,
           lastName: userInf.lastName,
           password: userInf.password,
+          dateOfBirth:userInf.dateOfBirth,
         }),
       }),
     }),
