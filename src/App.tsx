@@ -1,8 +1,8 @@
 import '@/App.scss';
 import Footer from '@/components/Footer/Footer.tsx';
 import Header from '@/components/Header/Header.tsx';
+import AppRouter from '@/routers/AppRouter.tsx';
 
-//import LoginPage from '@pages/LoginPage';
 const App = () => {
   return (
     <div className="app">
@@ -10,7 +10,9 @@ const App = () => {
         <Header />
       </header>
       <nav className="nav"></nav>
-      <div className="content"></div>
+      <div className="content">
+        <AppRouter />
+      </div>
       <footer className="footer">
         <Footer />
       </footer>
