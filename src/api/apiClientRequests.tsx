@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { SignUpUser } from './apiInterfaces';
+import { SignUpUser } from '@interfaces/apiInterfaces';
 
 const api = createApi({
   reducerPath: 'api',
@@ -45,6 +45,7 @@ const api = createApi({
           firstName: userInf.firstName,
           lastName: userInf.lastName,
           password: userInf.password,
+          dateOfBirth:userInf.dateOfBirth,
         }),
       }),
     }),
