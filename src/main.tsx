@@ -3,6 +3,8 @@ import ReactDOM from 'react-dom/client';
 import '@/index.scss';
 import App from '@/App';
 import { BrowserRouter } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import { store } from './services/store';
 
 const container = document.getElementById('root');
 
@@ -16,7 +18,9 @@ export const renderTree = () => {
   root.render(
     <React.StrictMode>
       <BrowserRouter>
-        <App />
+        <Provider store={store}>
+          <App />
+        </Provider>
       </BrowserRouter>
     </React.StrictMode>,
   );
