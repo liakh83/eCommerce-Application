@@ -8,7 +8,7 @@ const AppRouter = () => {
       <Route path="/Catalog" element={<LoginForm />} />
       <Route path="/About_us" element={<LoginForm />} />
       <Route path="/Login" element={<LoginForm />} />
-      <Route path="/Registers" element={<LoginForm />} />
+      <Route path="/Registers" element={<RegistrationPage />} />
     </Routes>
   );
 };
