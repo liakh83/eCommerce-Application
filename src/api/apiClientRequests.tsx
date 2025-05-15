@@ -1,6 +1,5 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { SignUpUser } from './apiInterfaces';
-
+import { SignUpUser } from '@interfaces/apiInterfaces';
 
 const api = createApi({
   reducerPath: 'api',
@@ -20,7 +19,7 @@ const api = createApi({
       }),
     }),
     loginUser: builder.mutation({
-      query: (userInf:SignUpUser) => ({
+      query: (userInf: SignUpUser) => ({
         url: `${process.env.CTP_API_URL}/${process.env.CTP_PROJECT_KEY}/me/login`,
         method: 'POST',
         headers: {
@@ -34,7 +33,7 @@ const api = createApi({
       }),
     }),
     signUpUser: builder.mutation({
-      query: (userInf:SignUpUser) => ({
+      query: (userInf: SignUpUser) => ({
         url: `${process.env.CTP_API_URL}/${process.env.CTP_PROJECT_KEY}/me/signup`,
         method: 'POST',
         headers: {

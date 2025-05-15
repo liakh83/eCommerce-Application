@@ -13,7 +13,7 @@
     "stylelint": "stylelint '**/*.{css,scss}'",
     "stylelint:fix": "stylelint '**/*.{css,scss}' --fix",
     "preview": "vite preview",
-    "prepare": "husky && husky install",
+    "prepare": "husky || true",
     "test": "vitest",
     "precommit": "lint-staged"
   },
@@ -34,6 +34,7 @@
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
     "@hookform/resolvers": "^5.0.1",
+    "@mui/icons-material": "^7.1.0",
     "@mui/material": "^7.1.0",
     "@reduxjs/toolkit": "^2.8.0",
     "dotenv": "^16.5.0",
