@@ -2,7 +2,6 @@ import '@/App.scss';
 import Footer from '@/components/Footer/Footer.tsx';
 import Header from '@/components/Header/Header.tsx';
 
-//import LoginPage from '@pages/LoginPage';
 const App = () => {
   return (
     <div className="app">
