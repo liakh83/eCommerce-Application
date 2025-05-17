@@ -15,14 +15,7 @@ import { Link } from 'react-router-dom';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { styles } from '../Header.styles.ts';
-
-const navItems = [
-  { label: 'Main', path: '/' },
-  { label: 'Catalog', path: '/Catalog' },
-  { label: 'About us', path: '/About_us' },
-  { label: 'Login', path: '/Login' },
-  { label: 'Register', path: '/Registers' },
-];
+import { navItems } from '@/constants/navItems.ts';
 
 const NavigationButtons = () => {
   const theme = useTheme();
