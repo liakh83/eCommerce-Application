@@ -1,4 +1,4 @@
-import '@/App.scss';
+import '@/App.css';
 import Footer from '@/components/Footer/Footer.tsx';
 import Header from '@/components/Header/Header.tsx';
 import AppRouter from '@/routers/AppRouter.tsx';
@@ -21,4 +21,3 @@ const App = () => {
 };
 
 export default App;
-

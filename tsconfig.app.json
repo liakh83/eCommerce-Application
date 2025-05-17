@@ -46,8 +46,8 @@
       "@utils/*": ["src/utils/*"],
       "@pages/*": ["src/pages/*"],
       "@UI/*": ["src/UI/*"],
-      "@interfaces/*": ["src/interfaces/*"],
-      "@services/*": ["src/services/*"]
+      "@interfaces/*":  ["src/utils/interfaces/*"],
+      "@redux/*":  ["src/redux/*"],
     }
   },
   "include": ["src"]

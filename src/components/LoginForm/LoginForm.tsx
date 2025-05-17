@@ -6,11 +6,12 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { LoginFormData, loginSchema } from '@utils/loginSchema';
-import { useGetTokenMutation, useLoginUserMutation } from '@api/apiClientRequests';
+import { useLoginTokensMutation } from '@api/getLoginTokensApi';
+import { useLoginUserMutation } from '@api/loginUserApi';
 
 const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const [getToken] = useGetTokenMutation();
+  const [getloginTokens] = useLoginTokensMutation();
   const [loginUser] = useLoginUserMutation();
 
   const {
@@ -26,20 +27,17 @@ const LoginForm = () => {
 
   const onSubmit = async (data: LoginFormData) => {
     try {
-      const tokenResponse = await getToken(null).unwrap();
-      const token = tokenResponse.access_token;
-
-      if (!token) {
-        throw new Error('Token not received');
-      }
-
-      const loginResponse = await loginUser({
+      const loginTokens = await getloginTokens({
         email: data.email,
         password: data.password,
-        token: token,
       }).unwrap();
 
-      void loginResponse;
+      const customer = await loginUser({
+        email: data.email,
+        password: data.password,
+        token: loginTokens.access_token,
+      }).unwrap();
+      void customer;
     } catch (error) {
       void error;
     }

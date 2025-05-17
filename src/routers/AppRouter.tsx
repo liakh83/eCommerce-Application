@@ -1,5 +1,6 @@
-import LoginForm from '@components/LoginForm/LoginForm';
+import LoginForm from '@components/LoginForm';
 import { Routes, Route } from 'react-router-dom';
+import RegistrationPage from '@pages/RegistrationPage';
 
 const AppRouter = () => {
   return (

@@ -25,7 +25,7 @@ const Header = () => {
       <Box sx={styles.whitePart}>
         {!isBelow750 && (
           <Link to="/">
-            <Box component="img" src="../../public/logo.png" alt="logo" sx={styles.imgLogo} />
+            <Box component="img" src="/logo.png" alt="logo" sx={styles.imgLogo} />
           </Link>
         )}
         <Box>

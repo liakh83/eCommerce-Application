@@ -5,9 +5,8 @@ const RegistrationForm = lazy(() => import('@components/RegistrationForm'));
 
 const RegistrationPage = () => (
   <Box>
-      <RegistrationForm />
+    <RegistrationForm />
   </Box>
 );
 
 export default RegistrationPage;
-

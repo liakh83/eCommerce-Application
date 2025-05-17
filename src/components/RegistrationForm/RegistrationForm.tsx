@@ -21,7 +21,9 @@ import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import { useState } from 'react';
 import { registrationSchema } from '@utils/registrationSchema';
 import { styles } from '@components/RegistrationForm/Registration.style';
-import { useGetTokenMutation, useLoginUserMutation, useSignUpUserMutation } from '@/api/apiClientRequests';
+import { useGetTokenMutation } from '@api/getTokenApi';
+import { useSignUpUserMutation } from '@api/singUpUserApi';
+import { SignUpUser } from '@interfaces/apiInterfaces';
 
 const currencies = [{ value: 'USA' }, { value: 'Canada' }];
 
@@ -44,7 +46,6 @@ const RegistrationForm = () => {
   };
 
   const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    console.log(event.target.checked);
     setIsShippingAddress(event.target.checked);
     if (event.target.checked) {
       setBillingPostalCode(shippingPostalCode);
@@ -60,7 +61,6 @@ const RegistrationForm = () => {
       setValue('billingAddressPostalCode', '');
       setValue('billingAddressStreet', '');
       register('billingAddressPostalCode').onChange(event);
-     
     }
   };
 
@@ -75,7 +75,7 @@ const RegistrationForm = () => {
     resolver: zodResolver(registrationSchema),
     mode: 'onChange',
   });
-  let a = watch('billingAddressCountry');
+  const a = watch('billingAddressCountry');
   React.useEffect(() => {
     if (isShippingAddress) {
       setValue('billingAddressCity', shippingCity);
@@ -83,46 +83,35 @@ const RegistrationForm = () => {
       setValue('billingAddressPostalCode', shippingPostalCode);
       setValue('billingAddressStreet', shippingStreet);
     }
-
-    console.log('lllll', a);
   }, [isShippingAddress, setValue, shippingCity, shippingCountry, shippingPostalCode, shippingStreet, a]);
 
-   const [getToken] = useGetTokenMutation();
-    
-const [signUpUser] = useSignUpUserMutation();
-  const onSubmit = (data: any) => {
-    console.log(data);
-   
-  const handleSignup = async () => {
-    try {
-      const tokenResponse = await getToken(null).unwrap();
-      const token = tokenResponse.access_token;
-      console.log(token);
-      const userInf = {
-        email: data.email,
-        firstName: data.firstName,
-        lastName: data.lastName,
-        password: data.password,
-        dateOfBirth:data.dateOfBirth,
-        token: token,
-      };
-      const loginResponse = await signUpUser(userInf).unwrap();
-      console.log(loginResponse);
-    } catch (error) {
-      console.error('Error:', error);
-    }
-  };
-  handleSignup()
+  const [getToken] = useGetTokenMutation();
+
+  const [signUpUser] = useSignUpUserMutation();
+  const onSubmit = (data: SignUpUser) => {
+    const handleSignup = async () => {
+      try {
+        const tokenResponse = await getToken(null).unwrap();
+        const token = tokenResponse.access_token;
+        const userInf = {
+          email: data.email,
+          firstName: data.firstName,
+          lastName: data.lastName,
+          password: data.password,
+          dateOfBirth: data.dateOfBirth,
+          token: token,
+        };
+        const loginResponse = await signUpUser(userInf).unwrap();
+        void loginResponse;
+      } catch (error) {
+        void error;
+      }
+    };
+    handleSignup();
   };
 
   return (
-    <Box
-      component="form"
-      sx={styles.formContainer}
-      noValidate
-      autoComplete="off"
-      onSubmit={handleSubmit(onSubmit)}
-    >
+    <Box component="form" sx={styles.formContainer} noValidate autoComplete="off" onSubmit={handleSubmit(onSubmit)}>
       <Typography variant="h4" component="h2" sx={styles.header}>
         Registration
       </Typography>

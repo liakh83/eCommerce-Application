@@ -1,10 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import '@/index.scss';
+import '@/index.css';
 import App from '@/App';
 import { BrowserRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
-import { store } from './services/store';
+import { store } from '@redux/store';
 
 const container = document.getElementById('root');
 
