@@ -1,7 +1,7 @@
 import '@/App.scss';
 import Footer from '@/components/Footer/Footer.tsx';
 import Header from '@/components/Header/Header.tsx';
-import AppRouter from '@/routers/AppRouter.tsx';
+import { Outlet } from 'react-router-dom';
 
 const App = () => {
   return (
@@ -11,7 +11,7 @@ const App = () => {
       </header>
       <nav className="nav"></nav>
       <div className="content">
-        <AppRouter />
+        <Outlet />
       </div>
       <footer className="footer">
         <Footer />
