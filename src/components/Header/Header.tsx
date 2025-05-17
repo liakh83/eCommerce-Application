@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { IconButton, Badge, Box } from '@mui/material';
 import { styles } from '@/components/Header/Header.styles.ts';
 import SearchIcon from '@mui/icons-material/Search';
@@ -8,26 +8,22 @@ import NavigationButtons from '@/components/Header/whitePartComponents/NavButton
 import WorkingHours from '@/components/Header/blackPartComponents/WorkingHours.tsx';
 import AdressPanel from '@/components/Header/blackPartComponents/AdressPanel.tsx';
 import Contacts from '@/components/Header/blackPartComponents/Contacts.tsx';
-import { useMediaQuery } from '@mui/material';
 
 const Header = () => {
-  const isBelow750 = useMediaQuery('(max-width:750px)');
   return (
     <Box sx={styles.container}>
       <Box sx={styles.blackPart}>
         <Box sx={styles.blackPartContainer}>
           <WorkingHours />
-          {!isBelow750 && <AdressPanel />}
+          <AdressPanel />
           <Contacts />
         </Box>
       </Box>
 
       <Box sx={styles.whitePart}>
-        {!isBelow750 && (
-          <Link to="/">
-            <Box component="img" src="../../public/logo.png" alt="logo" sx={styles.imgLogo} />
-          </Link>
-        )}
+        <Box component={NavLink} to="/" sx={styles.imgLogoLink}>
+          <Box component="img" src="../../public/logo.png" alt="logo" sx={styles.imgLogo} />
+        </Box>
         <Box>
           <NavigationButtons />
         </Box>
@@ -35,13 +31,13 @@ const Header = () => {
           <IconButton>
             <SearchIcon />
           </IconButton>
-          <Link to="/Card">
+          <NavLink to="/Card">
             <IconButton>
               <Badge badgeContent={4} color="primary">
                 <ShoppingCartIcon />
               </Badge>
             </IconButton>
-          </Link>
+          </NavLink>
           <Avatars />
         </Box>
       </Box>

@@ -22,9 +22,7 @@ const ItemAndLetter = () => {
             sx: styles.input,
           }}
           InputLabelProps={{
-            sx: {
-              color: '#fff',
-            },
+            sx: styles.white,
           }}
         />
         <Button variant="contained" sx={styles.inputButton}>

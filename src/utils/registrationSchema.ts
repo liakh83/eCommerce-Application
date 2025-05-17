@@ -49,7 +49,7 @@ export const registrationSchema = z
     billingAddressPostalCode: z.string(),
     billingAddressCountry: z.string(),
     isShippingAddressDefault: z.boolean(),
-    isBillingAddressDefault: z.boolean()
+    isBillingAddressDefault: z.boolean(),
   })
   .superRefine((data, ctx) => {
     if (data.shippingAddressCountry === 'USA') {

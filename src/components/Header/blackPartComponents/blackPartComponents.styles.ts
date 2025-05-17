@@ -15,7 +15,7 @@ export const styles = {
   icons: {
     display: 'flex',
   },
-  icon: {
+  white: {
     color: 'white',
   },
   whiteText: {
@@ -26,7 +26,7 @@ export const styles = {
   },
   adressContainer: {
     color: 'white',
-    display: 'flex',
+    display: { md: 'flex', sm: 'flex', xs: 'none' },
     justifyContent: 'center',
   },
   greyText: {

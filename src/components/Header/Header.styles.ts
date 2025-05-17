@@ -37,7 +37,10 @@ export const styles = {
   imgLogo: {
     width: 33,
     height: 32,
-    display: { md: 'block', sm: 'none', xs: 'none' },
+    display: { md: 'block', sm: 'block', xs: 'none' },
+  },
+  imgLogoLink: {
+    display: { md: 'block', sm: 'block', xs: 'none' },
   },
   navButtons: {
     backgroundColor: '#fff',

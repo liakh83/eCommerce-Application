@@ -15,12 +15,12 @@ export default function Contacts() {
 
       <Box sx={styles.icons}>
         <Link href="https://facebook.com" target="_blank" rel="noopener">
-          <IconButton sx={styles.icon}>
+          <IconButton sx={styles.white}>
             <FacebookIcon />
           </IconButton>
         </Link>
         <Link href="https://instagram.com" target="_blank" rel="noopener">
-          <IconButton sx={styles.icon}>
+          <IconButton sx={styles.white}>
             <InstagramIcon />
           </IconButton>
         </Link>
