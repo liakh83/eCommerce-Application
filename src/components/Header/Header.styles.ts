@@ -58,4 +58,23 @@ export const styles = {
     minWidth: '12%',
     justifyContent: 'space-between',
   },
+  burgerMenu: {
+    display: { md: 'none', sm: 'none', xs: 'block' },
+  },
+  boxMenu: {
+    width: '80vw',
+    maxWidth: 300,
+    padding: 2,
+  },
+  slideMenu: {
+    borderBottom: '1px solid #ccc',
+    textAlign: 'left',
+  },
+  textButtonSlideMenu: {
+    fontSize: '1.1rem',
+    fontWeight: 500,
+  },
+  rowMenu: {
+    display: { md: 'block', sm: 'block', xs: 'none' },
+  },
 };
