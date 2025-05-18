@@ -50,8 +50,13 @@ export const styles = {
     textAlign: { md: 'center', sm: 'start', xs: 'start' },
     boxShadow: 'none',
     '&:hover': {
-      backgroundColor: '#f5f5f5',
+      backgroundColor: '#D3D3D3',
     },
+  },
+  activeButton: {
+    backgroundColor: '#DCDCDC',
+    textDecoration: 'underline',
+    pointerEvents: 'none',
   },
   usersButtons: {
     display: 'flex',
