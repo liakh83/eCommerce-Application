@@ -72,7 +72,6 @@ export const registrationSchema = z
   })
   .superRefine((data, ctx) => {
     if (data.billingAddressCountry !== 'USA') {
-      console.log('1', data.billingAddressCountry);
       if (!/^[A-Za-z]\d[A-Za-z] \d[A-Za-z]\d$/.test(data.billingAddressPostalCode)) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
@@ -81,8 +80,6 @@ export const registrationSchema = z
         });
       }
     } else {
-      console.log('2', data.billingAddressCountry);
-
       if (!/^\d{5}$/.test(data.billingAddressPostalCode)) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,

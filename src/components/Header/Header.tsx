@@ -24,6 +24,7 @@ const Header = () => {
         <Box component={NavLink} to="/" sx={styles.imgLogoLink}>
           <Box component="img" src="/logo.png" alt="logo" sx={styles.imgLogo} />
         </Box>
+
         <Box>
           <NavigationButtons />
         </Box>
