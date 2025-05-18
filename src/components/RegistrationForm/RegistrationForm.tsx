@@ -102,6 +102,7 @@ const RegistrationForm = () => {
           token: token,
         };
         const loginResponse = await signUpUser(userInf).unwrap();
+
         void loginResponse;
       } catch (error) {
         void error;

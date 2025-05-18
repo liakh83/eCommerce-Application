@@ -37,7 +37,10 @@ export const styles = {
   imgLogo: {
     width: 33,
     height: 32,
-    display: { md: 'block', sm: 'none', xs: 'none' },
+    display: { md: 'block', sm: 'block', xs: 'none' },
+  },
+  imgLogoLink: {
+    display: { md: 'block', sm: 'block', xs: 'none' },
   },
   navButtons: {
     backgroundColor: '#fff',
@@ -54,5 +57,24 @@ export const styles = {
     display: 'flex',
     minWidth: '12%',
     justifyContent: 'space-between',
+  },
+  burgerMenu: {
+    display: { md: 'none', sm: 'none', xs: 'block' },
+  },
+  boxMenu: {
+    width: '80vw',
+    maxWidth: 300,
+    padding: 2,
+  },
+  slideMenu: {
+    borderBottom: '1px solid #ccc',
+    textAlign: 'left',
+  },
+  textButtonSlideMenu: {
+    fontSize: '1.1rem',
+    fontWeight: 500,
+  },
+  rowMenu: {
+    display: { md: 'block', sm: 'block', xs: 'none' },
   },
 };

@@ -1,10 +1,10 @@
 import { Box, Typography, IconButton, Menu, MenuItem } from '@mui/material';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import React from 'react';
+import { useState } from 'react';
 import { styles } from '@/components/Header/blackPartComponents/blackPartComponents.styles';
 
 const WorkingHours = () => {
-  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
 
   const handleClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -19,7 +19,7 @@ const WorkingHours = () => {
     <Box sx={styles.workingHoursContainer}>
       <Typography sx={styles.greyText}>Mon–Thu:</Typography>
       <Typography sx={styles.whiteText}>9:00 AM – 5:30 PM</Typography>
-      <IconButton onClick={handleClick} sx={{ color: 'white' }}>
+      <IconButton onClick={handleClick} sx={styles.white}>
         <ArrowDropDownIcon />
       </IconButton>
 

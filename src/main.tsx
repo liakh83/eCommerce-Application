@@ -1,29 +1,20 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import '@/index.css';
-import App from '@/App';
-import { BrowserRouter } from 'react-router-dom';
+import { RouterProvider } from 'react-router-dom';
 import { Provider } from 'react-redux';
-import { store } from '@redux/store';
-
+import { store } from './services/store';
+import { AppRouter } from './routers/AppRouter';
+        
 const container = document.getElementById('root');
 
 if (!container) {
   throw new Error('Root container not found');
 }
 
-const root = ReactDOM.createRoot(container);
-
-export const renderTree = () => {
-  root.render(
-    <React.StrictMode>
-      <BrowserRouter>
-        <Provider store={store}>
-          <App />
-        </Provider>
-      </BrowserRouter>
-    </React.StrictMode>,
-  );
-};
-
-renderTree();
+ReactDOM.createRoot(container).render(
+  <React.StrictMode>
+    <Provider store={store}>
+      <RouterProvider router={AppRouter} />
+    </Provider>
+  </React.StrictMode>,
+);

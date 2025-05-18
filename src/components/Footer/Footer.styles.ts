@@ -14,7 +14,7 @@ export const styles = {
     flexWrap: 'wrap',
     color: '#fff',
   },
-  icons: {
+  white: {
     color: '#fff',
   },
   yearFooter: {
@@ -75,6 +75,7 @@ export const styles = {
     },
     width: { xs: '100%', sm: '391px' },
   },
+
   inputButton: {
     backgroundColor: '#1976d2',
     textTransform: 'none',
