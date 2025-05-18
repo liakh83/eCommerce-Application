@@ -1,4 +1,4 @@
-import { Box, TextField, Button, Typography, Link, IconButton, InputAdornment } from '@mui/material';
+import { Box, TextField, Button, Typography, Link, IconButton, InputAdornment, Snackbar, Alert } from '@mui/material';
 import { styles } from '@components/LoginForm/Login.styles';
 import { Link as RouterLink } from 'react-router-dom';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
@@ -11,7 +11,10 @@ import { useLoginUserMutation } from '@api/loginUserApi';
 
 const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const [getloginTokens] = useLoginTokensMutation();
+  const [openSnackbar, setOpenSnackbar] = useState(false);
+  const [messageSnackbar, setMessageSnackbar] = useState('');
+
+  const [getLoginTokens] = useLoginTokensMutation();
   const [loginUser] = useLoginUserMutation();
 
   const {
@@ -24,10 +27,11 @@ const LoginForm = () => {
   });
 
   const handleTogglePassword = () => setShowPassword((prev) => !prev);
+  const handleCloseSnackbar = () => setOpenSnackbar(false);
 
   const onSubmit = async (data: LoginFormData) => {
     try {
-      const loginTokens = await getloginTokens({
+      const loginTokens = await getLoginTokens({
         email: data.email,
         password: data.password,
       }).unwrap();
@@ -39,7 +43,8 @@ const LoginForm = () => {
       }).unwrap();
       void customer;
     } catch (error) {
-      void error;
+      setMessageSnackbar(error.data.message);
+      setOpenSnackbar(true);
     }
   };
 
@@ -60,7 +65,7 @@ const LoginForm = () => {
         {...register('email')}
         error={!!errors.email}
         helperText={errors.email?.message}
-      ></TextField>
+      />
       <TextField
         label="Password"
         required
@@ -82,7 +87,7 @@ const LoginForm = () => {
             ),
           },
         }}
-      ></TextField>
+      />
       <Button type="submit" variant="contained" disabled={!isValid}>
         Sign in
       </Button>
@@ -90,8 +95,18 @@ const LoginForm = () => {
         Don’t have an account?
       </Typography>
       <Link component={RouterLink} to="/signUp" sx={styles.linkSignUp}>
-        Create account
+        Registration
       </Link>
+      <Snackbar
+        open={openSnackbar}
+        autoHideDuration={5000}
+        onClose={handleCloseSnackbar}
+        anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
+      >
+        <Alert onClose={handleCloseSnackbar} severity="error">
+          {messageSnackbar + 'Please try again or registration.'}
+        </Alert>
+      </Snackbar>
     </Box>
   );
 };
