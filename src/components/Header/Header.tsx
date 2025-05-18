@@ -22,7 +22,7 @@ const Header = () => {
 
       <Box sx={styles.whitePart}>
         <Box component={NavLink} to="/" sx={styles.imgLogoLink}>
-          <Box component="img" src="../../public/logo.png" alt="logo" sx={styles.imgLogo} />
+          <Box component="img" src="/logo.png" alt="logo" sx={styles.imgLogo} />
         </Box>
         <Box>
           <NavigationButtons />
