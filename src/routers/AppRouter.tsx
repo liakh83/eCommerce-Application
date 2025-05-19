@@ -24,7 +24,7 @@ export const AppRouter = createBrowserRouter([
           </RequireLogin>
         ),
       },
-      { path: 'register', element: <RegistrationPage /> },
+      { path: 'registers', element: <RegistrationPage /> },
       { path: '*', element: <Error404 /> },
     ],
   },

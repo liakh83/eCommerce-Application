@@ -389,7 +389,7 @@ const RegistrationForm = () => {
       <Typography component="h3" sx={styles.titleRegular}>
         Already have an account?
       </Typography>
-      <Link component={RouterLink} to="/Login" sx={styles.linkSignIn}>
+      <Link component={RouterLink} to="/login" sx={styles.linkSignIn}>
         Sign In
       </Link>
       <Snackbar

@@ -104,7 +104,7 @@ const LoginForm = () => {
       <Typography component="h3" sx={styles.titleRegular}>
         Don’t have an account?
       </Typography>
-      <Link component={RouterLink} to="/signUp" sx={styles.linkSignUp}>
+      <Link component={RouterLink} to="/registers" sx={styles.linkSignUp}>
         Registration
       </Link>
       <Snackbar

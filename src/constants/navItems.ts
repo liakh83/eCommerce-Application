@@ -3,5 +3,5 @@ export const navItems = [
   { label: 'Catalog', path: '/catalog' },
   { label: 'About us', path: '/about_us' },
   { label: 'Login', path: '/login' },
-  { label: 'Register', path: '/register' },
+  { label: 'Register', path: '/registers' },
 ];
