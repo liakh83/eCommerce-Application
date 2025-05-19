@@ -89,3 +89,5 @@ export const registrationSchema = z
       }
     }
   });
+
+export type RegistrationFormData = z.infer<typeof registrationSchema>;

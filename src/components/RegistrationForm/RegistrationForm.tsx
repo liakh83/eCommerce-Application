@@ -13,56 +13,52 @@ import {
   FormControlLabel,
   Checkbox,
   Typography,
+  Link,
+  Snackbar,
+  Alert,
 } from '@mui/material';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import { useState } from 'react';
-import { registrationSchema } from '@utils/registrationSchema';
+import { Link as RouterLink } from 'react-router-dom';
+import { RegistrationFormData, registrationSchema } from '@utils/registrationSchema';
 import { styles } from '@components/RegistrationForm/Registration.style';
-import { useGetTokenMutation } from '@api/getTokenApi';
-import { useSignUpUserMutation } from '@api/singUpUserApi';
-import { SignUpUser } from '@interfaces/apiInterfaces';
+import { useNavigate } from 'react-router-dom';
+import { useGetTokenMutation } from '@/api/getTokenApi';
+import { useSignUpUserMutation } from '@/api/singUpUserApi';
+import { ErrorMessage } from '@/utils/interfaces/errorMessageInterfaces';
 
 const currencies = [{ value: 'USA' }, { value: 'Canada' }];
 
+const defaultValues: RegistrationFormData = {
+  email: '',
+  firstName: '',
+  lastName: '',
+  password: '',
+  dateOfBirth: '',
+  shippingAddressStreet: '',
+  shippingAddressCity: '',
+  shippingAddressPostalCode: '',
+  shippingAddressCountry: 'USA',
+  billingAddressStreet: '',
+  billingAddressCity: '',
+  billingAddressPostalCode: '',
+  billingAddressCountry: 'USA',
+  isShippingAddressDefault: false,
+  isBillingAddressDefault: false,
+};
+
 const RegistrationForm = () => {
-  const [showPassword, setShowPassword] = React.useState(false);
+  const [open, setOpen] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [isShippingAddress, setIsShippingAddress] = useState(false);
-
-  const [shippingPostalCode, setShippingPostalCode] = useState('');
-  const [shippingStreet, setShippingStreet] = useState('');
-  const [shippingCity, setShippingCity] = useState('');
-  const [shippingCountry, setShippingCountry] = useState('USA');
-
-  const [billingPostalCode, setBillingPostalCode] = useState('');
-  const [billingStreet, setBillingStreet] = useState('');
-  const [billingCity, setBillingCity] = useState('');
-  const [billingCountry, setBillingCountry] = useState('USA');
-
-  const handleClickShowPassword = () => {
-    setShowPassword((prev) => !prev);
-  };
-
-  const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setIsShippingAddress(event.target.checked);
-    if (event.target.checked) {
-      setBillingPostalCode(shippingPostalCode);
-      setBillingStreet(shippingStreet);
-      setBillingCity(shippingCity);
-      setBillingCountry(shippingCountry);
-      register('billingAddressPostalCode').onChange(event);
-    } else {
-      setBillingPostalCode('');
-      setBillingStreet('');
-      setBillingCity('');
-      setValue('billingAddressCity', '');
-      setValue('billingAddressPostalCode', '');
-      setValue('billingAddressStreet', '');
-      register('billingAddressPostalCode').onChange(event);
-    }
-  };
+  const [isSuccessfulRegistration, setIsSuccessfulRegistration] = useState(false);
+  const [messageSnackbar, setMessageSnackbar] = useState('');
+  const [getToken] = useGetTokenMutation();
+  const [signUpUser] = useSignUpUserMutation();
+  const navigate = useNavigate();
 
   const {
     register,
@@ -71,41 +67,120 @@ const RegistrationForm = () => {
     trigger,
     watch,
     setValue,
+    getValues,
   } = useForm({
+    defaultValues,
     resolver: zodResolver(registrationSchema),
     mode: 'onChange',
   });
-  const a = watch('billingAddressCountry');
-  React.useEffect(() => {
-    if (isShippingAddress) {
-      setValue('billingAddressCity', shippingCity);
-      setValue('billingAddressCountry', shippingCountry);
-      setValue('billingAddressPostalCode', shippingPostalCode);
-      setValue('billingAddressStreet', shippingStreet);
+
+  watch('billingAddressStreet');
+  watch('billingAddressCity');
+  watch('billingAddressPostalCode');
+
+  const handleClickShowPassword = () => {
+    setShowPassword((prev) => !prev);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setIsShippingAddress(event.target.checked);
+    if (event.target.checked) {
+      setValue('billingAddressCity', getValues('shippingAddressCity'));
+      setValue('billingAddressPostalCode', getValues('shippingAddressPostalCode'));
+      setValue('billingAddressStreet', getValues('shippingAddressStreet'));
+      setValue('billingAddressCountry', getValues('shippingAddressCountry'));
+      register('billingAddressPostalCode').onChange(event);
+    } else {
+      trigger('billingAddressPostalCode');
+      trigger('billingAddressCity');
+      trigger('billingAddressStreet');
+      register('billingAddressPostalCode').onChange(event);
     }
-  }, [isShippingAddress, setValue, shippingCity, shippingCountry, shippingPostalCode, shippingStreet, a]);
+  };
+  const handleShippingAddressStreetChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    register('shippingAddressStreet').onChange(e);
+    if (isShippingAddress) {
+      setValue('billingAddressStreet', e.target.value);
+    }
+  };
+  const handleShippingAddressCityChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    register('shippingAddressCity').onChange(e);
+    if (isShippingAddress) {
+      setValue('billingAddressCity', e.target.value);
+    }
+  };
 
-  const [getToken] = useGetTokenMutation();
+  const handleShippingAddressPostalCodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    register('shippingAddressPostalCode').onChange(e);
+    if (isShippingAddress) {
+      setValue('billingAddressPostalCode', e.target.value);
+    }
+  };
+  const handleShippingAddressCountry = (e: React.ChangeEvent<HTMLInputElement>) => {
+    register('shippingAddressCountry').onChange(e);
+    trigger('shippingAddressPostalCode');
+    if (isShippingAddress) {
+      setValue('billingAddressCountry', e.target.value);
+    }
+  };
 
-  const [signUpUser] = useSignUpUserMutation();
-  const onSubmit = (data: SignUpUser) => {
+  const handleBillingAddressCountry = (e: React.ChangeEvent<HTMLInputElement>) => {
+    register('billingAddressCountry').onChange(e);
+    trigger('billingAddressPostalCode');
+  };
+
+  const onSubmit = (data: RegistrationFormData) => {
     const handleSignup = async () => {
       try {
         const tokenResponse = await getToken(null).unwrap();
         const token = tokenResponse.access_token;
-        const userInf = {
-          email: data.email,
-          firstName: data.firstName,
-          lastName: data.lastName,
-          password: data.password,
-          dateOfBirth: data.dateOfBirth,
+        const loginResponse = await signUpUser({
+          userInfData: {
+            email: data.email,
+            firstName: data.firstName,
+            lastName: data.lastName,
+            password: data.password,
+            dateOfBirth: data.dateOfBirth,
+            addresses: [
+              {
+                streetName: data.shippingAddressStreet,
+                city: data.shippingAddressCity,
+                postalCode: data.shippingAddressPostalCode,
+                country: data.shippingAddressCountry.slice(0, 2),
+              },
+              {
+                streetName: data.billingAddressStreet,
+                city: data.billingAddressCity,
+                postalCode: data.billingAddressPostalCode,
+                country: data.billingAddressCountry.slice(0, 2),
+              },
+            ],
+          },
+          userInfIsShippingDefault: data.isShippingAddressDefault
+            ? {
+                defaultShippingAddress: 0,
+              }
+            : {},
+          userInfIsBillingDefault: data.isBillingAddressDefault
+            ? {
+                defaultBillingAddress: 1,
+              }
+            : {},
           token: token,
-        };
-        const loginResponse = await signUpUser(userInf).unwrap();
+        }).unwrap();
 
-        void loginResponse;
+        setIsSuccessfulRegistration(true);
+        setOpen(true);
+        setTimeout(() => navigate('/'), 1000);
+        return loginResponse;
       } catch (error) {
-        void error;
+        setMessageSnackbar((error as ErrorMessage).data.message);
+        setIsSuccessfulRegistration(false);
+        setOpen(true);
       }
     };
     handleSignup();
@@ -150,7 +225,7 @@ const RegistrationForm = () => {
       <Typography variant="h5" component="h2" sx={styles.typographyContainer}>
         Personal Info
       </Typography>
-      <Box sx={styles.basicContainer}>
+      <Box sx={styles.basicContainerPersonalInfo}>
         <TextField
           sx={styles.personalInfoTextFields}
           label="First Name"
@@ -167,7 +242,6 @@ const RegistrationForm = () => {
           error={!!errors.lastName}
           helperText={errors.lastName?.message || ''}
         />
-
         <TextField
           sx={styles.personalInfoTextFields}
           type="date"
@@ -183,20 +257,10 @@ const RegistrationForm = () => {
       <Box sx={styles.basicContainer}>
         <TextField
           sx={styles.shippingAddressTextFields}
-          id="street"
-          className="street"
           label="Street"
           variant="outlined"
-          value={shippingStreet}
           {...register('shippingAddressStreet')}
-          onChange={(e) => {
-            register('shippingAddressStreet').onChange(e);
-            setShippingStreet(e.target.value);
-            if (isShippingAddress) {
-              register('billingAddressStreet').onChange(e);
-              setBillingStreet(e.target.value);
-            }
-          }}
+          onChange={handleShippingAddressStreetChange}
           error={!!errors.shippingAddressStreet}
           helperText={errors.shippingAddressStreet?.message || ''}
         />
@@ -204,16 +268,8 @@ const RegistrationForm = () => {
           sx={styles.shippingAddressTextFields}
           label="City"
           variant="outlined"
-          value={shippingCity}
           {...register('shippingAddressCity')}
-          onChange={(e) => {
-            register('shippingAddressCity').onChange(e);
-            setShippingCity(e.target.value);
-            if (isShippingAddress) {
-              register('billingAddressCity').onChange(e);
-              setBillingCity(e.target.value);
-            }
-          }}
+          onChange={handleShippingAddressCityChange}
           error={!!errors.shippingAddressCity}
           helperText={errors.shippingAddressCity?.message || ''}
         />
@@ -221,16 +277,8 @@ const RegistrationForm = () => {
           sx={styles.shippingAddressTextFields}
           label="Postal code"
           variant="outlined"
-          value={shippingPostalCode}
           {...register('shippingAddressPostalCode')}
-          onChange={(e) => {
-            register('shippingAddressPostalCode').onChange(e);
-            setShippingPostalCode(e.target.value);
-            if (isShippingAddress) {
-              register('billingAddressPostalCode').onChange(e);
-              setBillingPostalCode(e.target.value);
-            }
-          }}
+          onChange={handleShippingAddressPostalCodeChange}
           error={!!errors.shippingAddressPostalCode}
           helperText={errors.shippingAddressPostalCode?.message || ''}
         />
@@ -239,19 +287,9 @@ const RegistrationForm = () => {
           select
           label="Country"
           variant="outlined"
-          defaultValue="USA"
-          value={shippingCountry}
+          value={getValues('shippingAddressCountry')}
           {...register('shippingAddressCountry')}
-          onChange={(e) => {
-            register('shippingAddressCountry').onChange(e);
-            trigger('shippingAddressPostalCode');
-            setShippingCountry(e.target.value);
-            if (isShippingAddress) {
-              setBillingCountry(e.target.value);
-            }
-          }}
-          error={!!errors.shippingAddressCountry}
-          helperText={errors.shippingAddressCountry ? errors.shippingAddressCountry.message : ''}
+          onChange={handleShippingAddressCountry}
         >
           {currencies.map((option) => (
             <MenuItem key={option.value} value={option.value}>
@@ -281,12 +319,8 @@ const RegistrationForm = () => {
           disabled={isShippingAddress ? true : false}
           label="Street"
           variant="outlined"
-          value={isShippingAddress ? shippingStreet : billingStreet}
+          value={isShippingAddress ? getValues('shippingAddressStreet') : getValues('billingAddressStreet')}
           {...register('billingAddressStreet')}
-          onChange={(e) => {
-            register('billingAddressStreet').onChange(e);
-            setBillingStreet(e.target.value);
-          }}
           error={isShippingAddress ? !!errors.shippingAddressStreet : !!errors.billingAddressStreet}
           helperText={
             isShippingAddress ? errors.shippingAddressStreet?.message || '' : errors.billingAddressStreet?.message || ''
@@ -297,12 +331,8 @@ const RegistrationForm = () => {
           disabled={isShippingAddress ? true : false}
           label="City"
           variant="outlined"
-          value={isShippingAddress ? shippingCity : billingCity}
+          value={isShippingAddress ? getValues('shippingAddressCity') : getValues('billingAddressCity')}
           {...register('billingAddressCity')}
-          onChange={(e) => {
-            register('billingAddressCity').onChange(e);
-            setBillingCity(e.target.value);
-          }}
           error={isShippingAddress ? !!errors.shippingAddressCity : !!errors.billingAddressCity}
           helperText={
             isShippingAddress ? errors.shippingAddressCity?.message || '' : errors.billingAddressCity?.message || ''
@@ -313,12 +343,8 @@ const RegistrationForm = () => {
           disabled={isShippingAddress ? true : false}
           label="Postal code"
           variant="outlined"
-          value={isShippingAddress ? shippingPostalCode : billingPostalCode}
+          value={isShippingAddress ? getValues('shippingAddressPostalCode') : getValues('billingAddressPostalCode')}
           {...register('billingAddressPostalCode')}
-          onChange={(e) => {
-            register('billingAddressPostalCode').onChange(e);
-            setBillingPostalCode(e.target.value);
-          }}
           error={isShippingAddress ? !!errors.shippingAddressPostalCode : !!errors.billingAddressPostalCode}
           helperText={
             isShippingAddress
@@ -333,14 +359,9 @@ const RegistrationForm = () => {
           select
           label="Country"
           variant="outlined"
-          defaultValue="USA"
-          value={isShippingAddress ? shippingCountry : billingCountry}
+          value={isShippingAddress ? getValues('shippingAddressCountry') : getValues('billingAddressCountry')}
           {...register('billingAddressCountry')}
-          onChange={(e) => {
-            register('billingAddressCountry').onChange(e);
-            trigger('billingAddressPostalCode');
-            setBillingCountry(e.target.value);
-          }}
+          onChange={handleBillingAddressCountry}
         >
           {currencies.map((option) => (
             <MenuItem key={option.value} value={option.value}>
@@ -358,10 +379,28 @@ const RegistrationForm = () => {
       </Box>
 
       <Box sx={styles.buttonContainer}>
-        <Button type="submit" variant="outlined">
+        <Button type="submit" variant="outlined" sx={styles.buttonSignUp}>
           Registration
         </Button>
       </Box>
+      <Typography component="h3" sx={styles.titleRegular}>
+        Already have an account?
+      </Typography>
+      <Link component={RouterLink} to="/Login" sx={styles.linkSignIn}>
+        Sign In
+      </Link>
+      <Snackbar
+        open={open}
+        autoHideDuration={6000}
+        onClose={handleClose}
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+      >
+        <Alert onClose={handleClose} severity={isSuccessfulRegistration ? 'success' : 'error'} variant="filled">
+          {isSuccessfulRegistration
+            ? 'Registration was successful'
+            : messageSnackbar + 'Log in, or use a different email address.'}
+        </Alert>
+      </Snackbar>
     </Box>
   );
 };

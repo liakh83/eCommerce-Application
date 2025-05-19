@@ -1,5 +1,5 @@
+import { SignUpUserFull } from '@/utils/interfaces/siginUpUserInterfaces';
 import { api } from '@api/api';
-import { SignUpUser } from '@interfaces/apiInterfaces';
 
 const CTP_API_URL = import.meta.env.VITE_CTP_API_URL;
 const CTP_PROJECT_KEY = import.meta.env.VITE_CTP_PROJECT_KEY;
@@ -7,7 +7,7 @@ const CTP_PROJECT_KEY = import.meta.env.VITE_CTP_PROJECT_KEY;
 const loginUserApi = api.injectEndpoints({
   endpoints: (builder) => ({
     signUpUser: builder.mutation({
-      query: (userInf: SignUpUser) => ({
+      query: (userInf: SignUpUserFull) => ({
         url: `${CTP_API_URL}/${CTP_PROJECT_KEY}/me/signup`,
         method: 'POST',
         headers: {
@@ -15,10 +15,9 @@ const loginUserApi = api.injectEndpoints({
           Authorization: `Bearer ${userInf.token}`,
         },
         body: {
-          email: userInf.email,
-          firstName: userInf.firstName,
-          lastName: userInf.lastName,
-          password: userInf.password,
+          ...userInf.userInfData,
+          ...userInf.userInfIsShippingDefault,
+          ...userInf.userInfIsBillingDefault,
         },
       }),
     }),
