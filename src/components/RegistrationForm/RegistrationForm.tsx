@@ -178,7 +178,7 @@ const RegistrationForm = () => {
         dispatch(setToken({ token: token }));
         setIsSuccessfulRegistration(true);
         setOpen(true);
-        setTimeout(() => navigate('/'), 1000);
+        setTimeout(() => navigate('/main'), 1000);
         return loginResponse;
       } catch (error) {
         setMessageSnackbar((error as ErrorMessage).data.message);
