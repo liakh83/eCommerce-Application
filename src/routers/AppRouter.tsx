@@ -4,6 +4,7 @@ import Error404 from '@pages/Error404';
 import RegistrationPage from '@pages/RegistrationPage';
 import LoginPage from '@pages/LoginPage';
 import MainPage from '@pages/MainPage';
+import RequireLogin from '@/components/RequireLogin';
 
 export const AppRouter = createBrowserRouter([
   {
@@ -15,8 +16,15 @@ export const AppRouter = createBrowserRouter([
       { path: 'main', element: <MainPage /> },
       { path: 'catalog', element: <Error404 /> },
       { path: 'about_us', element: <Error404 /> },
-      { path: 'login', element: <LoginPage /> },
-      { path: 'registers', element: <RegistrationPage /> },
+      {
+        path: 'login',
+        element: (
+          <RequireLogin>
+            <LoginPage />
+          </RequireLogin>
+        ),
+      },
+      { path: 'register', element: <RegistrationPage /> },
       { path: '*', element: <Error404 /> },
     ],
   },
