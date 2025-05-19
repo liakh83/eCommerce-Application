@@ -8,6 +8,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { LoginFormData, loginSchema } from '@utils/loginSchema';
 import { useLoginTokensMutation } from '@api/getLoginTokensApi';
 import { useLoginUserMutation } from '@api/loginUserApi';
+import { useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { setToken } from '@redux/loginSlice';
 
 const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -16,6 +19,9 @@ const LoginForm = () => {
 
   const [getLoginTokens] = useLoginTokensMutation();
   const [loginUser] = useLoginUserMutation();
+  const navigate = useNavigate();
+
+  const dispatch = useDispatch();
 
   const {
     register,
@@ -41,7 +47,10 @@ const LoginForm = () => {
         password: data.password,
         token: loginTokens.access_token,
       }).unwrap();
+
+      dispatch(setToken({ token: loginTokens.access_token }));
       void customer;
+      navigate('/main');
     } catch (error) {
       setMessageSnackbar(error.data.message);
       setOpenSnackbar(true);
