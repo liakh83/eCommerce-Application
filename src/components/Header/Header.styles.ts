@@ -4,11 +4,11 @@ export const styles = {
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    width: '100vw',
+    width: '100%',
   },
   blackPart: {
     height: '44px',
-    width: '100vw',
+    width: '100%',
     background: '#020202',
     display: 'flex',
     alignItems: 'center',
@@ -19,12 +19,12 @@ export const styles = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
-    width: '100vw',
+    width: '100%',
   },
   whitePart: {
     height: '92px',
     background: '#fff',
-    width: '95vw',
+    width: '95%',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -50,8 +50,13 @@ export const styles = {
     textAlign: { md: 'center', sm: 'start', xs: 'start' },
     boxShadow: 'none',
     '&:hover': {
-      backgroundColor: '#f5f5f5',
+      backgroundColor: '#D3D3D3',
     },
+  },
+  activeButton: {
+    backgroundColor: '#DCDCDC',
+    textDecoration: 'underline',
+    pointerEvents: 'none',
   },
   usersButtons: {
     display: 'flex',
@@ -62,7 +67,7 @@ export const styles = {
     display: { md: 'none', sm: 'none', xs: 'block' },
   },
   boxMenu: {
-    width: '80vw',
+    width: '80%',
     maxWidth: 300,
     padding: 2,
   },

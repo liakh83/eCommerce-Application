@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Box, Button, IconButton, Drawer, List, ListItem, ListItemText, Slide } from '@mui/material';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { styles } from '../Header.styles.ts';
@@ -8,7 +8,7 @@ import { navItems } from '@/constants/navItems.ts';
 
 const NavigationButtons = () => {
   const [open, setOpen] = useState(false);
-
+  const location = useLocation();
   const toggleDrawer = (state: boolean) => () => setOpen(state);
 
   return (
@@ -37,11 +37,23 @@ const NavigationButtons = () => {
         </Slide>
       </Drawer>
       <Box sx={styles.rowMenu}>
-        {navItems.map((item) => (
-          <Button key={item.path} component={Link} to={item.path} variant="contained" sx={styles.navButtons}>
-            {item.label}
-          </Button>
-        ))}
+        {navItems.map((item) => {
+          const isActive = location.pathname === item.path;
+          return (
+            <Button
+              key={item.path}
+              component={Link}
+              to={item.path}
+              variant="contained"
+              sx={{
+                ...styles.navButtons,
+                ...(isActive && styles.activeButton),
+              }}
+            >
+              {item.label}
+            </Button>
+          );
+        })}
       </Box>
     </Box>
   );
