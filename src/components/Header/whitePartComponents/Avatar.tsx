@@ -19,7 +19,6 @@ const Avatars = () => {
         onClick={() => {
           if (token) toggleDrawer(true);
         }}
-        sx={{ ml: 2 }}
       >
         <Avatar alt="User Avatar" src="/avatar-no-authorizated.png" />
       </IconButton>
