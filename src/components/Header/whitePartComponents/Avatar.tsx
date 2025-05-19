@@ -15,11 +15,7 @@ const Avatars = () => {
   const token = useSelector((state: RootState) => state.login.token);
   return (
     <Box>
-      <IconButton
-        onClick={() => {
-          if (token) toggleDrawer(true);
-        }}
-      >
+      <IconButton onClick={token ? toggleDrawer(true) : undefined}>
         <Avatar alt="User Avatar" src="/avatar-no-authorizated.png" />
       </IconButton>
 
