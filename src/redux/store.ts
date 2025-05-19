@@ -9,4 +9,6 @@ export const store = configureStore({
   },
   middleware: (getDefaulteMiddleware) => getDefaulteMiddleware().concat(api.middleware),
 });
+
 export type RootState = ReturnType<typeof store.getState>;
+

@@ -1,7 +1,7 @@
 export const navItems = [
-  { label: 'Main', path: '/' },
-  { label: 'Catalog', path: '/Catalog' },
-  { label: 'About us', path: '/About_us' },
-  { label: 'Login', path: '/Login' },
-  { label: 'Register', path: '/Registers' },
+  { label: 'Main', path: '/main' },
+  { label: 'Catalog', path: '/catalog' },
+  { label: 'About us', path: '/about_us' },
+  { label: 'Login', path: '/login' },
+  { label: 'Register', path: '/register' },
 ];
