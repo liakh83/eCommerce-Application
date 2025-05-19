@@ -11,6 +11,7 @@ import { useLoginUserMutation } from '@api/loginUserApi';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { setToken } from '@redux/loginSlice';
+import { ErrorMessage } from '@/utils/interfaces/errorMessageInterfaces';
 
 const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -52,7 +53,7 @@ const LoginForm = () => {
       void customer;
       navigate('/main');
     } catch (error) {
-      setMessageSnackbar(error.data.message);
+      setMessageSnackbar((error as ErrorMessage).data.message);
       setOpenSnackbar(true);
     }
   };
