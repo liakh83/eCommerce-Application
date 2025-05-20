@@ -5,6 +5,8 @@ import RegistrationPage from '@pages/RegistrationPage';
 import LoginPage from '@pages/LoginPage';
 import MainPage from '@pages/MainPage';
 import RequireLogin from '@/components/RequireLogin';
+import RequireProfile from '@/components/ProfileComponents/RequireProfile';
+import ProfilePage from '@/pages/ProfilePage';
 
 export const AppRouter = createBrowserRouter([
   {
@@ -25,6 +27,14 @@ export const AppRouter = createBrowserRouter([
         ),
       },
       { path: 'registers', element: <RegistrationPage /> },
+      {
+        path: 'profile',
+        element: (
+          <RequireProfile>
+            <ProfilePage />
+          </RequireProfile>
+        ),
+      },
       { path: '*', element: <Error404 /> },
     ],
   },
