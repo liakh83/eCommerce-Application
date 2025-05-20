@@ -71,6 +71,18 @@ export const styles = {
     maxWidth: 300,
     padding: 2,
   },
+  navList: {
+    display: 'flex',
+    flexDirection: 'column',
+    alginItems: 'center',
+    justifyContent: 'center',
+  },
+  bigAvatarBox: {
+    display: 'flex',
+    alginItems: 'center',
+    justifyContent: 'center',
+    marginBottom: '20px',
+  },
   slideMenu: {
     borderBottom: '1px solid #ccc',
     textAlign: 'left',
@@ -81,5 +93,10 @@ export const styles = {
   },
   rowMenu: {
     display: { md: 'block', sm: 'block', xs: 'none' },
+  },
+  bigAvatar: {
+    width: '100px',
+    height: '100px',
+    backgroundColor: '#D3D3D3',
   },
 };
