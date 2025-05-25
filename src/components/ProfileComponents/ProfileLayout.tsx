@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 
 export default function ProfileLayout() {
   const token = useSelector((state: RootState) => state.login.token);
-  const { data: userData, isLoading } = useGetUserProfileQuery(token);
+  const { data: userData, isLoading, refetch } = useGetUserProfileQuery(token);
   if (isLoading || !userData) return <div>Loading...</div>;
   return (
     <Box sx={styles.mainLayoutContainer}>
@@ -26,7 +26,7 @@ export default function ProfileLayout() {
       </Box>
 
       <Box component="main" sx={styles.renderBox}>
-        <Outlet context={{ userData }} />
+        <Outlet context={{ userData, token, refetch }} />
       </Box>
     </Box>
   );

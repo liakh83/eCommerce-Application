@@ -26,4 +26,6 @@ export interface UserData {
 
 export interface OutletContextType {
   userData: UserData;
+  token: string;
+  refetch: () => void;
 }
