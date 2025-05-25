@@ -7,6 +7,9 @@ import MainPage from '@pages/MainPage';
 import RequireLogin from '@/components/RequireLogin';
 import RequireProfile from '@/components/ProfileComponents/RequireProfile';
 import ProfilePage from '@/pages/ProfilePage';
+import ProfileInfoForm from '@/components/ProfileComponents/ProfileInfoForm';
+import ProfilePasswordForm from '@/components/ProfileComponents/ProfilePasswordForm';
+import ProfileAddressForm from '@/components/ProfileComponents/ProfileAddressForm';
 
 export const AppRouter = createBrowserRouter([
   {
@@ -34,6 +37,11 @@ export const AppRouter = createBrowserRouter([
             <ProfilePage />
           </RequireProfile>
         ),
+        children: [
+          { index: true, element: <ProfileInfoForm /> },
+          { path: 'password', element: <ProfilePasswordForm /> },
+          { path: 'address', element: <ProfileAddressForm /> },
+        ],
       },
       { path: '*', element: <Error404 /> },
     ],
