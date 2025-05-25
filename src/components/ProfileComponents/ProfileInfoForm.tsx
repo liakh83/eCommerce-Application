@@ -5,15 +5,17 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { profileInfoSchema } from '@utils/profileInfoSchema';
 import { profileInfoData } from '@/utils/profileInfoSchema';
 import { styles } from '@components/ProfileComponents/Profile.styles';
-
-const defaultValues: profileInfoData = {
-  email: 'ast@gmail.com',
-  firstName: 'gbdef',
-  lastName: 'efbrb',
-  dateOfBirth: '1990-01-01',
-};
+import { useOutletContext } from 'react-router-dom';
+import { OutletContextType } from '@interfaces/profileInterfaces';
 
 const ProfileInfoForm = () => {
+  const { userData } = useOutletContext<OutletContextType>();
+  const defaultValues: profileInfoData = {
+    email: userData.email,
+    firstName: userData.firstName,
+    lastName: userData.lastName,
+    dateOfBirth: userData.dateOfBirth,
+  };
   const {
     register,
     handleSubmit,

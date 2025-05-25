@@ -1,8 +1,14 @@
 import { Box, List, ListItem, ListItemText } from '@mui/material';
 import { Outlet, Link as RouterLink } from 'react-router-dom';
 import { styles } from '@components/ProfileComponents/Profile.styles.ts';
+import { useGetUserProfileQuery } from '@/api/getUserProfileApi';
+import { RootState } from '@redux/store';
+import { useSelector } from 'react-redux';
 
 export default function ProfileLayout() {
+  const token = useSelector((state: RootState) => state.login.token);
+  const { data: userData, isLoading } = useGetUserProfileQuery(token);
+  if (isLoading || !userData) return <div>Loading...</div>;
   return (
     <Box sx={styles.mainLayoutContainer}>
       <Box sx={styles.listBox}>
@@ -20,7 +26,7 @@ export default function ProfileLayout() {
       </Box>
 
       <Box component="main" sx={styles.renderBox}>
-        <Outlet />
+        <Outlet context={{ userData }} />
       </Box>
     </Box>
   );
