@@ -2,8 +2,8 @@ export const styles = {
   mainContainer: {
     display: 'flex',
     flexDirection: 'column',
-    alighItem: 'center',
-    maxHeigth: '100vh',
+    alightItems: 'center',
+    maxHeight: '100vh',
     gap: 2,
     maxWidth: 400,
     padding: 1,
