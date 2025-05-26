@@ -16,7 +16,22 @@ export interface UserData {
   firstName: string;
   lastName: string;
   password: string;
-  addresses: string[];
+  addresses: [
+    {
+      city: string;
+      country: string;
+      id: string;
+      postalCode: string;
+      streetName: string;
+    },
+    {
+      city: string;
+      country: string;
+      id: string;
+      postalCode: string;
+      streetName: string;
+    },
+  ];
   shippingAddressIds: string[];
   billingAddressIds: string[];
   isEmailVerified: boolean;

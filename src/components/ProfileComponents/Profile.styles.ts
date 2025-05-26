@@ -51,4 +51,36 @@ export const styles = {
   buttonBox: {
     width: '50%',
   },
+  checkboxContainer: {
+    display: 'flex',
+    flexDirection: 'column',
+    m: 'auto',
+    p: 1,
+  },
+  basicContainer: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    p: 1,
+    gap: 5,
+    width: '100%',
+    m: 'auto',
+    marginBottom: 1,
+    flexWrap: 'wrap',
+  },
+  typographyContainer: {
+    display: 'flex',
+    justifyContent: 'center',
+    p: 1,
+    gap: 10,
+    m: 'auto',
+    marginBottom: 1,
+    borderBottom: 1,
+  },
+  emailAndPasswordTextField: {
+    flex: '1 1 300px',
+    margin: '40px',
+  },
+  width100: {
+    width: '100%',
+  },
 };

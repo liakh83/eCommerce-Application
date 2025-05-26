@@ -159,7 +159,7 @@ const ProfileInfoForm = () => {
         </Button>
       </Box>
       <Snackbar open={open} autoHideDuration={6000} onClose={() => setOpen(false)}>
-        <Alert onClose={() => setOpen(false)} severity="error" sx={{ width: '100%' }}>
+        <Alert onClose={() => setOpen(false)} severity="error" sx={styles.width100}>
           {errorMessage}
         </Alert>
       </Snackbar>
