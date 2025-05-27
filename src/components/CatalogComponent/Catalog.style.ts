@@ -57,4 +57,8 @@ export const styles = {
     flexDirection: 'column',
     gap: 1,
   },
+  productsContainer: {
+    // m:'auto'
+    //  wight: '100%'
+  },
 };
