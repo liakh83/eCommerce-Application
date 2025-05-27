@@ -5,6 +5,11 @@ import RegistrationPage from '@pages/RegistrationPage';
 import LoginPage from '@pages/LoginPage';
 import MainPage from '@pages/MainPage';
 import RequireLogin from '@/components/RequireLogin';
+import RequireProfile from '@/components/ProfileComponents/RequireProfile';
+import ProfilePage from '@/pages/ProfilePage';
+import ProfileInfoForm from '@/components/ProfileComponents/ProfileInfoForm';
+import ProfilePasswordForm from '@/components/ProfileComponents/ProfilePasswordForm';
+import ProfileAddressForm from '@/components/ProfileComponents/ProfileAddressForm';
 import CatalogPage from '@components/CatalogComponent';
 import { fetchProductTypesLoader as productsLoader } from '@/routers/loader/loadingProducts';
 
@@ -27,6 +32,19 @@ export const AppRouter = createBrowserRouter([
         ),
       },
       { path: 'registers', element: <RegistrationPage /> },
+      {
+        path: 'profile',
+        element: (
+          <RequireProfile>
+            <ProfilePage />
+          </RequireProfile>
+        ),
+        children: [
+          { index: true, element: <ProfileInfoForm /> },
+          { path: 'password', element: <ProfilePasswordForm /> },
+          { path: 'address', element: <ProfileAddressForm /> },
+        ],
+      },
       { path: '*', element: <Error404 /> },
     ],
   },

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '@redux/loginSlice';
 import { RootState } from '@redux/store';
+import { NavLink } from 'react-router-dom';
 
 const Avatars = () => {
   const [open, setOpen] = useState(false);
@@ -29,8 +30,16 @@ const Avatars = () => {
       >
         <Slide in={open} direction="left">
           <Box role="presentation" onClick={toggleDrawer(false)}>
-            <List>
-              <Avatar alt="User Avatar" src="/avatar-no-authorizated.png" />
+            <List sx={styles.navList}>
+              <Box sx={styles.bigAvatarBox}>
+                <Avatar alt="User Avatar" src="/avatar-no-authorizated.png" sx={styles.bigAvatar} />
+              </Box>
+              <Button component={NavLink} to="/profile" variant="contained" sx={styles.navButtons}>
+                Profile
+              </Button>
+              <Button component={NavLink} to="/cart" variant="contained" sx={styles.navButtons}>
+                Cart
+              </Button>
               <Button
                 sx={styles.navButtons}
                 onClick={() => {
