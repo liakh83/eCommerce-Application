@@ -13,6 +13,7 @@ import {
   Typography,
 } from '@mui/material';
 import { styles } from './Catalog.style';
+import { CatalogCards } from './CatalogCards/CatalogCards';
 
 const CatalogComponent = () => {
   let value = 0;
@@ -60,7 +61,7 @@ const CatalogComponent = () => {
           </FormControl>
         </Box>
         <Pagination count={10} color="primary" />
-        <Box sx={{ height: '200px' }}>{/* Cards Items */}</Box>
+        <Box sx={styles.productsContainer}>{<CatalogCards />}</Box>
         <Pagination count={10} color="primary" />
       </Box>
     </Box>

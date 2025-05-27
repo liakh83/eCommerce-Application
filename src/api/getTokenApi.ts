@@ -4,7 +4,7 @@ const CTP_AUTH_URL = import.meta.env.VITE_CTP_AUTH_URL;
 const CTP_CLIENT_ID = import.meta.env.VITE_CTP_CLIENT_ID;
 const CTP_CLIENT_SECRET = import.meta.env.VITE_CTP_CLIENT_SECRET;
 
-const getTokenApi = api.injectEndpoints({
+export const getTokenApi = api.injectEndpoints({
   endpoints: (builder) => ({
     getToken: builder.mutation({
       query: () => ({
