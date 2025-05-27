@@ -1,3 +1,22 @@
+export const style = (isDisabled: boolean) => ({
+  ...styles.personalInfoTextFields,
+  '& .MuiOutlinedInput-notchedOutline': {
+    border: isDisabled ? 'none' : undefined,
+  },
+  '& .Mui-disabled .MuiOutlinedInput-notchedOutline': {
+    border: 'none',
+  },
+  '& .MuiOutlinedInput-root': {
+    backgroundColor: isDisabled ? 'transparent' : 'white',
+  },
+  pointerEvents: isDisabled ? 'none' : 'auto',
+});
+export const checkboxContainer = (isDisabled: boolean) => ({
+  display: isDisabled ? 'none' : 'flex',
+  flexDirection: 'column',
+  m: 'auto',
+  p: 1,
+});
 export const styles = {
   mainLayoutContainer: {
     display: 'flex',
@@ -51,12 +70,6 @@ export const styles = {
   buttonBox: {
     width: '50%',
   },
-  checkboxContainer: {
-    display: 'flex',
-    flexDirection: 'column',
-    m: 'auto',
-    p: 1,
-  },
   basicContainer: {
     display: 'flex',
     justifyContent: 'space-between',
@@ -69,10 +82,9 @@ export const styles = {
   },
   typographyContainer: {
     display: 'flex',
-    justifyContent: 'center',
+    justifyContent: 'start',
     p: 1,
     gap: 10,
-    m: 'auto',
     marginBottom: 1,
     borderBottom: 1,
   },

@@ -15,7 +15,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { profileAddressSchema } from '@utils/profileAddressSchema';
 import { profileAddressData } from '@utils/profileAddressSchema';
-import { styles } from '@components/ProfileComponents/Profile.styles';
+import { checkboxContainer, style, styles } from '@components/ProfileComponents/Profile.styles';
 import { useOutletContext } from 'react-router-dom';
 import { OutletContextType } from '@interfaces/profileInterfaces';
 import { useUpdateUserProfileMutation } from '@api/updateProfileApi';
@@ -122,24 +122,25 @@ const ProfileAddressForm = () => {
         version: userData.version,
         actions: [
           {
-            action: 'setShippingAddress',
-            address: [
-              {
-                streetName: formData.shippingAddressStreet,
-                city: formData.shippingAddressCity,
-                postalCode: formData.shippingAddressPostalCode,
-                country: formData.shippingAddressCountry.slice(0, 2),
-              },
-              {
-                streetName: formData.billingAddressStreet,
-                city: formData.billingAddressCity,
-                postalCode: formData.billingAddressPostalCode,
-                country: formData.billingAddressCountry.slice(0, 2),
-              },
-            ],
+            action: 'changeAddress',
+            addressId: userData.shippingAddressIds[0],
+            address: {
+              streetName: formData.shippingAddressStreet,
+              city: formData.shippingAddressCity,
+              postalCode: formData.shippingAddressPostalCode,
+              country: formData.shippingAddressCountry.slice(0, 2),
+            },
           },
-          ...(formData.isShippingAddressDefault ? [{ action: 'setDefaultShippingAddress' }] : []),
-          ...(formData.isBillingAddressDefault ? [{ action: 'setDefaultBillingAddress' }] : []),
+          {
+            action: 'changeAddress',
+            addressId: userData.billingAddressIds[0],
+            address: {
+              streetName: formData.billingAddressStreet,
+              city: formData.billingAddressCity,
+              postalCode: formData.billingAddressPostalCode,
+              country: formData.billingAddressCountry.slice(0, 2),
+            },
+          },
         ],
       }).unwrap();
       await refetch();
@@ -169,20 +170,6 @@ const ProfileAddressForm = () => {
     }
   };
 
-  const style = {
-    ...styles.personalInfoTextFields,
-    '& .MuiOutlinedInput-notchedOutline': {
-      border: isDisabled ? 'none' : undefined,
-    },
-    '& .Mui-disabled .MuiOutlinedInput-notchedOutline': {
-      border: 'none',
-    },
-    '& .MuiOutlinedInput-root': {
-      backgroundColor: isDisabled ? 'transparent' : 'white',
-    },
-    pointerEvents: isDisabled ? 'none' : 'auto',
-  };
-
   return (
     <Box sx={styles.boxInformProfile}>
       <Typography variant="h5" gutterBottom>
@@ -201,7 +188,7 @@ const ProfileAddressForm = () => {
         </Typography>
         <Box sx={styles.basicContainer}>
           <TextField
-            sx={style}
+            sx={style(isDisabled)}
             label="Street"
             variant="outlined"
             {...register('shippingAddressStreet')}
@@ -210,7 +197,7 @@ const ProfileAddressForm = () => {
             helperText={errors.shippingAddressStreet?.message || ''}
           />
           <TextField
-            sx={style}
+            sx={style(isDisabled)}
             label="City"
             variant="outlined"
             {...register('shippingAddressCity')}
@@ -219,7 +206,7 @@ const ProfileAddressForm = () => {
             helperText={errors.shippingAddressCity?.message || ''}
           />
           <TextField
-            sx={style}
+            sx={style(isDisabled)}
             label="Postal code"
             variant="outlined"
             {...register('shippingAddressPostalCode')}
@@ -228,7 +215,7 @@ const ProfileAddressForm = () => {
             helperText={errors.shippingAddressPostalCode?.message || ''}
           />
           <TextField
-            sx={style}
+            sx={style(isDisabled)}
             select
             label="Country"
             variant="outlined"
@@ -243,8 +230,7 @@ const ProfileAddressForm = () => {
             ))}
           </TextField>
         </Box>
-
-        <Box sx={styles.checkboxContainer}>
+        <Box sx={checkboxContainer(isDisabled)}>
           <FormControlLabel
             {...register('isShippingAddressDefault')}
             control={<Checkbox />}
@@ -260,7 +246,7 @@ const ProfileAddressForm = () => {
         </Typography>
         <Box sx={styles.basicContainer}>
           <TextField
-            sx={style}
+            sx={style(isDisabled)}
             disabled={isShippingAddress ? true : false}
             label="Street"
             variant="outlined"
@@ -274,7 +260,7 @@ const ProfileAddressForm = () => {
             }
           />
           <TextField
-            sx={style}
+            sx={style(isDisabled)}
             disabled={isShippingAddress ? true : false}
             label="City"
             variant="outlined"
@@ -286,7 +272,7 @@ const ProfileAddressForm = () => {
             }
           />
           <TextField
-            sx={style}
+            sx={style(isDisabled)}
             disabled={isShippingAddress ? true : false}
             label="Postal code"
             variant="outlined"
@@ -300,7 +286,7 @@ const ProfileAddressForm = () => {
             }
           />
           <TextField
-            sx={style}
+            sx={style(isDisabled)}
             disabled={isShippingAddress ? true : false}
             className="country"
             select
@@ -317,14 +303,14 @@ const ProfileAddressForm = () => {
             ))}
           </TextField>
         </Box>
-        <Box sx={styles.checkboxContainer}>
+        <Box sx={checkboxContainer(isDisabled)}>
           <FormControlLabel
             {...register('isBillingAddressDefault')}
             control={<Checkbox />}
             label="Set Billing Address as default"
           />
         </Box>
-        <Button onClick={handleToggleEdit} variant="contained" sx={styles.buttonBox}>
+        <Button type="button" onClick={handleToggleEdit} variant="contained" sx={styles.buttonBox}>
           {isDisabled ? 'Edit ✏️' : 'Save 📄'}
         </Button>
       </Box>
