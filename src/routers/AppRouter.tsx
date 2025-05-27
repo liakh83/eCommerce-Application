@@ -10,6 +10,8 @@ import ProfilePage from '@/pages/ProfilePage';
 import ProfileInfoForm from '@/components/ProfileComponents/ProfileInfoForm';
 import ProfilePasswordForm from '@/components/ProfileComponents/ProfilePasswordForm';
 import ProfileAddressForm from '@/components/ProfileComponents/ProfileAddressForm';
+import CatalogPage from '@components/CatalogComponent';
+import { fetchProductTypesLoader as productsLoader } from '@/routers/loader/loadingProducts';
 
 export const AppRouter = createBrowserRouter([
   {
@@ -19,7 +21,7 @@ export const AppRouter = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to="/main" replace /> },
       { path: 'main', element: <MainPage /> },
-      { path: 'catalog', element: <Error404 /> },
+      { path: 'catalog', element: <CatalogPage />, loader: productsLoader },
       { path: 'about_us', element: <Error404 /> },
       {
         path: 'login',

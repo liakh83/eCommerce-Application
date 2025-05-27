@@ -1,22 +1,22 @@
-import '@/App.css';
+import { styles } from '@/App.style';
+import { Box } from '@mui/material';
 import Footer from '@/components/Footer/Footer.tsx';
 import Header from '@/components/Header/Header.tsx';
 import { Outlet } from 'react-router-dom';
 
 const App = () => {
   return (
-    <div className="app">
-      <header className="header">
+    <Box sx={styles.app}>
+      <Box component="header" sx={styles.header}>
         <Header />
-      </header>
-      <nav className="nav"></nav>
-      <div className="content">
+      </Box>
+      <Box component="main" sx={styles.content}>
         <Outlet />
-      </div>
-      <footer className="footer">
+      </Box>
+      <Box component="footer" sx={styles.footer}>
         <Footer />
-      </footer>
-    </div>
+      </Box>
+    </Box>
   );
 };
 

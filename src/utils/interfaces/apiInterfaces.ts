@@ -1,8 +1,8 @@
 export interface SignUpUser {
-  email: string;
+  email?: string;
   firstName?: string;
   lastName?: string;
   dateOfBirth?: string;
-  password: string;
+  password?: string;
   token?: string;
 }
