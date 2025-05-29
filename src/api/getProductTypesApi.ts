@@ -8,7 +8,7 @@ export const getProductTypesApi = api.injectEndpoints({
   endpoints: (builder) => ({
     getProductTypes: builder.mutation({
       query: (userInf: SignUpUser) => ({
-        url: `${CTP_API_URL}/${CTP_PROJECT_KEY}/products`,
+        url: `${CTP_API_URL}/${CTP_PROJECT_KEY}/products?limit=5`,
         method: 'GET',
         headers: {
           Authorization: `Bearer ${userInf.token}`,

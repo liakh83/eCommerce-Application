@@ -51,18 +51,18 @@ const CatalogComponent = () => {
               size="small"
               labelId="sort-product-label"
               id="sort-product"
-              value={'default'}
+              value="default"
               label="Sort By :"
             >
-              <MenuItem value={''}>Default</MenuItem>
-              <MenuItem value={'price'}>Price</MenuItem>
-              <MenuItem value={'name'}>Name</MenuItem>
+              <MenuItem value="default">Default</MenuItem>
+              <MenuItem value="price">Price</MenuItem>
+              <MenuItem value="name">Name</MenuItem>
             </Select>
           </FormControl>
         </Box>
-        <Pagination count={10} color="primary" />
+        <Pagination size="small" count={10} color="primary" />
         <Box sx={styles.productsContainer}>{<CatalogCards />}</Box>
-        <Pagination count={10} color="primary" />
+        <Pagination size="small" count={10} color="primary" />
       </Box>
     </Box>
   );
