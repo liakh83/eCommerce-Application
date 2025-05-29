@@ -13,15 +13,12 @@ export const styles = {
   products: {
     display: 'flex',
     flexWrap: 'wrap',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     alignItems: 'stretch ',
     gap: '10px',
     flexDirection: 'row',
     textAlgin: 'center',
     m: '20px',
-    '@media (max-width: 1451px)': {
-      justifyContent: 'center',
-    },
   },
   button: {
     backgroundColor: 'red',
