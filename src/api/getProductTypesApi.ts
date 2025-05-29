@@ -1,4 +1,4 @@
-import { SignUpUser } from '@/utils/interfaces/apiInterfaces';
+import { Params } from '@/utils/interfaces/parametersInterfaces';
 import { api } from '@api/api';
 
 const CTP_API_URL = import.meta.env.VITE_CTP_API_URL;
@@ -7,13 +7,38 @@ const CTP_PROJECT_KEY = import.meta.env.VITE_CTP_PROJECT_KEY;
 export const getProductTypesApi = api.injectEndpoints({
   endpoints: (builder) => ({
     getProductTypes: builder.mutation({
-      query: (userInf: SignUpUser) => ({
-        url: `${CTP_API_URL}/${CTP_PROJECT_KEY}/products`,
-        method: 'GET',
-        headers: {
-          Authorization: `Bearer ${userInf.token}`,
-        },
-      }),
+      query: (userInf: Params) => {
+        const queryParams = new URLSearchParams();
+        if (userInf.sort && userInf.sort !== 'default') {
+          queryParams.append('sort', `${userInf.sort}`);
+        }
+        if (userInf.category) {
+          queryParams.append('filter.query', `productType.id:"${userInf.category}"`);
+        }
+        if (userInf.offset) {
+          queryParams.append('offset', `${(userInf.offset - 1) * 9}`);
+        }
+        if (userInf.minPrice && userInf.maxPrice) {
+          queryParams.append(
+            'filter.query',
+            `variants.price.centAmount:range (${userInf.minPrice} to ${userInf.maxPrice})`,
+          );
+        } else {
+          queryParams.append('filter.query', `variants.price.centAmount:range (10000 to 500000)`);
+        }
+        if (userInf.search) {
+          queryParams.append('fuzzy', `true`);
+          queryParams.append('fuzzyLevel', `${userInf.search.length <= 2 ? 0 : userInf.search.length <= 5 ? 1 : 2}`);
+          queryParams.append('text.en', `${userInf.search}`);
+        }
+        return {
+          url: `${CTP_API_URL}/${CTP_PROJECT_KEY}/product-projections/search?limit=9&${queryParams}`,
+          method: 'GET',
+          headers: {
+            Authorization: `Bearer ${userInf.token}`,
+          },
+        };
+      },
     }),
   }),
 });

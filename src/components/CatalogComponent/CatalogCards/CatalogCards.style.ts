@@ -19,9 +19,6 @@ export const styles = {
     flexDirection: 'row',
     textAlgin: 'center',
     m: '20px',
-    '@media (max-width: 1451px)': {
-      justifyContent: 'center',
-    },
   },
   button: {
     backgroundColor: 'red',
