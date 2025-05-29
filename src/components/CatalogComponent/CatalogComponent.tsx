@@ -52,7 +52,7 @@ const CatalogComponent = () => {
   };
 
   const handleChangePage = (event: React.ChangeEvent<unknown>, value: number) => {
-    event.preventDefault();
+    (event as React.ChangeEvent<HTMLElement>).preventDefault();
     setParameters({ ...parameters, offset: value });
     searchQuery({ offset: value });
   };
