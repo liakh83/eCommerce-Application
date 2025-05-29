@@ -10,6 +10,7 @@ export interface Params {
 }
 
 export type Product = {
+  id: string;
   masterVariant: {
     sku: string;
     images: { url: string }[];
