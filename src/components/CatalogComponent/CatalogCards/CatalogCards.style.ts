@@ -13,7 +13,7 @@ export const styles = {
   products: {
     display: 'flex',
     flexWrap: 'wrap',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     alignItems: 'stretch ',
     gap: '10px',
     flexDirection: 'row',

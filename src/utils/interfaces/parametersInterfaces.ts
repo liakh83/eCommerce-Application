@@ -9,7 +9,7 @@ export interface Params {
   search?: string;
 }
 
-type Product = {
+export type Product = {
   masterVariant: {
     sku: string;
     images: { url: string }[];
