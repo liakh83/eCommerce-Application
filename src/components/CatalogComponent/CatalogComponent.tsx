@@ -142,6 +142,7 @@ const CatalogComponent = () => {
               label="Sort By :"
               onChange={(event) => searchQuery({ sort: event.target.value, offset: 1 })}
             >
+
               <MenuItem value={'default'}>Default</MenuItem>
               <MenuItem value={'price asc'}>Price (Cheaper at first)</MenuItem>
               <MenuItem value={'price desc'}>Price (Expensive at first)</MenuItem>

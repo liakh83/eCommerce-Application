@@ -1,8 +1,15 @@
 import { Box, Button, Card, CardActions, CardContent, CardMedia, Typography } from '@mui/material';
 import { styles } from './CatalogCards.style';
 import { Cards } from '@/utils/interfaces/parametersInterfaces';
+import { useNavigate } from 'react-router-dom';
 
 export const CatalogCards = ({ cards }: Cards) => {
+  const navigate = useNavigate();
+  
+  const handleClick = (id: string) => {
+    navigate(`/product/${id}`);
+  };
+
   return (
     <Box sx={styles.products}>
       {cards.results.map((elem, n: number) => {
@@ -20,12 +27,15 @@ export const CatalogCards = ({ cards }: Cards) => {
                 {productName.length < 35 ? productName : productName.slice(0, 35) + '...'}
               </Typography>
               <Typography variant="h5" sx={styles.price}>
-                {elem.masterVariant.prices[0].value.centAmount / 100}
+                {'$ ' + elem.masterVariant.prices[0].value.centAmount / 100}
               </Typography>
             </CardContent>
             <CardActions sx={styles.cardButton}>
-              <Button variant="contained" size="large" sx={styles.button}>
+              <Button variant="contained" size="small" sx={styles.button}>
                 Add to card
+              </Button>
+              <Button variant="contained" size="small" onClick={() => handleClick(elem.id)}>
+                More
               </Button>
             </CardActions>
           </Card>

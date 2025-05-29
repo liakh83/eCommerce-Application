@@ -12,6 +12,7 @@ import ProfilePasswordForm from '@/components/ProfileComponents/ProfilePasswordF
 import ProfileAddressForm from '@/components/ProfileComponents/ProfileAddressForm';
 import CatalogPage from '@components/CatalogComponent';
 import { fetchProductTypesLoader as productsLoader } from '@/routers/loader/loadingProducts';
+import ProductPage from '@pages/ProductPage';
 
 export const AppRouter = createBrowserRouter([
   {
@@ -32,6 +33,7 @@ export const AppRouter = createBrowserRouter([
         ),
       },
       { path: 'registers', element: <RegistrationPage /> },
+      { path: 'product/:id', element: <ProductPage /> },
       {
         path: 'profile',
         element: (
