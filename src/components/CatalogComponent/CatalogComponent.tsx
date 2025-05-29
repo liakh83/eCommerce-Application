@@ -32,7 +32,7 @@ const searchParameters = {
 };
 
 const CatalogComponent = () => {
-  const { products } = useLoaderData();
+  const { products } = useLoaderData<{ products: Results }>();
   const [parameters, setParameters] = useState(searchParameters);
   const [cards, setCards] = useState<Results>(products);
   const [getToken] = useGetTokenMutation();
