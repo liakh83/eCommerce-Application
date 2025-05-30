@@ -29,6 +29,7 @@ const searchParameters = {
   minPrice: 10000,
   maxPrice: 500000,
   search: '',
+  value: 'All products',
 };
 
 const CatalogComponent = () => {
@@ -38,9 +39,9 @@ const CatalogComponent = () => {
   const [getToken] = useGetTokenMutation();
   const [getProduct] = useGetProductTypesMutation();
 
-  let value = 0;
-  const handleChange = () => {
-    return (value = 1);
+  const handleChange = (event: React.SyntheticEvent, newValue: string) => {
+    event.preventDefault();
+    searchQuery({ ...parameters, value: newValue });
   };
   const searchQuery = async (params: Params) => {
     const tokenResponse = await getToken(null).unwrap();
@@ -52,7 +53,7 @@ const CatalogComponent = () => {
   };
 
   const handleChangePage = (event: React.ChangeEvent<unknown>, value: number) => {
-    (event as React.ChangeEvent<HTMLElement>).preventDefault();
+    event.preventDefault();
     setParameters({ ...parameters, offset: value });
     searchQuery({ offset: value });
   };
@@ -112,6 +113,7 @@ const CatalogComponent = () => {
                 minPrice: 10000,
                 maxPrice: 500000,
                 search: '',
+                value: 'All products',
               })
             }
           >
@@ -120,10 +122,10 @@ const CatalogComponent = () => {
         </Box>
       </Box>
       <Box sx={styles.content}>
-        <Tabs value={value} onChange={handleChange} sx={styles.navButton}>
-          <Tab value={0} label="All products" />
-          <Tab value={1} label="New products" />
-          <Tab value={2} label="Sale products" />
+        <Tabs value={parameters.value} onChange={handleChange} sx={styles.navButton}>
+          <Tab value={'All products'} label="All products" />
+          <Tab value={'New products'} label="New products" />
+          <Tab value={'Sale products'} label="Sale products" />
         </Tabs>
         <Box sx={styles.controllers}>
           <TextField
@@ -142,7 +144,6 @@ const CatalogComponent = () => {
               label="Sort By :"
               onChange={(event) => searchQuery({ sort: event.target.value, offset: 1 })}
             >
-
               <MenuItem value={'default'}>Default</MenuItem>
               <MenuItem value={'price asc'}>Price (Cheaper at first)</MenuItem>
               <MenuItem value={'price desc'}>Price (Expensive at first)</MenuItem>

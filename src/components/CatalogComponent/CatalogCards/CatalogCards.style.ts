@@ -26,5 +26,28 @@ export const styles = {
   cardButton: {},
   price: {
     marginTop: '10px',
+    marginLeft: '20px',
+    fontSize: '15px',
+    textDecoration: 'line-through',
+  },
+  productName: {
+    height: '50px',
+    marginBottom: '30px',
+  },
+  discountedPrice: {
+    display: 'flex',
+  },
+  discountedLabel: {
+    display: 'flex',
+    width: '80px',
+    height: '50px',
+    backgroundColor: 'yellow',
+    position: 'absolute',
+    marginTop: '-300px',
+    marginLeft: '-16px',
+    borderRadius: '0px 20px 20px',
+    alignItems: 'center',
+    justifyContent: 'center',
+    fontSize: '25px',
   },
 };
