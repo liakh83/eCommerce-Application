@@ -31,6 +31,12 @@ export const getProductTypesApi = api.injectEndpoints({
           queryParams.append('fuzzyLevel', `${userInf.search.length <= 2 ? 0 : userInf.search.length <= 5 ? 1 : 2}`);
           queryParams.append('text.en', `${userInf.search}`);
         }
+        if (userInf.value === 'Sale products') {
+          queryParams.append(
+            'filter.query',
+            `variants.prices.discounted.discount.id:"7f5f67c8-ec4a-4306-ad92-53c79ff5693d"`,
+          );
+        }
         return {
           url: `${CTP_API_URL}/${CTP_PROJECT_KEY}/product-projections/search?limit=9&${queryParams}`,
           method: 'GET',
@@ -39,7 +45,6 @@ export const getProductTypesApi = api.injectEndpoints({
           },
         };
       },
-
     }),
   }),
 });

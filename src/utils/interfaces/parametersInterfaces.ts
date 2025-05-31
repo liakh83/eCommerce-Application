@@ -7,6 +7,7 @@ export interface Params {
   minPrice?: number;
   maxPrice?: number;
   search?: string;
+  value?: string;
 }
 
 export type Product = {
@@ -14,10 +15,17 @@ export type Product = {
   masterVariant: {
     sku: string;
     images: { url: string }[];
-    prices: { value: { centAmount: number } }[];
+    prices: Prices[];
   };
 };
-
+export interface Prices {
+  value: { centAmount: number };
+  discounted: {
+    value: {
+      centAmount: number;
+    };
+  };
+}
 export interface Results {
   results: Product[];
   total: number;
