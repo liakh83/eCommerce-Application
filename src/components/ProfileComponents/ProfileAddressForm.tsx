@@ -123,7 +123,7 @@ const ProfileAddressForm = () => {
         actions: [
           {
             action: 'changeAddress',
-            addressId: userData.shippingAddressIds[0],
+            addressId: userData.addresses[0].id,
             address: {
               streetName: formData.shippingAddressStreet,
               city: formData.shippingAddressCity,
@@ -133,7 +133,7 @@ const ProfileAddressForm = () => {
           },
           {
             action: 'changeAddress',
-            addressId: userData.billingAddressIds[0],
+            addressId: userData.addresses[1].id,
             address: {
               streetName: formData.billingAddressStreet,
               city: formData.billingAddressCity,
@@ -165,8 +165,6 @@ const ProfileAddressForm = () => {
   const handleToggleEdit = () => {
     if (isDisabled) {
       setIsDisabled(false);
-    } else {
-      handleSubmit(onSubmit)();
     }
   };
 
@@ -310,8 +308,13 @@ const ProfileAddressForm = () => {
             label="Set Billing Address as default"
           />
         </Box>
-        <Button type="button" onClick={handleToggleEdit} variant="contained" sx={styles.buttonBox}>
-          {isDisabled ? 'Edit ✏️' : 'Save 📄'}
+        <Button
+          type={isDisabled ? 'button' : 'submit'}
+          onClick={handleToggleEdit}
+          variant="contained"
+          sx={styles.buttonBox}
+        >
+          {isDisabled ? 'Edit ✏️' : 'Double click to save 📄'}
         </Button>
       </Box>
       <Snackbar open={open} autoHideDuration={6000} onClose={() => setOpen(false)}>

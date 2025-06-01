@@ -22,9 +22,10 @@ export const styles = {
     display: 'flex',
     alignItems: 'start',
     flexDirection: { md: 'row', sm: 'column', xs: 'column' },
+    width: '100%',
   },
   listBox: {
-    width: { md: '240px', sm: '100%', xs: '100%' },
+    width: { md: '240px', sm: '92%', xs: '92%' },
     border: '1px solid black',
     borderRadius: '10px',
     m: 3,
@@ -35,6 +36,7 @@ export const styles = {
     alignItems: 'center',
     gap: 2,
     mb: 2,
+    width: { md: '65vw', sm: '100%', xs: '100%' },
   },
   navButtons: {
     backgroundColor: '#fff',
