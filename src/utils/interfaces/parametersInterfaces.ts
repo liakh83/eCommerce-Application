@@ -1,13 +1,13 @@
 export interface Params {
-  category?: string;
-  sort?: string;
-  price?: string;
-  token?: string;
-  offset?: number;
-  minPrice?: number;
-  maxPrice?: number;
-  search?: string;
-  value?: string;
+  category: string;
+  sort: string;
+  price: string;
+  token: string;
+  offset: number;
+  minPrice: number;
+  maxPrice: number;
+  search: string;
+  value: string;
 }
 
 export type Product = {
