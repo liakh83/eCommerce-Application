@@ -10,6 +10,7 @@ export const styles = {
   },
 
   content: {
+    width: '100%',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',

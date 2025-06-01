@@ -6,7 +6,7 @@ const CTP_PROJECT_KEY = import.meta.env.VITE_CTP_PROJECT_KEY;
 
 export const getProductTypesApi = api.injectEndpoints({
   endpoints: (builder) => ({
-    getProductTypes: builder.mutation({
+    getProductTypes: builder.query({
       query: (userInf: Params) => {
         const queryParams = new URLSearchParams();
         if (userInf.sort && userInf.sort !== 'default') {
@@ -49,4 +49,4 @@ export const getProductTypesApi = api.injectEndpoints({
   }),
 });
 
-export const { useGetProductTypesMutation } = getProductTypesApi;
+export const { useGetProductTypesQuery } = getProductTypesApi;

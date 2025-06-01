@@ -2,22 +2,64 @@ export const styles = {
   productContainer: {
     display: 'flex',
     flexDirection: 'column',
-    alingItems: 'center',
+    alignItems: 'center',
     justifyContent: 'center',
     maxWidth: '1440px',
+    width: '100%',
+    margin: '0 auto',
     p: 2,
-    gar: 1,
+    gap: 1,
+    '@media (max-width: 500px)': {
+      pl: 1,
+      pr: 1,
+    },
+  },
+
+  swiperWrapper: {
+    position: 'relative',
+    display: 'flex',
+    width: '100%',
+    maxWidth: '400px',
+    maxHeight: '400px',
   },
 
   imgContainer: {
-    display: 'flex',
-    maxWidth: '300px',
-    maxHeight: '300px',
-    m: 1,
+    display: 'block',
+    width: '100%',
+    height: 'auto',
+    objectFit: 'contain',
   },
 
   button: {
-    m: 1,
+    mt: 2,
     maxWidth: '150px',
+  },
+
+  arrowLeft: {
+    position: 'absolute',
+    top: '50%',
+    zIndex: 10,
+    color: 'var(--mui-primary)',
+    backgroundColor: 'var(--color-base)',
+    left: '-50px',
+    transform: 'translateY(-50%)',
+    transition: 'left 0.3s ease',
+    '@media (max-width: 500px)': {
+      left: '0px',
+    },
+  },
+
+  arrowRight: {
+    position: 'absolute',
+    top: '50%',
+    zIndex: 10,
+    color: 'var(--mui-primary)',
+    backgroundColor: 'var(--color-base)',
+    right: '-50px',
+    transform: 'translateY(-50%)',
+    transition: 'right 0.3s ease',
+    '@media (max-width: 500px)': {
+      right: '0px',
+    },
   },
 };
