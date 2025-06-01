@@ -11,7 +11,6 @@ import ProfileInfoForm from '@/components/ProfileComponents/ProfileInfoForm';
 import ProfilePasswordForm from '@/components/ProfileComponents/ProfilePasswordForm';
 import ProfileAddressForm from '@/components/ProfileComponents/ProfileAddressForm';
 import CatalogPage from '@components/CatalogComponent';
-import { fetchProductTypesLoader as productsLoader } from '@/routers/loader/loadingProducts';
 import ProductPage from '@pages/ProductPage';
 
 export const AppRouter = createBrowserRouter([
@@ -22,7 +21,7 @@ export const AppRouter = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to="/main" replace /> },
       { path: 'main', element: <MainPage /> },
-      { path: 'catalog', element: <CatalogPage />, loader: productsLoader },
+      { path: 'catalog', element: <CatalogPage /> },
       { path: 'about_us', element: <Error404 /> },
       {
         path: 'login',

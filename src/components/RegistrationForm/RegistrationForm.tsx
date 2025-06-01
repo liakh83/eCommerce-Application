@@ -31,6 +31,7 @@ import { useSignUpUserMutation } from '@/api/singUpUserApi';
 import { ErrorMessage } from '@/utils/interfaces/errorMessageInterfaces';
 import { useDispatch } from 'react-redux';
 import { setToken } from '@/redux/loginSlice';
+import { useLoginTokensMutation } from '@/api/getLoginTokensApi';
 
 const currencies = [{ value: 'USA' }, { value: 'Canada' }];
 
@@ -62,6 +63,7 @@ const RegistrationForm = () => {
   const [signUpUser] = useSignUpUserMutation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const [getLoginTokens] = useLoginTokensMutation();
 
   const {
     register,
@@ -175,7 +177,11 @@ const RegistrationForm = () => {
             : {},
           token: token,
         }).unwrap();
-        dispatch(setToken({ token: token }));
+        const loginTokens = await getLoginTokens({
+          email: data.email,
+          password: data.password,
+        }).unwrap();
+        dispatch(setToken({ token: loginTokens.access_token }));
         setIsSuccessfulRegistration(true);
         setOpen(true);
         setTimeout(() => navigate('/main'), 1000);

@@ -3,6 +3,9 @@ import {
   Button,
   FormControl,
   InputLabel,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
   MenuItem,
   Pagination,
   Select,
@@ -15,106 +18,116 @@ import {
 import { styles } from './Catalog.style';
 import { CatalogCards } from './CatalogCards/CatalogCards';
 import { useState } from 'react';
-import { useGetTokenMutation } from '@/api/getTokenApi';
-import { useGetProductTypesMutation } from '@/api/getProductTypesApi';
-import { useLoaderData } from 'react-router-dom';
-import { Params, Results } from '@/utils/interfaces/parametersInterfaces';
-
-const searchParameters = {
-  category: '',
-  sort: 'default',
-  price: '',
-  token: '',
-  offset: 1,
-  minPrice: 10000,
-  maxPrice: 500000,
-  search: '',
-  value: 'All products',
-};
+import { useGetProductTypesQuery } from '@/api/getProductTypesApi';
+import { Params } from '@/utils/interfaces/parametersInterfaces';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '@/redux/store';
+import { setCatalogParam } from '@/redux/catalogSlice';
+import LaptopIcon from '@mui/icons-material/Laptop';
+import PowerSettingsNewIcon from '@mui/icons-material/PowerSettingsNew';
+import ScreenshotMonitorIcon from '@mui/icons-material/ScreenshotMonitor';
 
 const CatalogComponent = () => {
-  const { products } = useLoaderData<{ products: Results }>();
-  const [parameters, setParameters] = useState(searchParameters);
-  const [cards, setCards] = useState<Results>(products);
-  const [getToken] = useGetTokenMutation();
-  const [getProduct] = useGetProductTypesMutation();
+  const dispatch = useDispatch();
+  const products = useSelector((state: RootState) => state.catalog.catalogParam);
+  const token = useSelector((state: RootState) => state.token.token);
+  const { data, isLoading } = useGetProductTypesQuery({ ...products, token: token });
+  const [price, setPrice] = useState<Params>({ ...products });
+
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
 
   const handleChange = (event: React.SyntheticEvent, newValue: string) => {
     event.preventDefault();
-    searchQuery({ ...parameters, value: newValue });
-  };
-  const searchQuery = async (params: Params) => {
-    const tokenResponse = await getToken(null).unwrap();
-    const token = tokenResponse.access_token;
-    setParameters({ ...parameters, ...params });
-    const productsResponse = await getProduct({ ...parameters, ...params, token: token }).unwrap();
-    setCards(productsResponse);
-    return productsResponse;
+    dispatch(setCatalogParam({ ...products, value: newValue }));
   };
 
   const handleChangePage = (event: React.ChangeEvent<unknown>, value: number) => {
     event.preventDefault();
-    setParameters({ ...parameters, offset: value });
-    searchQuery({ offset: value });
+    dispatch(setCatalogParam({ ...products, offset: value }));
   };
 
   const handleChangePrice = (event: Event, value: number[]) => {
     event.preventDefault();
-    setParameters({ ...parameters, minPrice: value[0] * 5 * 1000, maxPrice: value[1] * 5 * 1000 });
+    setPrice({ ...products, minPrice: value[0] * 5 * 1000, maxPrice: value[1] * 5 * 1000 });
   };
 
   return (
     <Box sx={styles.catalogPage}>
       <Box sx={styles.sidebar}>
         <Typography>Category</Typography>
-        <Typography onClick={() => searchQuery({ category: '988e8af4-b1ea-434a-ba20-e85ad7ecf3b4', offset: 1 })}>
-          Laptop
-        </Typography>
-        <Typography onClick={() => searchQuery({ category: '9902e93a-624c-4982-b966-140cac2836c9', offset: 1 })}>
-          PK
-        </Typography>
-        <Typography onClick={() => searchQuery({ category: 'f7f2b5b2-098d-43e8-b085-56a7f96f486e', offset: 1 })}>
-          Monitors
-        </Typography>
+        <ListItemButton
+          onClick={() =>
+            dispatch(setCatalogParam({ ...products, category: '988e8af4-b1ea-434a-ba20-e85ad7ecf3b4', offset: 1 }))
+          }
+        >
+          <ListItemIcon>
+            <LaptopIcon />
+          </ListItemIcon>
+          <ListItemText primary="Laptop" />
+        </ListItemButton>
+        <ListItemButton
+          onClick={() =>
+            dispatch(setCatalogParam({ ...products, category: '9902e93a-624c-4982-b966-140cac2836c9', offset: 1 }))
+          }
+        >
+          <ListItemIcon>
+            <PowerSettingsNewIcon />
+          </ListItemIcon>
+          <ListItemText primary="PK" />
+        </ListItemButton>
+        <ListItemButton
+          onClick={() =>
+            dispatch(setCatalogParam({ ...products, category: 'f7f2b5b2-098d-43e8-b085-56a7f96f486e', offset: 1 }))
+          }
+        >
+          <ListItemIcon>
+            <ScreenshotMonitorIcon />
+          </ListItemIcon>
+          <ListItemText primary="Monitors" />
+        </ListItemButton>
         <Box sx={styles.inputPrice}>
           <Typography>Price</Typography>
           <TextField
             type="number"
             size="small"
-            value={parameters.minPrice / 100}
-            onChange={(event) => setParameters({ ...parameters, minPrice: Number(event.target.value) * 100 })}
-            onBlur={() => searchQuery({ offset: 1 })}
+            value={price.minPrice / 100}
+            onChange={(event) => setPrice({ ...products, minPrice: Number(event.target.value) * 100 })}
+            onBlur={() => dispatch(setCatalogParam({ ...price, offset: 1 }))}
           />
           <TextField
             type="number"
             size="small"
-            value={parameters.maxPrice / 100}
-            onChange={(event) => setParameters({ ...parameters, maxPrice: Number(event.target.value) * 100 })}
-            onBlur={() => searchQuery({ offset: 1 })}
+            value={price.maxPrice / 100}
+            onChange={(event) => setPrice({ ...products, maxPrice: Number(event.target.value) * 100 })}
+            onBlur={() => dispatch(setCatalogParam({ ...price, offset: 1 }))}
           />
           <Slider
             size="small"
             aria-label="Small"
             min={2}
-            value={[parameters.minPrice / 5 / 1000, parameters.maxPrice / 5 / 1000]}
+            value={[price.minPrice / 5 / 1000, price.maxPrice / 5 / 1000]}
             onChange={handleChangePrice}
-            onMouseUp={() => searchQuery({ offset: 1 })}
+            onChangeCommitted={() => dispatch(setCatalogParam({ ...price, offset: 1 }))}
           />
           <Typography>Size</Typography>
           <Button
             variant="outlined"
             onClick={() =>
-              searchQuery({
-                category: '',
-                sort: 'default',
-                price: '',
-                token: '',
-                offset: 1,
-                minPrice: 10000,
-                maxPrice: 500000,
-                search: '',
-                value: 'All products',
-              })
+              dispatch(
+                setCatalogParam({
+                  category: '',
+                  sort: 'default',
+                  price: '',
+                  token: '',
+                  offset: 1,
+                  minPrice: 10000,
+                  maxPrice: 500000,
+                  search: '',
+                  value: 'All products',
+                }),
+              )
             }
           >
             Reset
@@ -122,16 +135,16 @@ const CatalogComponent = () => {
         </Box>
       </Box>
       <Box sx={styles.content}>
-        <Tabs value={parameters.value} onChange={handleChange} sx={styles.navButton}>
+        <Tabs value={products.value} onChange={handleChange} sx={styles.navButton}>
           <Tab value={'All products'} label="All products" />
-          <Tab value={'New products'} label="New products" />
           <Tab value={'Sale products'} label="Sale products" />
         </Tabs>
         <Box sx={styles.controllers}>
           <TextField
             size="small"
             label="search..."
-            onChange={(event) => searchQuery({ ...parameters, search: event.target.value, offset: 1 })}
+            value={products.search}
+            onChange={(event) => dispatch(setCatalogParam({ ...products, search: event.target.value, offset: 1 }))}
           />
           <FormControl>
             <InputLabel id="sort-product-label">Sort By :</InputLabel>
@@ -140,9 +153,9 @@ const CatalogComponent = () => {
               size="small"
               labelId="sort-product-label"
               id="sort-product"
-              defaultValue={'default'}
+              value={products.sort}
               label="Sort By :"
-              onChange={(event) => searchQuery({ sort: event.target.value, offset: 1 })}
+              onChange={(event) => dispatch(setCatalogParam({ ...products, sort: event.target.value, offset: 1 }))}
             >
               <MenuItem value={'default'}>Default</MenuItem>
               <MenuItem value={'price asc'}>Price (Cheaper at first)</MenuItem>
@@ -152,17 +165,17 @@ const CatalogComponent = () => {
           </FormControl>
         </Box>
         <Pagination
-          count={Math.ceil(cards.total / 9)}
+          count={Math.ceil(data.total / 9)}
           color="primary"
-          page={parameters.offset}
+          page={products.offset}
           onChange={handleChangePage}
         />
 
-        <Box sx={styles.productsContainer}>{<CatalogCards cards={cards} />}</Box>
+        <Box sx={styles.productsContainer}>{<CatalogCards cards={data} />}</Box>
         <Pagination
-          count={Math.ceil(cards.total / 9)}
+          count={Math.ceil(data.total / 9)}
           color="primary"
-          page={parameters.offset}
+          page={products.offset}
           onChange={handleChangePage}
         />
       </Box>

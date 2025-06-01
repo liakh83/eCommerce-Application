@@ -3,6 +3,11 @@ export const styles = {
     width: '300px',
     height: '420px',
     border: ' 1px solid',
+    transition: 'all 0.5s',
+    ':hover': {
+      transform: 'scale(1.03)',
+      borderColor: 'red',
+    },
   },
   imgContainer: {
     height: '220px',
@@ -19,6 +24,7 @@ export const styles = {
     flexDirection: 'row',
     textAlgin: 'center',
     m: '20px',
+    transitionDuration: '5s',
   },
   button: {
     backgroundColor: 'red',
