@@ -56,4 +56,12 @@ export const styles = {
     justifyContent: 'center',
     fontSize: '25px',
   },
+  notproducts: {
+    width: '100%',
+    height: '500px',
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center ',
+    fontSize: '30px',
+  },
 };
