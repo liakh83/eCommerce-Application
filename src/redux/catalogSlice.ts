@@ -16,6 +16,7 @@ const initialState: CatalogParam = {
     maxPrice: 500000,
     search: '',
     value: 'All products',
+    selectedIndex: '3',
   },
 };
 

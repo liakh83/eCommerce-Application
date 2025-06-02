@@ -7,6 +7,9 @@ export const styles = {
     width: '100%',
     padding: 1,
     margin: 1,
+    '@media (max-width: 600px)': {
+      flexDirection: 'column',
+    },
   },
 
   layout: {
@@ -21,6 +24,9 @@ export const styles = {
     backgroundColor: 'var(--color-light)',
     borderRadius: 1,
     p: 1,
+    '@media (max-width: 600px)': {
+      width: '100%',
+    },
   },
 
   content: {
@@ -30,6 +36,9 @@ export const styles = {
     backgroundColor: 'var(--color-light)',
     borderRadius: 1,
     p: 1,
+    '@media (max-width: 600px)': {
+      width: '100%',
+    },
   },
 
   navButton: {
@@ -60,5 +69,41 @@ export const styles = {
   productsContainer: {
     // m:'auto'
     //  wight: '100%'
+  },
+  Slider: {
+    width: '90%',
+    alignSelf: 'center',
+  },
+  listContainer: {
+    '@media (max-width: 600px)': {
+      display: 'flex',
+    },
+  },
+  listButton: {
+    '@media (max-width: 600px)': {
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'center',
+    },
+  },
+  listIcon: {
+    '@media (max-width: 600px)': {
+      marginLeft: '30px',
+    },
+  },
+  header: {
+    '@media (max-width: 600px)': {
+      m: 'auto',
+    },
+  },
+  inputContainer: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 1,
+    '@media (max-width: 600px)': {
+      display: 'flex',
+      flexDirection: 'row',
+      justifyContent: 'center',
+    },
   },
 };

@@ -12,6 +12,7 @@ import ProfilePasswordForm from '@/components/ProfileComponents/ProfilePasswordF
 import ProfileAddressForm from '@/components/ProfileComponents/ProfileAddressForm';
 import CatalogPage from '@components/CatalogComponent';
 import ProductPage from '@pages/ProductPage';
+import { CatalogCards } from '@/components/CatalogComponent/CatalogCards/CatalogCards';
 
 export const AppRouter = createBrowserRouter([
   {
@@ -21,7 +22,16 @@ export const AppRouter = createBrowserRouter([
     children: [
       { index: true, element: <Navigate to="/main" replace /> },
       { path: 'main', element: <MainPage /> },
-      { path: 'catalog', element: <CatalogPage /> },
+      {
+        path: 'catalog',
+        element: <CatalogPage />,
+        children: [
+          { index: true, element: <CatalogCards /> },
+          { path: 'laptop/:selectedIndex/:id', element: <CatalogCards /> },
+          { path: 'PK/:selectedIndex/:id', element: <CatalogCards /> },
+          { path: 'monitors/:selectedIndex/:id', element: <CatalogCards /> },
+        ],
+      },
       { path: 'about_us', element: <Error404 /> },
       {
         path: 'login',

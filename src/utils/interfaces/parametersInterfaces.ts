@@ -8,6 +8,7 @@ export interface Params {
   maxPrice: number;
   search: string;
   value: string;
+  selectedIndex: string;
 }
 
 export type Product = {
@@ -32,7 +33,8 @@ export interface Results {
 }
 
 export interface Cards {
-  cards: {
+  data: {
     results: Product[];
+    total: number;
   };
 }
