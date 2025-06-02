@@ -106,4 +106,15 @@ export const styles = {
       justifyContent: 'center',
     },
   },
+  breadСrumbs: {
+    display: 'flex',
+  },
+  listItem: {
+    width: '100px',
+  },
+  breadСrumbsElems: {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center ',
+  },
 };

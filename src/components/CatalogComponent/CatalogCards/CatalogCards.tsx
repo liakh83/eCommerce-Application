@@ -34,7 +34,7 @@ export const CatalogCards = () => {
       {data.results.map((elem, n: number) => {
         const productName = elem.masterVariant.sku;
         return (
-          <Card sx={styles.basicContainer} key={n}>
+          <Card sx={styles.basicContainer} onClick={() => handleClick(elem.id)} key={n}>
             <CardMedia
               sx={styles.imgContainer}
               component="img"

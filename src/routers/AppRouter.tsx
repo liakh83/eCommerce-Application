@@ -27,9 +27,9 @@ export const AppRouter = createBrowserRouter([
         element: <CatalogPage />,
         children: [
           { index: true, element: <CatalogCards /> },
-          { path: 'laptop/:selectedIndex/:id', element: <CatalogCards /> },
-          { path: 'PK/:selectedIndex/:id', element: <CatalogCards /> },
-          { path: 'monitors/:selectedIndex/:id', element: <CatalogCards /> },
+          { path: ':categoryName/:selectedIndex/:id', element: <CatalogCards /> },
+          { path: ':categoryName/:selectedIndex/:id', element: <CatalogCards /> },
+          { path: ':categoryName/:selectedIndex/:id', element: <CatalogCards /> },
         ],
       },
       { path: 'about_us', element: <Error404 /> },
