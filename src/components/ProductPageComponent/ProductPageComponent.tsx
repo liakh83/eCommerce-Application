@@ -3,30 +3,40 @@ import { Box, Typography, Button, IconButton } from '@mui/material';
 import { styles } from './ProductPage.style';
 import { useGetProductByIdQuery } from '@/api/getProductByIdApi';
 import { useParams } from 'react-router-dom';
-import { useGetTokenMutation } from '@api/getTokenApi';
-import { useEffect, useRef, useState } from 'react';
-import { skipToken } from '@reduxjs/toolkit/query';
+import { useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 import { ChevronLeft, ChevronRight } from '@mui/icons-material';
 import { Swiper as SwiperClass } from 'swiper';
+import { tokenSelector } from '@/redux/tokenSlice';
+import { useSelector } from 'react-redux';
+import { Prices } from '@/utils/interfaces/parametersInterfaces';
 
 const ProductPageComponent = () => {
   const swiperRef = useRef<SwiperClass | null>(null);
-  const [getToken] = useGetTokenMutation();
-  const [token, setToken] = useState('');
+  const token = useSelector(tokenSelector);
   const { id } = useParams<{ id: string }>();
+  const { data } = useGetProductByIdQuery({ token, id: id || '' }, { skip: !id });
 
-  useEffect(() => {
-    getToken(null).then((res) => {
-      if ('data' in res) setToken(res.data.access_token);
-    });
-  }, [getToken]);
-
-  const { data } = useGetProductByIdQuery(token && id ? { token, id } : skipToken);
   if (!data) return <Typography>Loading...</Typography>;
-
   const images = data?.masterData.current.masterVariant.images || [];
+
+  const isDiscounted = (prices: Prices) => {
+    if (prices.discounted) {
+      return (
+        <>
+          <Typography sx={styles.discount} variant="h5">
+            {'$ ' + (prices.discounted.value.centAmount / 100).toFixed(2)}
+          </Typography>
+          <Typography variant="h5" sx={styles.price}>
+            {'$ ' + (prices.value.centAmount / 100).toFixed(2)}
+          </Typography>
+        </>
+      );
+    }
+    return <Typography variant="h5">{'$ ' + (prices.value.centAmount / 100).toFixed(2)}</Typography>;
+  };
+
   return (
     <Box sx={styles.productContainer}>
       <Typography variant="h5">{data?.masterData.current.masterVariant.sku}</Typography>
@@ -54,8 +64,8 @@ const ProductPageComponent = () => {
           ))}
         </Swiper>
       </Box>
-      <Typography>$ {data?.masterData.current.masterVariant.prices[0].value.centAmount / 100}</Typography>
-      <Typography>{data?.masterData.current.description?.['en-US']}</Typography>
+      <Box sx={styles.discountedPrice}>{isDiscounted(data.masterData.current.masterVariant.prices[0])}</Box>
+      <Typography>{data?.masterData.current.description?.['en']}</Typography>
       <Button variant="contained" size="small" sx={styles.button}>
         Add to card
       </Button>

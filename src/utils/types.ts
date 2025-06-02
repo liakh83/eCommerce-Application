@@ -5,9 +5,18 @@ export type Product = {
       masterVariant: {
         sku: string;
         images: { url: string }[];
-        prices: { value: { centAmount: number } }[];
+        prices: Prices[];
       };
       description?: { [locale: string]: string };
     };
   };
 };
+
+export interface Prices {
+  value: { centAmount: number };
+  discounted: {
+    value: {
+      centAmount: number;
+    };
+  };
+}

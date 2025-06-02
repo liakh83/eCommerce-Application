@@ -62,4 +62,19 @@ export const styles = {
       right: '0px',
     },
   },
+
+  price: {
+    marginTop: '10px',
+    marginLeft: '20px',
+    fontSize: '15px',
+    textDecoration: 'line-through',
+  },
+
+  discountedPrice: {
+    display: 'flex',
+  },
+
+  discount: {
+    color: 'var(--mui-primary)',
+  },
 };

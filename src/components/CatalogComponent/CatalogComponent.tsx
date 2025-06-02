@@ -26,11 +26,12 @@ import { setCatalogParam } from '@/redux/catalogSlice';
 import LaptopIcon from '@mui/icons-material/Laptop';
 import PowerSettingsNewIcon from '@mui/icons-material/PowerSettingsNew';
 import ScreenshotMonitorIcon from '@mui/icons-material/ScreenshotMonitor';
+import { tokenSelector } from '@/redux/tokenSlice';
 
 const CatalogComponent = () => {
   const dispatch = useDispatch();
   const products = useSelector((state: RootState) => state.catalog.catalogParam);
-  const token = useSelector((state: RootState) => state.token.token);
+  const token = useSelector(tokenSelector);
   const { data, isLoading } = useGetProductTypesQuery({ ...products, token: token });
   const [price, setPrice] = useState<Params>({ ...products });
 
