@@ -3,7 +3,7 @@ import { Box, Typography, Button, IconButton } from '@mui/material';
 import { styles } from './ProductPage.style';
 import { useGetProductByIdQuery } from '@/api/getProductByIdApi';
 import { useParams } from 'react-router-dom';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 import { ChevronLeft, ChevronRight } from '@mui/icons-material';
@@ -11,6 +11,7 @@ import { Swiper as SwiperClass } from 'swiper';
 import { tokenSelector } from '@/redux/tokenSlice';
 import { useSelector } from 'react-redux';
 import { Prices } from '@/utils/interfaces/parametersInterfaces';
+import ModalComponent from '@components/ModalComponent/ModalComponent';
 
 const ProductPageComponent = () => {
   const swiperRef = useRef<SwiperClass | null>(null);
@@ -18,8 +19,21 @@ const ProductPageComponent = () => {
   const { id } = useParams<{ id: string }>();
   const { data } = useGetProductByIdQuery({ token, id: id || '' }, { skip: !id });
 
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalImageUrl, setModalImageUrl] = useState('');
+
   if (!data) return <Typography>Loading...</Typography>;
   const images = data?.masterData.current.masterVariant.images || [];
+
+  const handleModalOpen = (url: string) => {
+    setModalImageUrl(url);
+    setIsModalOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setModalImageUrl('');
+    setIsModalOpen(false);
+  };
 
   const isDiscounted = (prices: Prices) => {
     if (prices.discounted) {
@@ -59,9 +73,16 @@ const ProductPageComponent = () => {
         >
           {images.map((image, index) => (
             <SwiperSlide key={index}>
-              <Box component={'img'} src={image.url} alt='"Paella dish' sx={styles.imgContainer} />
+              <Box
+                component={'img'}
+                src={image.url}
+                alt="Paella dish"
+                sx={styles.imgContainer}
+                onClick={() => handleModalOpen(image.url)}
+              />
             </SwiperSlide>
           ))}
+          <ModalComponent open={isModalOpen} onClose={handleModalClose} imageUrl={modalImageUrl} />
         </Swiper>
       </Box>
       <Box sx={styles.discountedPrice}>{isDiscounted(data.masterData.current.masterVariant.prices[0])}</Box>
