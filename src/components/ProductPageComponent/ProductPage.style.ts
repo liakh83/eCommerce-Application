@@ -41,8 +41,7 @@ export const styles = {
     top: '50%',
     zIndex: 10,
     color: 'var(--mui-primary)',
-    backgroundColor: 'var(--color-base)',
-    left: '-50px',
+    left: '-60px',
     transform: 'translateY(-50%)',
     transition: 'left 0.3s ease',
     '@media (max-width: 500px)': {
@@ -50,13 +49,16 @@ export const styles = {
     },
   },
 
+  chevronSize: {
+    fontSize: '44px',
+  },
+
   arrowRight: {
     position: 'absolute',
     top: '50%',
     zIndex: 10,
     color: 'var(--mui-primary)',
-    backgroundColor: 'var(--color-base)',
-    right: '-50px',
+    right: '-60px',
     transform: 'translateY(-50%)',
     transition: 'right 0.3s ease',
     '@media (max-width: 500px)': {
@@ -76,6 +78,23 @@ export const styles = {
   },
 
   discount: {
+    color: 'var(--mui-primary)',
+  },
+
+  content: {
+    position: 'relative',
+  },
+
+  image: {
+    width: '100%',
+    height: 'auto',
+  },
+
+  buttonClose: {
+    position: 'absolute',
+    top: '8px',
+    right: '8px',
+    zIndex: 10,
     color: 'var(--mui-primary)',
   },
 };
