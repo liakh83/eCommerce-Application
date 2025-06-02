@@ -112,6 +112,7 @@ export const styles = {
   listItem: {
     width: '100px',
   },
+
   breadСrumbsElems: {
     display: 'flex',
     justifyContent: 'center',
