@@ -1,11 +1,11 @@
 import { Box, Button, Card, CardActions, CardContent, CardMedia, Typography } from '@mui/material';
 import { styles } from './CatalogCards.style';
 import { Cards, Prices } from '@/utils/interfaces/parametersInterfaces';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useOutletContext } from 'react-router-dom';
 
-export const CatalogCards = ({ cards }: Cards) => {
+export const CatalogCards = () => {
   const navigate = useNavigate();
-
+  const { data } = useOutletContext<Cards>();
   const handleClick = (id: string) => {
     navigate(`/product/${id}`);
   };
@@ -27,7 +27,7 @@ export const CatalogCards = ({ cards }: Cards) => {
   };
   return (
     <Box sx={styles.products}>
-      {cards.results.map((elem, n: number) => {
+      {data.results.map((elem, n: number) => {
         const productName = elem.masterVariant.sku;
         return (
           <Card sx={styles.basicContainer} key={n}>

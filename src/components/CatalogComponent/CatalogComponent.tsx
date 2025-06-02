@@ -3,6 +3,7 @@ import {
   Button,
   FormControl,
   InputLabel,
+  List,
   ListItemButton,
   ListItemIcon,
   ListItemText,
@@ -16,7 +17,6 @@ import {
   Typography,
 } from '@mui/material';
 import { styles } from './Catalog.style';
-import { CatalogCards } from './CatalogCards/CatalogCards';
 import { useState } from 'react';
 import { useGetProductTypesQuery } from '@/api/getProductTypesApi';
 import { Params } from '@/utils/interfaces/parametersInterfaces';
@@ -26,14 +26,23 @@ import { setCatalogParam } from '@/redux/catalogSlice';
 import LaptopIcon from '@mui/icons-material/Laptop';
 import PowerSettingsNewIcon from '@mui/icons-material/PowerSettingsNew';
 import ScreenshotMonitorIcon from '@mui/icons-material/ScreenshotMonitor';
-import { tokenSelector } from '@/redux/tokenSlice';
+import { Outlet, useNavigate, useParams } from 'react-router-dom';
 
 const CatalogComponent = () => {
   const dispatch = useDispatch();
   const products = useSelector((state: RootState) => state.catalog.catalogParam);
-  const token = useSelector(tokenSelector);
-  const { data, isLoading } = useGetProductTypesQuery({ ...products, token: token });
+  const token = useSelector((state: RootState) => state.token.token);
+  const { id } = useParams<{ id: string }>();
+  const { selectedIndex } = useParams<{ selectedIndex: string }>();
+
+  const { data, isLoading } = useGetProductTypesQuery({
+    ...products,
+    category: id || '',
+    selectedIndex: selectedIndex || '3',
+    token: token,
+  });
   const [price, setPrice] = useState<Params>({ ...products });
+  const navigate = useNavigate();
 
   if (isLoading) {
     return <div>Loading...</div>;
@@ -54,65 +63,74 @@ const CatalogComponent = () => {
     setPrice({ ...products, minPrice: value[0] * 5 * 1000, maxPrice: value[1] * 5 * 1000 });
   };
 
+  const handleChangeCategory = (id: string, categoryName: string, selectedIndex: string) => {
+    dispatch(setCatalogParam({ ...products, category: id, offset: 1, selectedIndex: selectedIndex }));
+    navigate(`${categoryName}/${selectedIndex}/${id}`);
+  };
   return (
     <Box sx={styles.catalogPage}>
       <Box sx={styles.sidebar}>
-        <Typography>Category</Typography>
-        <ListItemButton
-          onClick={() =>
-            dispatch(setCatalogParam({ ...products, category: '988e8af4-b1ea-434a-ba20-e85ad7ecf3b4', offset: 1 }))
-          }
-        >
-          <ListItemIcon>
-            <LaptopIcon />
-          </ListItemIcon>
-          <ListItemText primary="Laptop" />
-        </ListItemButton>
-        <ListItemButton
-          onClick={() =>
-            dispatch(setCatalogParam({ ...products, category: '9902e93a-624c-4982-b966-140cac2836c9', offset: 1 }))
-          }
-        >
-          <ListItemIcon>
-            <PowerSettingsNewIcon />
-          </ListItemIcon>
-          <ListItemText primary="PK" />
-        </ListItemButton>
-        <ListItemButton
-          onClick={() =>
-            dispatch(setCatalogParam({ ...products, category: 'f7f2b5b2-098d-43e8-b085-56a7f96f486e', offset: 1 }))
-          }
-        >
-          <ListItemIcon>
-            <ScreenshotMonitorIcon />
-          </ListItemIcon>
-          <ListItemText primary="Monitors" />
-        </ListItemButton>
+        <Typography sx={styles.header}>Category</Typography>
+        <List component="nav" sx={styles.listContainer}>
+          <ListItemButton
+            sx={styles.listButton}
+            selected={`${selectedIndex}` === '0'}
+            onClick={() => handleChangeCategory('988e8af4-b1ea-434a-ba20-e85ad7ecf3b4', 'laptop', '0')}
+          >
+            <ListItemIcon sx={styles.listIcon}>
+              <LaptopIcon />
+            </ListItemIcon>
+            <ListItemText primary="Laptop" />
+          </ListItemButton>
+          <ListItemButton
+            sx={styles.listButton}
+            selected={`${selectedIndex}` === '1'}
+            onClick={() => handleChangeCategory('9902e93a-624c-4982-b966-140cac2836c9', 'PK', '1')}
+          >
+            <ListItemIcon sx={styles.listIcon}>
+              <PowerSettingsNewIcon />
+            </ListItemIcon>
+            <ListItemText primary="PK" />
+          </ListItemButton>
+          <ListItemButton
+            sx={styles.listButton}
+            selected={`${selectedIndex}` === '2'}
+            onClick={() => handleChangeCategory('f7f2b5b2-098d-43e8-b085-56a7f96f486e', 'monitors', '2')}
+          >
+            <ListItemIcon sx={styles.listIcon}>
+              <ScreenshotMonitorIcon />
+            </ListItemIcon>
+            <ListItemText primary="Monitors" />
+          </ListItemButton>
+        </List>
         <Box sx={styles.inputPrice}>
-          <Typography>Price</Typography>
-          <TextField
-            type="number"
-            size="small"
-            value={price.minPrice / 100}
-            onChange={(event) => setPrice({ ...products, minPrice: Number(event.target.value) * 100 })}
-            onBlur={() => dispatch(setCatalogParam({ ...price, offset: 1 }))}
-          />
-          <TextField
-            type="number"
-            size="small"
-            value={price.maxPrice / 100}
-            onChange={(event) => setPrice({ ...products, maxPrice: Number(event.target.value) * 100 })}
-            onBlur={() => dispatch(setCatalogParam({ ...price, offset: 1 }))}
-          />
+          <Typography sx={styles.header}>Price</Typography>
+          <Box sx={styles.inputContainer}>
+            <TextField
+              type="number"
+              size="small"
+              value={price.minPrice / 100}
+              onChange={(event) => setPrice({ ...products, minPrice: Number(event.target.value) * 100 })}
+              onBlur={() => dispatch(setCatalogParam({ ...price, offset: 1 }))}
+            />
+            <TextField
+              type="number"
+              size="small"
+              value={price.maxPrice / 100}
+              onChange={(event) => setPrice({ ...products, maxPrice: Number(event.target.value) * 100 })}
+              onBlur={() => dispatch(setCatalogParam({ ...price, offset: 1 }))}
+            />
+          </Box>
+
           <Slider
             size="small"
             aria-label="Small"
+            sx={styles.Slider}
             min={2}
             value={[price.minPrice / 5 / 1000, price.maxPrice / 5 / 1000]}
             onChange={handleChangePrice}
             onChangeCommitted={() => dispatch(setCatalogParam({ ...price, offset: 1 }))}
           />
-          <Typography>Size</Typography>
           <Button
             variant="outlined"
             onClick={() =>
@@ -127,6 +145,7 @@ const CatalogComponent = () => {
                   maxPrice: 500000,
                   search: '',
                   value: 'All products',
+                  selectedIndex: '3',
                 }),
               )
             }
@@ -172,7 +191,9 @@ const CatalogComponent = () => {
           onChange={handleChangePage}
         />
 
-        <Box sx={styles.productsContainer}>{<CatalogCards cards={data} />}</Box>
+        <Box sx={styles.productsContainer}>
+          <Outlet context={{ data }} />
+        </Box>
         <Pagination
           count={Math.ceil(data.total / 9)}
           color="primary"
