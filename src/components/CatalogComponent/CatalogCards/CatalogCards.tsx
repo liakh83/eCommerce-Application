@@ -25,6 +25,10 @@ export const CatalogCards = () => {
     }
     return <Typography variant="h5">{'$ ' + prices.value.centAmount / 100}</Typography>;
   };
+
+  if (data.total === 0) {
+    return <Box sx={styles.notproducts}> No products found </Box>;
+  }
   return (
     <Box sx={styles.products}>
       {data.results.map((elem, n: number) => {
