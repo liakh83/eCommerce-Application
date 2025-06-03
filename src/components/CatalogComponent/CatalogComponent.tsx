@@ -4,6 +4,7 @@ import {
   FormControl,
   InputLabel,
   List,
+  ListItem,
   ListItemButton,
   ListItemIcon,
   ListItemText,
@@ -26,7 +27,7 @@ import { setCatalogParam } from '@/redux/catalogSlice';
 import LaptopIcon from '@mui/icons-material/Laptop';
 import PowerSettingsNewIcon from '@mui/icons-material/PowerSettingsNew';
 import ScreenshotMonitorIcon from '@mui/icons-material/ScreenshotMonitor';
-import { Outlet, useNavigate, useParams } from 'react-router-dom';
+import { Outlet, useNavigate, useParams, Link as RouterLink } from 'react-router-dom';
 
 const CatalogComponent = () => {
   const dispatch = useDispatch();
@@ -34,6 +35,7 @@ const CatalogComponent = () => {
   const token = useSelector((state: RootState) => state.token.token);
   const { id } = useParams<{ id: string }>();
   const { selectedIndex } = useParams<{ selectedIndex: string }>();
+  const { categoryName } = useParams<{ categoryName: string }>();
 
   const { data, isLoading } = useGetProductTypesQuery({
     ...products,
@@ -67,6 +69,26 @@ const CatalogComponent = () => {
     dispatch(setCatalogParam({ ...products, category: id, offset: 1, selectedIndex: selectedIndex }));
     navigate(`${categoryName}/${selectedIndex}/${id}`);
   };
+
+  const handleChangePriceDel = () => {
+    setPrice({ ...products, minPrice: 10000, maxPrice: 500000 });
+    dispatch(
+      setCatalogParam({
+        category: '',
+        sort: 'default',
+        price: '',
+        token: '',
+        offset: 1,
+        minPrice: 10000,
+        maxPrice: 500000,
+        search: '',
+        value: 'All products',
+        selectedIndex: '3',
+      }),
+    );
+    navigate(``);
+  };
+
   return (
     <Box sx={styles.catalogPage}>
       <Box sx={styles.sidebar}>
@@ -131,30 +153,29 @@ const CatalogComponent = () => {
             onChange={handleChangePrice}
             onChangeCommitted={() => dispatch(setCatalogParam({ ...price, offset: 1 }))}
           />
-          <Button
-            variant="outlined"
-            onClick={() =>
-              dispatch(
-                setCatalogParam({
-                  category: '',
-                  sort: 'default',
-                  price: '',
-                  token: '',
-                  offset: 1,
-                  minPrice: 10000,
-                  maxPrice: 500000,
-                  search: '',
-                  value: 'All products',
-                  selectedIndex: '3',
-                }),
-              )
-            }
-          >
+          <Button variant="outlined" onClick={handleChangePriceDel}>
             Reset
           </Button>
         </Box>
       </Box>
       <Box sx={styles.content}>
+        <Box>
+          <List sx={styles.breadСrumbs}>
+            <ListItem component={RouterLink} to="/catalog" sx={styles.listItem}>
+              <ListItemText primary="catalog" text-align="center" />
+            </ListItem>
+            {categoryName ? (
+              <>
+                <Typography sx={styles.breadСrumbsElems}>{'>>>'}</Typography>
+                <ListItem component={RouterLink} to={`${categoryName}/${selectedIndex}/${id}`}>
+                  <ListItemText primary={`${categoryName}`} text-align="center" />
+                </ListItem>
+              </>
+            ) : (
+              ''
+            )}
+          </List>
+        </Box>
         <Tabs value={products.value} onChange={handleChange} sx={styles.navButton}>
           <Tab value={'All products'} label="All products" />
           <Tab value={'Sale products'} label="Sale products" />

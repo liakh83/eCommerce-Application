@@ -4,6 +4,7 @@ export const styles = {
     height: '420px',
     border: ' 1px solid',
     transition: 'all 0.5s',
+    cursor: 'pointer',
     ':hover': {
       transform: 'scale(1.03)',
       borderColor: 'red',
@@ -24,7 +25,6 @@ export const styles = {
     flexDirection: 'row',
     textAlgin: 'center',
     m: '20px',
-    transitionDuration: '5s',
   },
   button: {
     backgroundColor: 'red',
