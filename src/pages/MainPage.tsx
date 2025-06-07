@@ -1,12 +1,12 @@
-import { Box } from '@mui/material';
-import { lazy } from 'react';
+import { CircularProgress } from '@mui/material';
+import { lazy, Suspense } from 'react';
 
 const MainComponent = lazy(() => import('@components/MainComponent'));
 
 const MainPage = () => (
-  <Box>
+  <Suspense fallback={<CircularProgress />}>
     <MainComponent />
-  </Box>
+  </Suspense>
 );
 
 export default MainPage;

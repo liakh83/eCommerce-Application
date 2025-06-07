@@ -46,8 +46,11 @@
       "@utils/*": ["src/utils/*"],
       "@pages/*": ["src/pages/*"],
       "@UI/*": ["src/UI/*"],
-      "@interfaces/*":  ["src/utils/interfaces/*"],
-      "@redux/*":  ["src/redux/*"],
+      "@interfaces/*": ["src/utils/interfaces/*"],
+      "@redux/*": ["src/redux/*"],
+      "@layout/*": ["src/layout/*"],
+      "@CatalogCards/*": ["src/components/CatalogComponent/CatalogCards/*"],
+      "@schemes/*": ["src/utils/schemes/*"]
     }
   },
   "include": ["src"]

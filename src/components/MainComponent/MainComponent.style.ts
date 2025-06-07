@@ -9,6 +9,7 @@ export const styles = {
     padding: 1,
     margin: 1,
   },
+
   titleSemiBold: {
     letterSpacing: '0.06em',
     fontSize: '18px',

@@ -1,7 +1,7 @@
 import { Box, Typography, IconButton, Menu, MenuItem } from '@mui/material';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { useState } from 'react';
-import { styles } from '@/components/Header/blackPartComponents/blackPartComponents.styles';
+import { styles } from '@components/Header/blackPartComponents/blackPartComponents.styles';
 
 const WorkingHours = () => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -30,4 +30,5 @@ const WorkingHours = () => {
     </Box>
   );
 };
+
 export default WorkingHours;

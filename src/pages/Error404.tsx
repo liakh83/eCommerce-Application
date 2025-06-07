@@ -1,11 +1,12 @@
-import Form404 from '@/components/Form404/Form404.tsx';
-import { Box } from '@mui/material';
+import { CircularProgress } from '@mui/material';
+import { lazy, Suspense } from 'react';
 
-const Error404 = () => {
-  return (
-    <Box>
-      <Form404 />
-    </Box>
-  );
-};
+const Form404 = lazy(() => import('@components/Form404'));
+
+const Error404 = () => (
+  <Suspense fallback={<CircularProgress />}>
+    <Form404 />
+  </Suspense>
+);
+
 export default Error404;

@@ -1,8 +1,6 @@
-import { Params } from '@/utils/interfaces/parametersInterfaces';
+import { Params } from '@interfaces/parametersInterfaces';
 import { api } from '@api/api';
-
-const CTP_API_URL = import.meta.env.VITE_CTP_API_URL;
-const CTP_PROJECT_KEY = import.meta.env.VITE_CTP_PROJECT_KEY;
+import { ENV } from '@schemes/envSchema';
 
 export const getProductTypesApi = api.injectEndpoints({
   endpoints: (builder) => ({
@@ -38,7 +36,7 @@ export const getProductTypesApi = api.injectEndpoints({
           );
         }
         return {
-          url: `${CTP_API_URL}/${CTP_PROJECT_KEY}/product-projections/search?limit=9&${queryParams}`,
+          url: `${ENV.CTP_API_URL}/${ENV.CTP_PROJECT_KEY}/product-projections/search?limit=9&${queryParams}`,
           method: 'GET',
           headers: {
             Authorization: `Bearer ${userInf.token}`,

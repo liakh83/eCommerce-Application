@@ -6,6 +6,7 @@ export const styles = {
     justifyContent: 'center',
     width: '100%',
   },
+
   blackPart: {
     height: '44px',
     width: '100%',
@@ -15,12 +16,14 @@ export const styles = {
     justifyContent: 'space-around',
     color: '#fff',
   },
+
   blackPartContainer: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
     width: '100%',
   },
+
   whitePart: {
     height: '92px',
     background: '#fff',
@@ -29,19 +32,23 @@ export const styles = {
     alignItems: 'center',
     justifyContent: 'space-between',
   },
+
   imgAvatar: {
     width: 36,
     height: 36,
     backgroundColor: '#add8e6',
   },
+
   imgLogo: {
     width: 33,
     height: 32,
     display: { md: 'block', sm: 'block', xs: 'none' },
   },
+
   imgLogoLink: {
     display: { md: 'block', sm: 'block', xs: 'none' },
   },
+
   navButtons: {
     backgroundColor: '#fff',
     color: '#000',
@@ -53,47 +60,57 @@ export const styles = {
       backgroundColor: '#D3D3D3',
     },
   },
+
   activeButton: {
     backgroundColor: '#DCDCDC',
     textDecoration: 'underline',
     pointerEvents: 'none',
   },
+
   usersButtons: {
     display: 'flex',
     minWidth: '12%',
     justifyContent: 'space-between',
   },
+
   burgerMenu: {
     display: { md: 'none', sm: 'none', xs: 'block' },
   },
+
   boxMenu: {
     width: '80%',
     maxWidth: 300,
     padding: 2,
   },
+
   navList: {
     display: 'flex',
     flexDirection: 'column',
     alginItems: 'center',
     justifyContent: 'center',
   },
+
   bigAvatarBox: {
     display: 'flex',
     alginItems: 'center',
     justifyContent: 'center',
     marginBottom: '20px',
   },
+
   slideMenu: {
     borderBottom: '1px solid #ccc',
     textAlign: 'left',
   },
+
   textButtonSlideMenu: {
     fontSize: '1.1rem',
     fontWeight: 500,
   },
+
   rowMenu: {
     display: { md: 'block', sm: 'block', xs: 'none' },
   },
+
   bigAvatar: {
     width: '100px',
     height: '100px',

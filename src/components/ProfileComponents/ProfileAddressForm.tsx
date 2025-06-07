@@ -13,12 +13,14 @@ import {
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { profileAddressSchema } from '@utils/profileAddressSchema';
-import { profileAddressData } from '@utils/profileAddressSchema';
+import { profileAddressSchema } from '@/utils/schemes/profileAddressSchema';
+import { profileAddressData } from '@/utils/schemes/profileAddressSchema';
 import { checkboxContainer, style, styles } from '@components/ProfileComponents/Profile.styles';
 import { useOutletContext } from 'react-router-dom';
 import { OutletContextType } from '@interfaces/profileInterfaces';
 import { useUpdateUserProfileMutation } from '@api/updateProfileApi';
+import { extractErrorMessage } from '@/utils/errorHelpers';
+import { mapUserAddressesToForm } from '@/utils/formMappers';
 
 const ProfileAddressForm = () => {
   const { userData, token, refetch } = useOutletContext<OutletContextType>();
@@ -39,33 +41,16 @@ const ProfileAddressForm = () => {
     setValue,
     getValues,
   } = useForm<profileAddressData>({
-    defaultValues: {
-      shippingAddressStreet: userData.addresses[0].streetName,
-      shippingAddressCity: userData.addresses[0].city,
-      shippingAddressPostalCode: userData.addresses[0].postalCode,
-      shippingAddressCountry: userData.addresses[0].country === 'US' ? 'USA' : 'Canada',
-      billingAddressStreet: userData.addresses[1].streetName,
-      billingAddressCity: userData.addresses[1].city,
-      billingAddressPostalCode: userData.addresses[1].postalCode,
-      billingAddressCountry: userData.addresses[1].country === 'US' ? 'USA' : 'Canada',
-    },
+    defaultValues: mapUserAddressesToForm(userData),
     resolver: zodResolver(profileAddressSchema),
     mode: 'onChange',
   });
   watch('billingAddressStreet');
   watch('billingAddressCity');
   watch('billingAddressPostalCode');
+
   useEffect(() => {
-    reset({
-      shippingAddressStreet: userData.addresses[0].streetName,
-      shippingAddressCity: userData.addresses[0].city,
-      shippingAddressPostalCode: userData.addresses[0].postalCode,
-      shippingAddressCountry: userData.addresses[0].country === 'US' ? 'USA' : 'Canada',
-      billingAddressStreet: userData.addresses[1].streetName,
-      billingAddressCity: userData.addresses[1].city,
-      billingAddressPostalCode: userData.addresses[1].postalCode,
-      billingAddressCountry: userData.addresses[1].country === 'US' ? 'USA' : 'Canada',
-    });
+    reset(mapUserAddressesToForm(userData));
   }, [userData, reset]);
 
   const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -83,12 +68,14 @@ const ProfileAddressForm = () => {
       register('billingAddressPostalCode').onChange(event);
     }
   };
+
   const handleShippingAddressStreetChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     register('shippingAddressStreet').onChange(e);
     if (isShippingAddress) {
       setValue('billingAddressStreet', e.target.value);
     }
   };
+
   const handleShippingAddressCityChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     register('shippingAddressCity').onChange(e);
     if (isShippingAddress) {
@@ -102,6 +89,7 @@ const ProfileAddressForm = () => {
       setValue('billingAddressPostalCode', e.target.value);
     }
   };
+
   const handleShippingAddressCountry = (e: React.ChangeEvent<HTMLInputElement>) => {
     register('shippingAddressCountry').onChange(e);
     trigger('shippingAddressPostalCode');
@@ -146,18 +134,7 @@ const ProfileAddressForm = () => {
       await refetch();
       setIsDisabled(true);
     } catch (err: unknown) {
-      let message = 'Problem with update';
-      if (
-        typeof err === 'object' &&
-        err !== null &&
-        'data' in err &&
-        typeof (err as { data?: unknown }).data === 'object' &&
-        (err as { data?: { message?: unknown } }).data?.message &&
-        typeof (err as { data?: { message?: unknown } }).data?.message === 'string'
-      ) {
-        message = (err as { data: { message: string } }).data.message;
-      }
-      setErrorMessage(message);
+      setErrorMessage(extractErrorMessage(err));
       setOpen(true);
     }
   };

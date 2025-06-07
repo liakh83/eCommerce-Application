@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
+import LoginSkeleton from '@UI/Skeletons/Skeletons';
 
-const LoginSkeleton = lazy(() => import('@UI/Skeletons'));
 const LoginForm = lazy(() => import('@components/LoginForm'));
 
 const LoginPage = () => (

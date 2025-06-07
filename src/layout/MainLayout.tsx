@@ -1,10 +1,10 @@
-import { styles } from '@/App.style';
+import { styles } from '@layout/MainLayout.style';
 import { Box } from '@mui/material';
-import Footer from '@/components/Footer/Footer.tsx';
-import Header from '@/components/Header/Header.tsx';
+import Footer from '@components/Footer/Footer';
+import Header from '@components/Header/Header';
 import { Outlet } from 'react-router-dom';
 
-const App = () => {
+const MainLayout = () => {
   return (
     <Box sx={styles.app}>
       <Box component="header" sx={styles.header}>
@@ -20,4 +20,4 @@ const App = () => {
   );
 };
 
-export default App;
+export default MainLayout;

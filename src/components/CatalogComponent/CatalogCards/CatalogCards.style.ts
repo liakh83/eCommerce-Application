@@ -10,12 +10,14 @@ export const styles = {
       borderColor: 'red',
     },
   },
+
   imgContainer: {
     height: '220px',
     width: '250px',
     backgroundSize: 'contain',
     m: 'auto',
   },
+
   products: {
     display: 'flex',
     flexWrap: 'wrap',
@@ -26,23 +28,27 @@ export const styles = {
     textAlgin: 'center',
     m: '20px',
   },
+
   button: {
     backgroundColor: 'red',
   },
-  cardButton: {},
+
   price: {
     marginTop: '10px',
     marginLeft: '20px',
     fontSize: '15px',
     textDecoration: 'line-through',
   },
+
   productName: {
     height: '50px',
     marginBottom: '30px',
   },
+
   discountedPrice: {
     display: 'flex',
   },
+
   discountedLabel: {
     display: 'flex',
     width: '80px',
@@ -56,7 +62,8 @@ export const styles = {
     justifyContent: 'center',
     fontSize: '25px',
   },
-  notproducts: {
+
+  notProducts: {
     width: '100%',
     height: '500px',
     display: 'flex',

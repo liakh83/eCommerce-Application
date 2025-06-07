@@ -2,12 +2,14 @@ import { Box, TextField, Typography, Button, Avatar, Snackbar, Alert } from '@mu
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { profileInfoSchema } from '@utils/profileInfoSchema';
-import { profileInfoData } from '@/utils/profileInfoSchema';
+import { profileInfoSchema } from '@/utils/schemes/profileInfoSchema';
+import { profileInfoData } from '@/utils/schemes/profileInfoSchema';
 import { styles } from '@components/ProfileComponents/Profile.styles';
 import { useOutletContext } from 'react-router-dom';
 import { OutletContextType } from '@interfaces/profileInterfaces';
 import { useUpdateUserProfileMutation } from '@api/updateProfileApi';
+import { extractErrorMessage } from '@/utils/errorHelpers';
+import { mapUserInfoToForm } from '@/utils/formMappers';
 
 const ProfileInfoForm = () => {
   const { userData, token, refetch } = useOutletContext<OutletContextType>();
@@ -22,22 +24,12 @@ const ProfileInfoForm = () => {
     reset,
     formState: { errors },
   } = useForm<profileInfoData>({
-    defaultValues: {
-      email: userData.email,
-      firstName: userData.firstName,
-      lastName: userData.lastName,
-      dateOfBirth: userData.dateOfBirth,
-    },
+    defaultValues: mapUserInfoToForm(userData),
     resolver: zodResolver(profileInfoSchema),
     mode: 'onChange',
   });
   useEffect(() => {
-    reset({
-      email: userData.email,
-      firstName: userData.firstName,
-      lastName: userData.lastName,
-      dateOfBirth: userData.dateOfBirth,
-    });
+    reset(mapUserInfoToForm(userData));
   }, [userData, reset]);
 
   const onSubmit = async (formData: profileInfoData) => {
@@ -66,19 +58,7 @@ const ProfileInfoForm = () => {
         await refetch();
         setIsDisabled(true);
       } catch (err: unknown) {
-        let message = 'Problem with update';
-        if (
-          typeof err === 'object' &&
-          err !== null &&
-          'data' in err &&
-          typeof (err as { data?: unknown }).data === 'object' &&
-          (err as { data?: { message?: unknown } }).data?.message &&
-          typeof (err as { data?: { message?: unknown } }).data?.message === 'string'
-        ) {
-          message = (err as { data: { message: string } }).data.message;
-        }
-
-        setErrorMessage(message);
+        setErrorMessage(extractErrorMessage(err));
         setOpen(true);
       }
     } else {

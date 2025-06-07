@@ -1,9 +1,9 @@
 import { Box, Typography, Link } from '@mui/material';
-import { styles } from '@/components/Header/blackPartComponents/blackPartComponents.styles.ts';
+import { styles } from '@components/Header/blackPartComponents/blackPartComponents.styles.ts';
 
-export default function AdressPanel() {
+const AddressPanel = () => {
   return (
-    <Box sx={styles.adressContainer}>
+    <Box sx={styles.addressContainer}>
       <Typography sx={styles.greyText}>
         Visit our showroom in&nbsp;
         <Typography component="span" sx={styles.greyText}>
@@ -16,4 +16,6 @@ export default function AdressPanel() {
       </Typography>
     </Box>
   );
-}
+};
+
+export default AddressPanel;

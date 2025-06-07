@@ -66,19 +66,18 @@ export const styles = {
     flexDirection: 'column',
     gap: 1,
   },
-  productsContainer: {
-    // m:'auto'
-    //  wight: '100%'
-  },
+
   Slider: {
     width: '90%',
     alignSelf: 'center',
   },
+
   listContainer: {
     '@media (max-width: 600px)': {
       display: 'flex',
     },
   },
+
   listButton: {
     '@media (max-width: 600px)': {
       display: 'flex',
@@ -86,16 +85,19 @@ export const styles = {
       justifyContent: 'center',
     },
   },
+
   listIcon: {
     '@media (max-width: 600px)': {
       marginLeft: '30px',
     },
   },
+
   header: {
     '@media (max-width: 600px)': {
       m: 'auto',
     },
   },
+
   inputContainer: {
     display: 'flex',
     flexDirection: 'column',
@@ -106,14 +108,16 @@ export const styles = {
       justifyContent: 'center',
     },
   },
-  breadСrumbs: {
+
+  breadcrumbs: {
     display: 'flex',
   },
+
   listItem: {
     width: '100px',
   },
 
-  breadСrumbsElems: {
+  breadcrumbsElem: {
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center ',

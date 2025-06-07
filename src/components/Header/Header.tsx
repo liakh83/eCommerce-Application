@@ -6,7 +6,7 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import Avatars from '@/components/Header/whitePartComponents/Avatar.tsx';
 import NavigationButtons from '@/components/Header/whitePartComponents/NavButtons.tsx';
 import WorkingHours from '@/components/Header/blackPartComponents/WorkingHours.tsx';
-import AdressPanel from '@/components/Header/blackPartComponents/AdressPanel.tsx';
+import AddressPanel from '@/components/Header/blackPartComponents/AdressPanel';
 import Contacts from '@/components/Header/blackPartComponents/Contacts.tsx';
 
 const Header = () => {
@@ -15,7 +15,7 @@ const Header = () => {
       <Box sx={styles.blackPart}>
         <Box sx={styles.blackPartContainer}>
           <WorkingHours />
-          <AdressPanel />
+          <AddressPanel />
           <Contacts />
         </Box>
       </Box>

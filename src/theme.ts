@@ -11,6 +11,7 @@ export const theme = createTheme({
           '--color-base': '#fff',
           '--color-light': '#f5f5f5',
           '--mui-primary': '#1976d2',
+          '--color-dark': '#000',
         },
         body: {
           width: '100%',

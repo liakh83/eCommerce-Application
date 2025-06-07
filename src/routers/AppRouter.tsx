@@ -1,23 +1,22 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
-import App from '@/App';
+import MainLayout from '@layout/MainLayout';
 import Error404 from '@pages/Error404';
 import RegistrationPage from '@pages/RegistrationPage';
 import LoginPage from '@pages/LoginPage';
 import MainPage from '@pages/MainPage';
-import RequireLogin from '@/components/RequireLogin';
-import RequireProfile from '@/components/ProfileComponents/RequireProfile';
-import ProfilePage from '@/pages/ProfilePage';
-import ProfileInfoForm from '@/components/ProfileComponents/ProfileInfoForm';
-import ProfilePasswordForm from '@/components/ProfileComponents/ProfilePasswordForm';
-import ProfileAddressForm from '@/components/ProfileComponents/ProfileAddressForm';
+import ProfilePage from '@pages/ProfilePage';
+import ProfileInfoForm from '@components/ProfileComponents/ProfileInfoForm';
+import ProfilePasswordForm from '@components/ProfileComponents/ProfilePasswordForm';
+import ProfileAddressForm from '@components/ProfileComponents/ProfileAddressForm';
 import CatalogPage from '@components/CatalogComponent';
 import ProductPage from '@pages/ProductPage';
-import { CatalogCards } from '@/components/CatalogComponent/CatalogCards/CatalogCards';
+import { CatalogCards } from '@CatalogCards/CatalogCards';
+import AuthGuard from '@utils/AuthGuard';
 
 export const AppRouter = createBrowserRouter([
   {
     path: '/',
-    element: <App />,
+    element: <MainLayout />,
     errorElement: <Error404 />,
     children: [
       { index: true, element: <Navigate to="/main" replace /> },
@@ -28,32 +27,29 @@ export const AppRouter = createBrowserRouter([
         children: [
           { index: true, element: <CatalogCards /> },
           { path: ':categoryName/:selectedIndex/:id', element: <CatalogCards /> },
-          { path: ':categoryName/:selectedIndex/:id', element: <CatalogCards /> },
-          { path: ':categoryName/:selectedIndex/:id', element: <CatalogCards /> },
         ],
       },
       { path: 'about_us', element: <Error404 /> },
       {
         path: 'login',
-        element: (
-          <RequireLogin>
-            <LoginPage />
-          </RequireLogin>
-        ),
+        element: <AuthGuard requireAuth={false} />,
+        children: [{ index: true, element: <LoginPage /> }],
       },
       { path: 'registers', element: <RegistrationPage /> },
       { path: 'product/:id', element: <ProductPage /> },
       {
         path: 'profile',
-        element: (
-          <RequireProfile>
-            <ProfilePage />
-          </RequireProfile>
-        ),
+        element: <AuthGuard requireAuth={true} />,
         children: [
-          { index: true, element: <ProfileInfoForm /> },
-          { path: 'password', element: <ProfilePasswordForm /> },
-          { path: 'address', element: <ProfileAddressForm /> },
+          {
+            path: '',
+            element: <ProfilePage />,
+            children: [
+              { index: true, element: <ProfileInfoForm /> },
+              { path: 'password', element: <ProfilePasswordForm /> },
+              { path: 'address', element: <ProfileAddressForm /> },
+            ],
+          },
         ],
       },
       { path: '*', element: <Error404 /> },

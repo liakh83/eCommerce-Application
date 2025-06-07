@@ -19,6 +19,9 @@ export default defineConfig({
       '@UI': path.resolve(__dirname, 'src/UI'),
       '@interfaces': path.resolve(__dirname, 'src/utils/interfaces'),
       '@redux': path.resolve(__dirname, 'src/redux'),
+      '@layout': path.resolve(__dirname, 'src/layout'),
+      '@CatalogCards': path.resolve(__dirname, 'src/components/CatalogComponent/CatalogCards'),
+      '@schemes': path.resolve(__dirname, 'src/utils/schemes'),
     },
   },
   server: {

@@ -1,6 +1,6 @@
-import { useGetBasicTokenApiQuery } from '@/api/getBasicTokenApi';
-import { setBasicToken } from '@/redux/tokenSlice';
-import { Box, Typography } from '@mui/material';
+import { useGetBasicTokenApiQuery } from '@api/getBasicTokenApi';
+import { setBasicToken } from '@redux/tokenSlice';
+import { Typography } from '@mui/material';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 
@@ -15,9 +15,9 @@ const MainComponent = () => {
   }, [token, dispatch]);
 
   return (
-    <Box>
+    <>
       <Typography>Main</Typography>
-    </Box>
+    </>
   );
 };
 

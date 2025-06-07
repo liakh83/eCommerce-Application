@@ -55,4 +55,5 @@ const Avatars = () => {
     </Box>
   );
 };
+
 export default Avatars;

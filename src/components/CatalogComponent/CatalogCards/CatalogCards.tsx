@@ -1,14 +1,16 @@
 import { Box, Button, Card, CardActions, CardContent, CardMedia, Typography } from '@mui/material';
 import { styles } from './CatalogCards.style';
-import { Cards, Prices } from '@/utils/interfaces/parametersInterfaces';
+import { Cards, Prices } from '@utils/interfaces/parametersInterfaces';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 
 export const CatalogCards = () => {
   const navigate = useNavigate();
   const { data } = useOutletContext<Cards>();
+
   const handleClick = (id: string) => {
     navigate(`/product/${id}`);
   };
+
   const isDiscounted = (prices: Prices) => {
     if (prices.discounted) {
       return (
@@ -27,8 +29,9 @@ export const CatalogCards = () => {
   };
 
   if (data.total === 0) {
-    return <Box sx={styles.notproducts}> No products found </Box>;
+    return <Box sx={styles.notProducts}> No products found </Box>;
   }
+
   return (
     <Box sx={styles.products}>
       {data.results.map((elem, n: number) => {
@@ -47,7 +50,7 @@ export const CatalogCards = () => {
               </Typography>
               <Box sx={styles.discountedPrice}>{isDiscounted(elem.masterVariant.prices[0])}</Box>
             </CardContent>
-            <CardActions sx={styles.cardButton}>
+            <CardActions>
               <Button variant="contained" size="small" sx={styles.button}>
                 Add to card
               </Button>

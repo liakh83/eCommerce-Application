@@ -1,16 +1,16 @@
 import 'swiper/swiper-bundle.css';
 import { Box, Typography, Button, IconButton, Dialog, DialogContent } from '@mui/material';
 import { styles } from './ProductPage.style';
-import { useGetProductByIdQuery } from '@/api/getProductByIdApi';
+import { useGetProductByIdQuery } from '@api/getProductByIdApi';
 import { useParams } from 'react-router-dom';
 import { useRef, useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 import { ChevronLeft, ChevronRight } from '@mui/icons-material';
 import { Swiper as SwiperClass } from 'swiper';
-import { tokenSelector } from '@/redux/tokenSlice';
+import { tokenSelector } from '@redux/tokenSlice';
 import { useSelector } from 'react-redux';
-import { Prices } from '@/utils/interfaces/parametersInterfaces';
+import { Prices } from '@utils/interfaces/parametersInterfaces';
 import CloseIcon from '@mui/icons-material/Close';
 
 const ProductPageComponent = () => {

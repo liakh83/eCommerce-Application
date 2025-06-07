@@ -1,12 +1,12 @@
-import { Box } from '@mui/material';
-import { lazy } from 'react';
+import { CircularProgress } from '@mui/material';
+import { lazy, Suspense } from 'react';
 
 const RegistrationForm = lazy(() => import('@components/RegistrationForm'));
 
 const RegistrationPage = () => (
-  <Box>
+  <Suspense fallback={<CircularProgress />}>
     <RegistrationForm />
-  </Box>
+  </Suspense>
 );
 
 export default RegistrationPage;

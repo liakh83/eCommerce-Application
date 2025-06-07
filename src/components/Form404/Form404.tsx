@@ -3,6 +3,7 @@ import animation404 from '@utils/Animation404.json';
 import { Link } from 'react-router-dom';
 import { Box, Button } from '@mui/material';
 import { styles } from './Form404.styles';
+
 const Form404 = () => {
   return (
     <Box sx={styles.form404}>
@@ -11,11 +12,12 @@ const Form404 = () => {
         <Button component={Link} to="/" variant="contained" sx={styles.navButtons}>
           Go to Main page
         </Button>
-        <Button component={Link} to="/Catalog" variant="contained" sx={styles.navButtons}>
+        <Button component={Link} to="/catalog" variant="contained" sx={styles.navButtons}>
           Go to Catalog
         </Button>
       </Box>
     </Box>
   );
 };
+
 export default Form404;

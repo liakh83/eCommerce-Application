@@ -18,6 +18,7 @@ const persistConfig = {
   storage,
   whitelist: ['token'],
 };
+
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 const store = configureStore({
@@ -31,7 +32,7 @@ const store = configureStore({
 });
 
 export const persistor = persistStore(store);
-
 export default store;
 
 export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;

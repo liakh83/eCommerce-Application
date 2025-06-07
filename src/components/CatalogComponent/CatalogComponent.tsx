@@ -19,11 +19,11 @@ import {
 } from '@mui/material';
 import { styles } from './Catalog.style';
 import { useState } from 'react';
-import { useGetProductTypesQuery } from '@/api/getProductTypesApi';
-import { Params } from '@/utils/interfaces/parametersInterfaces';
+import { useGetProductTypesQuery } from '@api/getProductTypesApi';
+import { Params } from '@utils/interfaces/parametersInterfaces';
 import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '@/redux/store';
-import { setCatalogParam } from '@/redux/catalogSlice';
+import { RootState } from '@redux/store';
+import { setCatalogParam } from '@redux/catalogSlice';
 import LaptopIcon from '@mui/icons-material/Laptop';
 import PowerSettingsNewIcon from '@mui/icons-material/PowerSettingsNew';
 import ScreenshotMonitorIcon from '@mui/icons-material/ScreenshotMonitor';
@@ -43,6 +43,7 @@ const CatalogComponent = () => {
     selectedIndex: selectedIndex || '3',
     token: token,
   });
+
   const [price, setPrice] = useState<Params>({ ...products });
   const navigate = useNavigate();
 
@@ -160,13 +161,13 @@ const CatalogComponent = () => {
       </Box>
       <Box sx={styles.content}>
         <Box>
-          <List sx={styles.breadСrumbs}>
+          <List sx={styles.breadcrumbs}>
             <ListItem component={RouterLink} to="/catalog" sx={styles.listItem}>
               <ListItemText primary="catalog" text-align="center" />
             </ListItem>
             {categoryName ? (
               <>
-                <Typography sx={styles.breadСrumbsElems}>{'>>>'}</Typography>
+                <Typography sx={styles.breadcrumbsElem}>{'>>>'}</Typography>
                 <ListItem component={RouterLink} to={`${categoryName}/${selectedIndex}/${id}`}>
                   <ListItemText primary={`${categoryName}`} text-align="center" />
                 </ListItem>
@@ -211,8 +212,7 @@ const CatalogComponent = () => {
           page={products.offset}
           onChange={handleChangePage}
         />
-
-        <Box sx={styles.productsContainer}>
+        <Box>
           <Outlet context={{ data }} />
         </Box>
         <Pagination

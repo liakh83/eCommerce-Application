@@ -1,12 +1,12 @@
-import { Box } from '@mui/material';
-import { lazy } from 'react';
+import { CircularProgress } from '@mui/material';
+import { lazy, Suspense } from 'react';
 
 const CatalogComponent = lazy(() => import('@components/CatalogComponent'));
 
 const CatalogPage = () => (
-  <Box>
+  <Suspense fallback={<CircularProgress />}>
     <CatalogComponent />
-  </Box>
+  </Suspense>
 );
 
 export default CatalogPage;

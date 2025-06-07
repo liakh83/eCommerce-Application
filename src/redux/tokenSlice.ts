@@ -20,5 +20,7 @@ const tokenSlice = createSlice({
 });
 
 export const { setBasicToken } = tokenSlice.actions;
+
 export const tokenSelector = (state: RootState) => state.token.token;
+
 export default tokenSlice.reducer;

@@ -1,4 +1,4 @@
-import { Params } from '@/utils/interfaces/parametersInterfaces';
+import { Params } from '@utils/interfaces/parametersInterfaces';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 export interface CatalogParam {

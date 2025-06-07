@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const loginSchema = z.object({
+const baseLoginSchema = z.object({
   email: z
     .string()
     .min(1, 'Field is required')
@@ -17,5 +17,13 @@ export const loginSchema = z.object({
     .regex(/[!@#$%^&*]/, 'Password must contain at least 1 special character (!@#$%^&*)')
     .min(8, 'Password must contain at least 8 characters'),
 });
+
+export const loginSchema = baseLoginSchema;
+
+export const SignUpUserSchema = baseLoginSchema.extend({
+  token: z.string(),
+});
+
+export type SignUpUser = z.infer<typeof SignUpUserSchema>;
 
 export type LoginFormData = z.infer<typeof loginSchema>;

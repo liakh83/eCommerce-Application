@@ -16,7 +16,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { styles } from '@components/ProfileComponents/Profile.styles';
-import { ProfilePasswordData, profilePasswordSchema } from '@/utils/profilePasswordSchema';
+import { ProfilePasswordData, profilePasswordSchema } from '@/utils/schemes/profilePasswordSchema';
 import { useChangeUserPasswordMutation } from '@/api/updateProfilePasswordApi';
 import { OutletContextType } from '@/utils/interfaces/profileInterfaces';
 import { Visibility, VisibilityOff } from '@mui/icons-material';

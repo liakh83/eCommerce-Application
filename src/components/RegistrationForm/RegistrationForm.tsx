@@ -1,4 +1,3 @@
-import * as React from 'react';
 import {
   Box,
   TextField,
@@ -23,15 +22,15 @@ import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import { useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
-import { RegistrationFormData, registrationSchema } from '@utils/registrationSchema';
+import { RegistrationFormData, registrationSchema } from '@/utils/schemes/registrationSchema';
 import { styles } from '@components/RegistrationForm/Registration.style';
 import { useNavigate } from 'react-router-dom';
-import { useGetTokenMutation } from '@/api/getTokenApi';
-import { useSignUpUserMutation } from '@/api/singUpUserApi';
-import { ErrorMessage } from '@/utils/interfaces/errorMessageInterfaces';
+import { useGetTokenMutation } from '@api/getTokenApi';
+import { useSignUpUserMutation } from '@api/singUpUserApi';
+import { ErrorMessage } from '@interfaces/errorMessageInterfaces';
 import { useDispatch } from 'react-redux';
-import { setToken } from '@/redux/loginSlice';
-import { useLoginTokensMutation } from '@/api/getLoginTokensApi';
+import { setToken } from '@redux/loginSlice';
+import { useLoginTokensMutation } from '@api/getLoginTokensApi';
 
 const currencies = [{ value: 'USA' }, { value: 'Canada' }];
 

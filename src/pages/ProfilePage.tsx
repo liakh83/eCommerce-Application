@@ -1,12 +1,12 @@
-import { Box } from '@mui/material';
-import { lazy } from 'react';
+import { CircularProgress } from '@mui/material';
+import { lazy, Suspense } from 'react';
 
-const ProfileComponent = lazy(() => import('@/components/ProfileComponents/ProfileLayout'));
+const ProfileComponent = lazy(() => import('@components/ProfileComponents'));
 
 const ProfilePage = () => (
-  <Box>
+  <Suspense fallback={<CircularProgress />}>
     <ProfileComponent />
-  </Box>
+  </Suspense>
 );
 
 export default ProfilePage;

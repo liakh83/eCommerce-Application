@@ -1,13 +1,11 @@
 import { api } from '@api/api';
-
-const CTP_API_URL = import.meta.env.VITE_CTP_API_URL;
-const CTP_PROJECT_KEY = import.meta.env.VITE_CTP_PROJECT_KEY;
+import { ENV } from '@schemes/envSchema';
 
 const updateProfilePasswordApi = api.injectEndpoints({
   endpoints: (builder) => ({
     changeUserPassword: builder.mutation({
       query: ({ token, version, currentPassword, newPassword }) => ({
-        url: `${CTP_API_URL}/${CTP_PROJECT_KEY}/me/password`,
+        url: `${ENV.CTP_API_URL}/${ENV.CTP_PROJECT_KEY}/me/password`,
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,
@@ -22,4 +20,5 @@ const updateProfilePasswordApi = api.injectEndpoints({
     }),
   }),
 });
+
 export const { useChangeUserPasswordMutation } = updateProfilePasswordApi;

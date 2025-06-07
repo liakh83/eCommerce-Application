@@ -7,6 +7,7 @@ export const styles = {
     flexDirection: 'column',
     justifyContent: 'end',
   },
+
   footerBottom: {
     display: 'flex',
     justifyContent: 'space-between',
@@ -14,13 +15,16 @@ export const styles = {
     flexWrap: 'wrap',
     color: '#fff',
   },
+
   white: {
     color: '#fff',
   },
+
   yearFooter: {
     color: '#aaa',
     fontSize: '0.875rem',
   },
+
   itemContainer: {
     maxWidth: '1400px',
     width: '100%',
@@ -32,9 +36,11 @@ export const styles = {
     padding: '20px',
     boxSizing: 'border-box',
   },
+
   textBlock: {
     maxWidth: { xs: '100%', sm: '60%' },
   },
+
   itemFirstString: {
     fontFamily: 'Medium',
     fontWeight: 500,
@@ -42,6 +48,7 @@ export const styles = {
     lineHeight: '133%',
     color: '#fff',
   },
+
   itemSecondString: {
     fontFamily: 'Light',
     fontWeight: 300,
@@ -49,6 +56,7 @@ export const styles = {
     lineHeight: '133%',
     color: '#fff',
   },
+
   stack: {
     display: 'flex',
     alignItems: { md: 'center' },
@@ -56,6 +64,7 @@ export const styles = {
     width: { xs: '100%', sm: 'auto' },
     flexDirection: 'row',
   },
+
   input: {
     backgroundColor: 'transparent',
     color: '#fff',

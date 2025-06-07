@@ -5,13 +5,13 @@ import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { LoginFormData, loginSchema } from '@utils/loginSchema';
+import { LoginFormData, loginSchema } from '@schemes/loginSchema';
 import { useLoginTokensMutation } from '@api/getLoginTokensApi';
 import { useLoginUserMutation } from '@api/loginUserApi';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { setToken } from '@redux/loginSlice';
-import { ErrorMessage } from '@/utils/interfaces/errorMessageInterfaces';
+import { ErrorMessage } from '@utils/interfaces/errorMessageInterfaces';
 
 const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
