@@ -12,6 +12,7 @@ import CatalogPage from '@components/CatalogComponent';
 import ProductPage from '@pages/ProductPage';
 import { CatalogCards } from '@CatalogCards/CatalogCards';
 import AuthGuard from '@utils/AuthGuard';
+import CardPage from '@/pages/CardPage';
 
 export const AppRouter = createBrowserRouter([
   {
@@ -36,6 +37,7 @@ export const AppRouter = createBrowserRouter([
         children: [{ index: true, element: <LoginPage /> }],
       },
       { path: 'registers', element: <RegistrationPage /> },
+      { path: 'card', element: <CardPage /> },
       { path: 'product/:id', element: <ProductPage /> },
       {
         path: 'profile',

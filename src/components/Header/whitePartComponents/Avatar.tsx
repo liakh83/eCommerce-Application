@@ -37,7 +37,7 @@ const Avatars = () => {
               <Button component={NavLink} to="/profile" variant="contained" sx={styles.navButtons}>
                 Profile
               </Button>
-              <Button component={NavLink} to="/cart" variant="contained" sx={styles.navButtons}>
+              <Button component={NavLink} to="/card" variant="contained" sx={styles.navButtons}>
                 Cart
               </Button>
               <Button
