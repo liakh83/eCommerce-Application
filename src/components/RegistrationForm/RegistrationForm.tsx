@@ -25,12 +25,14 @@ import { Link as RouterLink } from 'react-router-dom';
 import { RegistrationFormData, registrationSchema } from '@/utils/schemes/registrationSchema';
 import { styles } from '@components/RegistrationForm/Registration.style';
 import { useNavigate } from 'react-router-dom';
-import { useGetTokenMutation } from '@api/getTokenApi';
 import { useSignUpUserMutation } from '@api/singUpUserApi';
 import { ErrorMessage } from '@interfaces/errorMessageInterfaces';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { setToken } from '@redux/loginSlice';
 import { useLoginTokensMutation } from '@api/getLoginTokensApi';
+import { setBasicToken, tokenSelector } from '@/redux/tokenSlice';
+import { useLazyGetCartsQuery } from '@/api/getCartsApi';
+import { setCartId } from '@/redux/cartIdSlice';
 
 const currencies = [{ value: 'USA' }, { value: 'Canada' }];
 
@@ -58,12 +60,12 @@ const RegistrationForm = () => {
   const [isShippingAddress, setIsShippingAddress] = useState(false);
   const [isSuccessfulRegistration, setIsSuccessfulRegistration] = useState(false);
   const [messageSnackbar, setMessageSnackbar] = useState('');
-  const [getToken] = useGetTokenMutation();
   const [signUpUser] = useSignUpUserMutation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [getLoginTokens] = useLoginTokensMutation();
-
+  const token = useSelector(tokenSelector);
+  const [getCarts] = useLazyGetCartsQuery();
   const {
     register,
     handleSubmit,
@@ -140,8 +142,6 @@ const RegistrationForm = () => {
   const onSubmit = (data: RegistrationFormData) => {
     const handleSignup = async () => {
       try {
-        const tokenResponse = await getToken(null).unwrap();
-        const token = tokenResponse.access_token;
         const loginResponse = await signUpUser({
           userInfData: {
             email: data.email,
@@ -180,7 +180,11 @@ const RegistrationForm = () => {
           email: data.email,
           password: data.password,
         }).unwrap();
+        const cart = await getCarts({ token: loginTokens.access_token });
         dispatch(setToken({ token: loginTokens.access_token }));
+        dispatch(setBasicToken({ token: loginTokens.access_token }));
+        dispatch(setCartId({ cartId: cart?.data?.results[0].id || '' }));
+
         setIsSuccessfulRegistration(true);
         setOpen(true);
         setTimeout(() => navigate('/main'), 1000);
