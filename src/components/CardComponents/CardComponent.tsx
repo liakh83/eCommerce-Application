@@ -1,7 +1,33 @@
-import { Box } from '@mui/material';
+import { Box, Typography, Button } from '@mui/material';
+import { Link } from 'react-router-dom';
+import emptyCartImage from '/NoCard.jpg';
+import { styles } from '@components/CardComponents/CardComponent.styles';
+const cartItems: string[] = [];
 
-const CardComponent = () => {
-  return <Box>pkfvnpwrrvp</Box>;
+const CartComponent = () => {
+  const isCartEmpty = cartItems.length === 0;
+
+  if (isCartEmpty) {
+    return (
+      <Box sx={styles.emptyCartContainer}>
+        <Box component="img" src={emptyCartImage} alt="Empty Cart" sx={styles.emptyCartImg} />
+        <Typography variant="h6" mb={2}>
+          Oops! Looks like you haven't added any items to your cart yet
+        </Typography>
+        <Button component={Link} to="/catalog" variant="contained">
+          Continue Shopping
+        </Button>
+      </Box>
+    );
+  }
+
+  return (
+    <Box>
+      {cartItems.map((item, index) => (
+        <Box key={index}></Box>
+      ))}
+    </Box>
+  );
 };
 
-export default CardComponent;
+export default CartComponent;
