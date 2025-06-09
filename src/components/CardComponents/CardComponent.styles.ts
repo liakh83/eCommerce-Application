@@ -11,4 +11,17 @@ export const styles = {
     width: '100%',
     margin: '0 auto 20px',
   },
+  filledCart: {
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    margin: '10px',
+  },
+  cardList: {
+    width: '80%',
+  },
+  totalItem: {
+    width: '20%',
+  },
 };

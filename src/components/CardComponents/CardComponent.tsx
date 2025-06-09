@@ -22,10 +22,13 @@ const CartComponent = () => {
   }
 
   return (
-    <Box>
-      {cartItems.map((item, index) => (
-        <Box key={index}></Box>
-      ))}
+    <Box sx={styles.filledCart}>
+      <Box sx={styles.cardList}>
+        {cartItems.map((item, index) => (
+          <Box key={index}></Box>
+        ))}
+      </Box>
+      <Box sx={styles.totalItem}>efe</Box>
     </Box>
   );
 };
