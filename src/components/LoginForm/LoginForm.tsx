@@ -9,19 +9,22 @@ import { LoginFormData, loginSchema } from '@schemes/loginSchema';
 import { useLoginTokensMutation } from '@api/getLoginTokensApi';
 import { useLoginUserMutation } from '@api/loginUserApi';
 import { useNavigate } from 'react-router-dom';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { setToken } from '@redux/loginSlice';
 import { ErrorMessage } from '@utils/interfaces/errorMessageInterfaces';
+import { setBasicToken, tokenSelector } from '@/redux/tokenSlice';
+import { useLazyGetCartsQuery } from '@/api/getCartsApi';
+import { setCartId } from '@/redux/cartIdSlice';
 
 const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [openSnackbar, setOpenSnackbar] = useState(false);
   const [messageSnackbar, setMessageSnackbar] = useState('');
-
+  const [getCarts] = useLazyGetCartsQuery();
   const [getLoginTokens] = useLoginTokensMutation();
   const [loginUser] = useLoginUserMutation();
   const navigate = useNavigate();
-
+  const token = useSelector(tokenSelector);
   const dispatch = useDispatch();
 
   const {
@@ -38,18 +41,20 @@ const LoginForm = () => {
 
   const onSubmit = async (data: LoginFormData) => {
     try {
+      const customer = await loginUser({
+        email: data.email,
+        password: data.password,
+        token: token,
+      }).unwrap();
+
       const loginTokens = await getLoginTokens({
         email: data.email,
         password: data.password,
       }).unwrap();
-
-      const customer = await loginUser({
-        email: data.email,
-        password: data.password,
-        token: loginTokens.access_token,
-      }).unwrap();
-
+      const cart = await getCarts({ token: loginTokens.access_token });
+      dispatch(setBasicToken({ token: loginTokens.access_token }));
       dispatch(setToken({ token: loginTokens.access_token }));
+      dispatch(setCartId({ cartId: cart?.data?.results[0].id || '' }));
       void customer;
       navigate('/main');
     } catch (error) {

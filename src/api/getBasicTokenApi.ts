@@ -5,7 +5,7 @@ const getBasicTokenApi = api.injectEndpoints({
   endpoints: (builder) => ({
     getBasicTokenApi: builder.query({
       query: () => ({
-        url: `${ENV.CTP_AUTH_URL}/oauth/token`,
+        url: `${ENV.CTP_AUTH_URL}/oauth/${ENV.CTP_PROJECT_KEY}/anonymous/token`,
         method: 'POST',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
@@ -19,4 +19,4 @@ const getBasicTokenApi = api.injectEndpoints({
   }),
 });
 
-export const { useGetBasicTokenApiQuery } = getBasicTokenApi;
+export const { useGetBasicTokenApiQuery, useLazyGetBasicTokenApiQuery } = getBasicTokenApi;

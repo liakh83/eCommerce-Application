@@ -2,10 +2,19 @@ import { Box, Button, Card, CardActions, CardContent, CardMedia, Typography } fr
 import { styles } from './CatalogCards.style';
 import { Cards, Prices } from '@utils/interfaces/parametersInterfaces';
 import { useNavigate, useOutletContext } from 'react-router-dom';
+import { useLazyGetCartByIdQuery } from '@/api/getCartByIdApi';
+import { useSelector } from 'react-redux';
+import { cartIdSelector } from '@/redux/cartIdSlice';
+import { tokenSelector } from '@/redux/tokenSlice';
+import { useLazyUpdateCartQuery } from '@/api/updateCartApi';
 
 export const CatalogCards = () => {
   const navigate = useNavigate();
   const { data } = useOutletContext<Cards>();
+  const [getCartById] = useLazyGetCartByIdQuery();
+  const [updateCart] = useLazyUpdateCartQuery();
+  const cartId = useSelector(cartIdSelector);
+  const token = useSelector(tokenSelector);
 
   const handleClick = (id: string) => {
     navigate(`/product/${id}`);
@@ -32,6 +41,17 @@ export const CatalogCards = () => {
     return <Box sx={styles.notProducts}> No products found </Box>;
   }
 
+  const addProductInCart = async (event: React.MouseEvent<HTMLButtonElement>, id: string) => {
+    event.stopPropagation();
+    const cart = await getCartById({ token, cartId });
+    updateCart({
+      token,
+      cartId,
+      version: cart?.data?.version || 1,
+      actions: [{ action: 'addLineItem', productId: id, variantId: 1, quantity: 1 }],
+    });
+  };
+
   return (
     <Box sx={styles.products}>
       {data.results.map((elem, n: number) => {
@@ -51,7 +71,12 @@ export const CatalogCards = () => {
               <Box sx={styles.discountedPrice}>{isDiscounted(elem.masterVariant.prices[0])}</Box>
             </CardContent>
             <CardActions>
-              <Button variant="contained" size="small" sx={styles.button}>
+              <Button
+                variant="contained"
+                size="small"
+                sx={styles.button}
+                onClick={(event) => addProductInCart(event, elem.id)}
+              >
                 Add to card
               </Button>
               <Button variant="contained" size="small" onClick={() => handleClick(elem.id)}>

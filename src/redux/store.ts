@@ -3,6 +3,7 @@ import { api } from '@api/api';
 import loginReducer from '@redux/loginSlice';
 import catalogReducer from '@redux/catalogSlice';
 import tokenReducer from '@redux/tokenSlice';
+import cartIdReducer from '@redux/cartIdSlice';
 import { persistStore, persistReducer, FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 
@@ -11,12 +12,13 @@ const rootReducer = combineReducers({
   login: loginReducer,
   catalog: catalogReducer,
   token: tokenReducer,
+  cartId: cartIdReducer,
 });
 
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: ['token'],
+  whitelist: ['token', 'cartId'],
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
