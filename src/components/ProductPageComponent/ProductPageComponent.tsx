@@ -8,14 +8,13 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
 import { ChevronLeft, ChevronRight } from '@mui/icons-material';
 import { Swiper as SwiperClass } from 'swiper';
-import { tokenSelector } from '@redux/tokenSlice';
-import { useSelector } from 'react-redux';
 import { Prices } from '@utils/interfaces/parametersInterfaces';
 import CloseIcon from '@mui/icons-material/Close';
+import { useAppSelector } from '@/hooks';
 
 const ProductPageComponent = () => {
   const swiperRef = useRef<SwiperClass | null>(null);
-  const token = useSelector(tokenSelector);
+  const token = useAppSelector((state) => state.token.token);
   const { id } = useParams<{ id: string }>();
   const { data } = useGetProductByIdQuery({ token, id: id || '' }, { skip: !id });
 
@@ -23,7 +22,7 @@ const ProductPageComponent = () => {
   const [modalImageIndex, setModalImageIndex] = useState(0);
 
   if (!data) return <Typography>Loading...</Typography>;
-  const images = data?.masterData.current.masterVariant.images || [];
+  const images = data.masterData.current.masterVariant.images || [];
 
   const handleModalOpen = (index: number) => {
     setModalImageIndex(index);

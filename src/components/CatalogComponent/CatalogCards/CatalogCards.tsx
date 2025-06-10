@@ -3,21 +3,20 @@ import { styles } from './CatalogCards.style';
 import { Cards, Prices } from '@utils/interfaces/parametersInterfaces';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import { useLazyGetCartByIdQuery } from '@/api/getCartByIdApi';
-import { useSelector } from 'react-redux';
-import { cartIdSelector } from '@/redux/cartIdSlice';
-import { tokenSelector } from '@/redux/tokenSlice';
+import { useAppSelector } from '@/hooks';
 import { useLazyUpdateCartQuery } from '@/api/updateCartApi';
+import { AppRoutes } from '@utils/enums/enumRoutes';
 
 export const CatalogCards = () => {
   const navigate = useNavigate();
   const { data } = useOutletContext<Cards>();
   const [getCartById] = useLazyGetCartByIdQuery();
   const [updateCart] = useLazyUpdateCartQuery();
-  const cartId = useSelector(cartIdSelector);
-  const token = useSelector(tokenSelector);
+  const cartId = useAppSelector((state) => state.cartId.cartId);
+  const token = useAppSelector((state) => state.token.token);
 
   const handleClick = (id: string) => {
-    navigate(`/product/${id}`);
+    navigate(`/${AppRoutes.PRODUCT}/${id}`);
   };
 
   const isDiscounted = (prices: Prices) => {

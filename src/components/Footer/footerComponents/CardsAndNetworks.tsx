@@ -1,7 +1,7 @@
 import { Box, Typography, IconButton, Link } from '@mui/material';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import InstagramIcon from '@mui/icons-material/Instagram';
-import { styles } from '@/components/Footer/Footer.styles';
+import { styles } from '@components/Footer/Footer.styles';
 
 const CardsAndNetworks = () => {
   return (

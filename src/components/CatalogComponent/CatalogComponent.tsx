@@ -20,19 +20,19 @@ import {
 import { styles } from './Catalog.style';
 import { useState } from 'react';
 import { useGetProductTypesQuery } from '@api/getProductTypesApi';
-import { Params } from '@utils/interfaces/parametersInterfaces';
-import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '@redux/store';
+import { Params } from '@interfaces/parametersInterfaces';
 import { setCatalogParam } from '@redux/catalogSlice';
 import LaptopIcon from '@mui/icons-material/Laptop';
 import PowerSettingsNewIcon from '@mui/icons-material/PowerSettingsNew';
 import ScreenshotMonitorIcon from '@mui/icons-material/ScreenshotMonitor';
 import { Outlet, useNavigate, useParams, Link as RouterLink } from 'react-router-dom';
+import { useAppDispatch, useAppSelector } from '@/hooks';
+import { AppRoutes } from '@enums/enumRoutes';
 
 const CatalogComponent = () => {
-  const dispatch = useDispatch();
-  const products = useSelector((state: RootState) => state.catalog.catalogParam);
-  const token = useSelector((state: RootState) => state.token.token);
+  const dispatch = useAppDispatch();
+  const products = useAppSelector((state) => state.catalog.catalogParam);
+  const token = useAppSelector((state) => state.token.token);
   const { id } = useParams<{ id: string }>();
   const { selectedIndex } = useParams<{ selectedIndex: string }>();
   const { categoryName } = useParams<{ categoryName: string }>();
@@ -162,7 +162,7 @@ const CatalogComponent = () => {
       <Box sx={styles.content}>
         <Box>
           <List sx={styles.breadcrumbs}>
-            <ListItem component={RouterLink} to="/catalog" sx={styles.listItem}>
+            <ListItem component={RouterLink} to={`/${AppRoutes.CATALOG}`} sx={styles.listItem}>
               <ListItemText primary="catalog" text-align="center" />
             </ListItem>
             {categoryName ? (

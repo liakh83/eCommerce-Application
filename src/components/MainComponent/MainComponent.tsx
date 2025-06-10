@@ -1,15 +1,16 @@
 import { useLazyGetBasicTokenApiQuery } from '@api/getBasicTokenApi';
-import { setBasicToken, tokenSelector } from '@redux/tokenSlice';
+import { setBasicToken } from '@redux/tokenSlice';
 import { Typography } from '@mui/material';
 import { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useAppDispatch } from '@/hooks';
+import { useAppSelector } from '@/hooks';
 import { useLazyGetCartsQuery } from '@/api/getCartsApi';
 import { useLazyAddCartQuery } from '@/api/addCartsApi';
 import { setCartId } from '@/redux/cartIdSlice';
 
 const MainComponent = () => {
-  const dispatch = useDispatch();
-  const token = useSelector(tokenSelector);
+  const dispatch = useAppDispatch();
+  const token = useAppSelector((state) => state.token.token);
   const [getToken] = useLazyGetBasicTokenApiQuery();
   const [getCarts] = useLazyGetCartsQuery();
   const [addCarts] = useLazyAddCartQuery();

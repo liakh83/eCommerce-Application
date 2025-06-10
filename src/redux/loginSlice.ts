@@ -1,10 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-type LoginState = {
-  token: string;
-};
-
-const initialState: LoginState = {
+const initialState = {
   token: '',
 };
 
@@ -12,8 +8,8 @@ const loginSlice = createSlice({
   name: 'login',
   initialState,
   reducers: {
-    setToken: (state, action: PayloadAction<{ token: string }>) => {
-      state.token = action.payload.token;
+    setToken: (state, { payload }: PayloadAction<{ token: string }>) => {
+      state.token = payload.token;
     },
     logout: (state) => {
       state.token = '';

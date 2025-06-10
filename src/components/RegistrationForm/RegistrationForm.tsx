@@ -1,38 +1,23 @@
-import {
-  Box,
-  TextField,
-  Button,
-  MenuItem,
-  FormControl,
-  InputLabel,
-  OutlinedInput,
-  InputAdornment,
-  IconButton,
-  FormHelperText,
-  FormControlLabel,
-  Checkbox,
-  Typography,
-  Link,
-  Snackbar,
-  Alert,
-} from '@mui/material';
+import { Box, TextField, Button, MenuItem, FormControlLabel, Checkbox, Typography, Link } from '@mui/material';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import Visibility from '@mui/icons-material/Visibility';
-import VisibilityOff from '@mui/icons-material/VisibilityOff';
-import { useState } from 'react';
+import { ChangeEvent, useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import { RegistrationFormData, registrationSchema } from '@/utils/schemes/registrationSchema';
 import { styles } from '@components/RegistrationForm/Registration.style';
 import { useNavigate } from 'react-router-dom';
 import { useSignUpUserMutation } from '@api/singUpUserApi';
 import { ErrorMessage } from '@interfaces/errorMessageInterfaces';
-import { useDispatch, useSelector } from 'react-redux';
 import { setToken } from '@redux/loginSlice';
 import { useLoginTokensMutation } from '@api/getLoginTokensApi';
-import { setBasicToken, tokenSelector } from '@/redux/tokenSlice';
+import { setBasicToken } from '@/redux/tokenSlice';
 import { useLazyGetCartsQuery } from '@/api/getCartsApi';
 import { setCartId } from '@/redux/cartIdSlice';
+import { useAppDispatch } from '@/hooks';
+import { useAppSelector } from '@/hooks';
+import { AppRoutes } from '@utils/enums/enumRoutes';
+import { useNotifications } from '@toolpad/core/useNotifications';
+import PasswordInput from '../InputComponents/PasswordInput/PasswordInput';
 
 const currencies = [{ value: 'USA' }, { value: 'Canada' }];
 
@@ -55,17 +40,15 @@ const defaultValues: RegistrationFormData = {
 };
 
 const RegistrationForm = () => {
-  const [open, setOpen] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
   const [isShippingAddress, setIsShippingAddress] = useState(false);
-  const [isSuccessfulRegistration, setIsSuccessfulRegistration] = useState(false);
-  const [messageSnackbar, setMessageSnackbar] = useState('');
   const [signUpUser] = useSignUpUserMutation();
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [getLoginTokens] = useLoginTokensMutation();
-  const token = useSelector(tokenSelector);
+  const token = useAppSelector((state) => state.token.token);
   const [getCarts] = useLazyGetCartsQuery();
+  const notifications = useNotifications();
+
   const {
     register,
     handleSubmit,
@@ -84,15 +67,7 @@ const RegistrationForm = () => {
   watch('billingAddressCity');
   watch('billingAddressPostalCode');
 
-  const handleClickShowPassword = () => {
-    setShowPassword((prev) => !prev);
-  };
-
-  const handleClose = () => {
-    setOpen(false);
-  };
-
-  const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleCheckboxChange = (event: ChangeEvent<HTMLInputElement>) => {
     setIsShippingAddress(event.target.checked);
     if (event.target.checked) {
       setValue('billingAddressCity', getValues('shippingAddressCity'));
@@ -107,26 +82,26 @@ const RegistrationForm = () => {
       register('billingAddressPostalCode').onChange(event);
     }
   };
-  const handleShippingAddressStreetChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleShippingAddressStreetChange = (e: ChangeEvent<HTMLInputElement>) => {
     register('shippingAddressStreet').onChange(e);
     if (isShippingAddress) {
       setValue('billingAddressStreet', e.target.value);
     }
   };
-  const handleShippingAddressCityChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleShippingAddressCityChange = (e: ChangeEvent<HTMLInputElement>) => {
     register('shippingAddressCity').onChange(e);
     if (isShippingAddress) {
       setValue('billingAddressCity', e.target.value);
     }
   };
 
-  const handleShippingAddressPostalCodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleShippingAddressPostalCodeChange = (e: ChangeEvent<HTMLInputElement>) => {
     register('shippingAddressPostalCode').onChange(e);
     if (isShippingAddress) {
       setValue('billingAddressPostalCode', e.target.value);
     }
   };
-  const handleShippingAddressCountry = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleShippingAddressCountry = (e: ChangeEvent<HTMLInputElement>) => {
     register('shippingAddressCountry').onChange(e);
     trigger('shippingAddressPostalCode');
     if (isShippingAddress) {
@@ -134,7 +109,7 @@ const RegistrationForm = () => {
     }
   };
 
-  const handleBillingAddressCountry = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleBillingAddressCountry = (e: ChangeEvent<HTMLInputElement>) => {
     register('billingAddressCountry').onChange(e);
     trigger('billingAddressPostalCode');
   };
@@ -185,14 +160,17 @@ const RegistrationForm = () => {
         dispatch(setBasicToken({ token: loginTokens.access_token }));
         dispatch(setCartId({ cartId: cart?.data?.results[0].id || '' }));
 
-        setIsSuccessfulRegistration(true);
-        setOpen(true);
-        setTimeout(() => navigate('/main'), 1000);
+        notifications.show('Registration was successful', {
+          severity: 'success',
+          autoHideDuration: 5000,
+        });
+        navigate(`/${AppRoutes.MAIN}`);
         return loginResponse;
       } catch (error) {
-        setMessageSnackbar((error as ErrorMessage).data.message);
-        setIsSuccessfulRegistration(false);
-        setOpen(true);
+        notifications.show((error as ErrorMessage).data.message + 'Log in, or use a different email address.', {
+          severity: 'error',
+          autoHideDuration: 5000,
+        });
       }
     };
     handleSignup();
@@ -212,27 +190,15 @@ const RegistrationForm = () => {
           error={!!errors.email}
           helperText={errors.email?.message || ''}
         />
-        <FormControl sx={styles.emailAndPasswordTextField} variant="outlined" error={!!errors.password}>
-          <InputLabel htmlFor="outlined-adornment-password">Password</InputLabel>
-          <OutlinedInput
-            id="outlined-adornment-password"
-            type={showPassword ? 'text' : 'password'}
-            {...register('password')}
-            endAdornment={
-              <InputAdornment position="end">
-                <IconButton
-                  aria-label={showPassword ? 'hide the password' : 'display the password'}
-                  onClick={handleClickShowPassword}
-                  edge="end"
-                >
-                  {showPassword ? <VisibilityOff /> : <Visibility />}
-                </IconButton>
-              </InputAdornment>
-            }
-            label="Password"
-          />
-          {errors.password && <FormHelperText>{errors.password.message} </FormHelperText>}
-        </FormControl>
+        <PasswordInput
+          id="password"
+          label="Password"
+          name="password"
+          register={register}
+          error={!!errors.password}
+          helperText={errors.password?.message}
+          sx={styles.emailAndPasswordTextField}
+        />
       </Box>
       <Typography variant="h5" component="h2" sx={styles.typographyContainer}>
         Personal Info
@@ -398,21 +364,9 @@ const RegistrationForm = () => {
       <Typography component="h3" sx={styles.titleRegular}>
         Already have an account?
       </Typography>
-      <Link component={RouterLink} to="/login" sx={styles.linkSignIn}>
+      <Link component={RouterLink} to={`/${AppRoutes.LOGIN}`} sx={styles.linkSignIn}>
         Sign In
       </Link>
-      <Snackbar
-        open={open}
-        autoHideDuration={6000}
-        onClose={handleClose}
-        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
-      >
-        <Alert onClose={handleClose} severity={isSuccessfulRegistration ? 'success' : 'error'} variant="filled">
-          {isSuccessfulRegistration
-            ? 'Registration was successful'
-            : messageSnackbar + 'Log in, or use a different email address.'}
-        </Alert>
-      </Snackbar>
     </Box>
   );
 };
