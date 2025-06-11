@@ -2,7 +2,6 @@ import { Avatar, Box, Button, Drawer, IconButton, List, Slide } from '@mui/mater
 import { styles } from '@components/Header/Header.styles';
 import { useState } from 'react';
 import { logout } from '@redux/loginSlice';
-import { RootState } from '@redux/store';
 import { NavLink } from 'react-router-dom';
 import { useLazyGetBasicTokenApiQuery } from '@/api/getBasicTokenApi';
 import { useLazyGetCartsQuery } from '@/api/getCartsApi';
@@ -21,7 +20,7 @@ const Avatars = () => {
     setOpen(open);
   };
   const dispatch = useAppDispatch();
-  const token = useAppSelector((state: RootState) => state.login.token);
+  const token = useAppSelector((state) => state.login.token);
 
   const logOut = async () => {
     dispatch(logout());

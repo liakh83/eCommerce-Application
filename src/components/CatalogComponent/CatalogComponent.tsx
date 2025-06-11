@@ -21,7 +21,6 @@ import { styles } from './Catalog.style';
 import { useState } from 'react';
 import { useGetProductTypesQuery } from '@api/getProductTypesApi';
 import { Params } from '@utils/interfaces/parametersInterfaces';
-import { RootState } from '@redux/store';
 import { setCatalogParam } from '@redux/catalogSlice';
 import LaptopIcon from '@mui/icons-material/Laptop';
 import PowerSettingsNewIcon from '@mui/icons-material/PowerSettingsNew';
@@ -31,8 +30,8 @@ import { useAppDispatch, useAppSelector } from '@/hooks';
 
 const CatalogComponent = () => {
   const dispatch = useAppDispatch();
-  const products = useAppSelector((state: RootState) => state.catalog.catalogParam);
-  const token = useAppSelector((state: RootState) => state.token.token);
+  const products = useAppSelector((state) => state.catalog.catalogParam);
+  const token = useAppSelector((state) => state.token.token);
   const { id } = useParams<{ id: string }>();
   const { selectedIndex } = useParams<{ selectedIndex: string }>();
   const { categoryName } = useParams<{ categoryName: string }>();

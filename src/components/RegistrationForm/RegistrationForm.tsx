@@ -29,7 +29,7 @@ import { useSignUpUserMutation } from '@api/singUpUserApi';
 import { ErrorMessage } from '@interfaces/errorMessageInterfaces';
 import { setToken } from '@redux/loginSlice';
 import { useLoginTokensMutation } from '@api/getLoginTokensApi';
-import { setBasicToken, tokenSelector } from '@/redux/tokenSlice';
+import { setBasicToken } from '@/redux/tokenSlice';
 import { useLazyGetCartsQuery } from '@/api/getCartsApi';
 import { setCartId } from '@/redux/cartIdSlice';
 import { clearCart, setProductInCart } from '@/redux/productInCartSlice';
@@ -65,7 +65,7 @@ const RegistrationForm = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const [getLoginTokens] = useLoginTokensMutation();
-  const token = useAppSelector(tokenSelector);
+  const token = useAppSelector((state) => state.token.token);
   const [getCarts] = useLazyGetCartsQuery();
   const {
     register,

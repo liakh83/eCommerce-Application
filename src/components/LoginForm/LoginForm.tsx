@@ -11,7 +11,7 @@ import { useLoginUserMutation } from '@api/loginUserApi';
 import { useNavigate } from 'react-router-dom';
 import { setToken } from '@redux/loginSlice';
 import { ErrorMessage } from '@utils/interfaces/errorMessageInterfaces';
-import { setBasicToken, tokenSelector } from '@/redux/tokenSlice';
+import { setBasicToken } from '@/redux/tokenSlice';
 import { useLazyGetCartsQuery } from '@/api/getCartsApi';
 import { setCartId } from '@/redux/cartIdSlice';
 import { clearCart, setProductInCart } from '@/redux/productInCartSlice';
@@ -25,7 +25,7 @@ const LoginForm = () => {
   const [getLoginTokens] = useLoginTokensMutation();
   const [loginUser] = useLoginUserMutation();
   const navigate = useNavigate();
-  const token = useAppSelector(tokenSelector);
+  const token = useAppSelector((state) => state.token.token);
   const dispatch = useAppDispatch();
 
   const {

@@ -4,7 +4,7 @@ import Footer from '@components/Footer/Footer';
 import Header from '@components/Header/Header';
 import { Outlet } from 'react-router-dom';
 import { useLazyGetBasicTokenApiQuery } from '@/api/getBasicTokenApi';
-import { setBasicToken, tokenSelector } from '@/redux/tokenSlice';
+import { setBasicToken } from '@/redux/tokenSlice';
 import { useLazyGetCartsQuery } from '@/api/getCartsApi';
 import { useLazyAddCartQuery } from '@/api/addCartsApi';
 import { useLazyIsTokenActiveQuery } from '@/api/isTokenActiveApi';
@@ -15,7 +15,7 @@ import { useAppDispatch, useAppSelector } from '@/hooks';
 
 const MainLayout = () => {
   const dispatch = useAppDispatch();
-  const token = useAppSelector(tokenSelector);
+  const token = useAppSelector((state) => state.token.token);
   const [getToken] = useLazyGetBasicTokenApiQuery();
   const [getCarts] = useLazyGetCartsQuery();
   const [addCarts] = useLazyAddCartQuery();
