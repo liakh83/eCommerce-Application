@@ -3,7 +3,6 @@ import { Box } from '@mui/material';
 import Footer from '@components/Footer/Footer';
 import Header from '@components/Header/Header';
 import { Outlet } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
 import { useLazyGetBasicTokenApiQuery } from '@/api/getBasicTokenApi';
 import { setBasicToken, tokenSelector } from '@/redux/tokenSlice';
 import { useLazyGetCartsQuery } from '@/api/getCartsApi';
@@ -12,10 +11,11 @@ import { useLazyIsTokenActiveQuery } from '@/api/isTokenActiveApi';
 import { useEffect } from 'react';
 import { setCartId } from '@/redux/cartIdSlice';
 import { logout } from '@/redux/loginSlice';
+import { useAppDispatch, useAppSelector } from '@/hooks';
 
 const MainLayout = () => {
-  const dispatch = useDispatch();
-  const token = useSelector(tokenSelector);
+  const dispatch = useAppDispatch();
+  const token = useAppSelector(tokenSelector);
   const [getToken] = useLazyGetBasicTokenApiQuery();
   const [getCarts] = useLazyGetCartsQuery();
   const [addCarts] = useLazyAddCartQuery();

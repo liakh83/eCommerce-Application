@@ -3,21 +3,21 @@ import { styles } from './CatalogCards.style';
 import { Cards, Prices } from '@utils/interfaces/parametersInterfaces';
 import { useNavigate, useOutletContext } from 'react-router-dom';
 import { useLazyGetCartByIdQuery } from '@/api/getCartByIdApi';
-import { useDispatch, useSelector } from 'react-redux';
 import { cartIdSelector } from '@/redux/cartIdSlice';
 import { tokenSelector } from '@/redux/tokenSlice';
 import { useLazyUpdateCartQuery } from '@/api/updateCartApi';
 import { productInCartSelector, setProductInCart } from '@/redux/productInCartSlice';
+import { useAppDispatch, useAppSelector } from '@/hooks';
 
 export const CatalogCards = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { data, isFetching } = useOutletContext<Cards>();
   const [getCartById] = useLazyGetCartByIdQuery();
   const [updateCart] = useLazyUpdateCartQuery();
-  const cartId = useSelector(cartIdSelector);
-  const token = useSelector(tokenSelector);
-  const productInCart = useSelector(productInCartSelector);
+  const cartId = useAppSelector(cartIdSelector);
+  const token = useAppSelector(tokenSelector);
+  const productInCart = useAppSelector(productInCartSelector);
 
   const handleClick = (id: string) => {
     navigate(`/product/${id}`);

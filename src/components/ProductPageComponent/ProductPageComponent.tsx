@@ -9,25 +9,25 @@ import { Navigation } from 'swiper/modules';
 import { ChevronLeft, ChevronRight } from '@mui/icons-material';
 import { Swiper as SwiperClass } from 'swiper';
 import { tokenSelector } from '@redux/tokenSlice';
-import { useDispatch, useSelector } from 'react-redux';
 import { Prices } from '@utils/interfaces/parametersInterfaces';
 import CloseIcon from '@mui/icons-material/Close';
 import { deleteProductInCart, productInCartSelector, setProductInCart } from '@/redux/productInCartSlice';
 import { cartIdSelector } from '@/redux/cartIdSlice';
 import { useLazyUpdateCartQuery } from '@/api/updateCartApi';
 import { useLazyGetCartByIdQuery } from '@/api/getCartByIdApi';
+import { useAppDispatch, useAppSelector } from '@/hooks';
 
 const ProductPageComponent = () => {
   const swiperRef = useRef<SwiperClass | null>(null);
-  const dispatch = useDispatch();
-  const token = useSelector(tokenSelector);
+  const dispatch = useAppDispatch();
+  const token = useAppSelector(tokenSelector);
   const { id } = useParams<{ id: string }>();
   const { data } = useGetProductByIdQuery({ token, id: id || '' }, { skip: !id });
   const [getCartById] = useLazyGetCartByIdQuery();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalImageIndex, setModalImageIndex] = useState(0);
-  const cartId = useSelector(cartIdSelector);
-  const productInCart = useSelector(productInCartSelector);
+  const cartId = useAppSelector(cartIdSelector);
+  const productInCart = useAppSelector(productInCartSelector);
   const [updateCart] = useLazyUpdateCartQuery();
 
   if (!data) return <Typography>Loading...</Typography>;

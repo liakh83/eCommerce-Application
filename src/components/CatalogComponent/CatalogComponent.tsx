@@ -21,18 +21,18 @@ import { styles } from './Catalog.style';
 import { useState } from 'react';
 import { useGetProductTypesQuery } from '@api/getProductTypesApi';
 import { Params } from '@utils/interfaces/parametersInterfaces';
-import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { setCatalogParam } from '@redux/catalogSlice';
 import LaptopIcon from '@mui/icons-material/Laptop';
 import PowerSettingsNewIcon from '@mui/icons-material/PowerSettingsNew';
 import ScreenshotMonitorIcon from '@mui/icons-material/ScreenshotMonitor';
 import { Outlet, useNavigate, useParams, Link as RouterLink } from 'react-router-dom';
+import { useAppDispatch, useAppSelector } from '@/hooks';
 
 const CatalogComponent = () => {
-  const dispatch = useDispatch();
-  const products = useSelector((state: RootState) => state.catalog.catalogParam);
-  const token = useSelector((state: RootState) => state.token.token);
+  const dispatch = useAppDispatch();
+  const products = useAppSelector((state: RootState) => state.catalog.catalogParam);
+  const token = useAppSelector((state: RootState) => state.token.token);
   const { id } = useParams<{ id: string }>();
   const { selectedIndex } = useParams<{ selectedIndex: string }>();
   const { categoryName } = useParams<{ categoryName: string }>();

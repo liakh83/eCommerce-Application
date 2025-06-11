@@ -9,13 +9,13 @@ import { LoginFormData, loginSchema } from '@schemes/loginSchema';
 import { useLoginTokensMutation } from '@api/getLoginTokensApi';
 import { useLoginUserMutation } from '@api/loginUserApi';
 import { useNavigate } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
 import { setToken } from '@redux/loginSlice';
 import { ErrorMessage } from '@utils/interfaces/errorMessageInterfaces';
 import { setBasicToken, tokenSelector } from '@/redux/tokenSlice';
 import { useLazyGetCartsQuery } from '@/api/getCartsApi';
 import { setCartId } from '@/redux/cartIdSlice';
 import { clearCart, setProductInCart } from '@/redux/productInCartSlice';
+import { useAppDispatch, useAppSelector } from '@/hooks';
 
 const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -25,8 +25,8 @@ const LoginForm = () => {
   const [getLoginTokens] = useLoginTokensMutation();
   const [loginUser] = useLoginUserMutation();
   const navigate = useNavigate();
-  const token = useSelector(tokenSelector);
-  const dispatch = useDispatch();
+  const token = useAppSelector(tokenSelector);
+  const dispatch = useAppDispatch();
 
   const {
     register,

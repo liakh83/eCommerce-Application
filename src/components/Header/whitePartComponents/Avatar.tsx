@@ -1,7 +1,6 @@
 import { Avatar, Box, Button, Drawer, IconButton, List, Slide } from '@mui/material';
 import { styles } from '@components/Header/Header.styles';
 import { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '@redux/loginSlice';
 import { RootState } from '@redux/store';
 import { NavLink } from 'react-router-dom';
@@ -11,6 +10,7 @@ import { useLazyAddCartQuery } from '@/api/addCartsApi';
 import { setBasicToken } from '@/redux/tokenSlice';
 import { setCartId } from '@/redux/cartIdSlice';
 import { clearCart } from '@/redux/productInCartSlice';
+import { useAppDispatch, useAppSelector } from '@/hooks';
 
 const Avatars = () => {
   const [open, setOpen] = useState(false);
@@ -20,8 +20,8 @@ const Avatars = () => {
   const toggleDrawer = (open: boolean) => () => {
     setOpen(open);
   };
-  const dispatch = useDispatch();
-  const token = useSelector((state: RootState) => state.login.token);
+  const dispatch = useAppDispatch();
+  const token = useAppSelector((state: RootState) => state.login.token);
 
   const logOut = async () => {
     dispatch(logout());

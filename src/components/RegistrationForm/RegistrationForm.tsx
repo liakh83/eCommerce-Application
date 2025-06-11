@@ -27,13 +27,13 @@ import { styles } from '@components/RegistrationForm/Registration.style';
 import { useNavigate } from 'react-router-dom';
 import { useSignUpUserMutation } from '@api/singUpUserApi';
 import { ErrorMessage } from '@interfaces/errorMessageInterfaces';
-import { useDispatch, useSelector } from 'react-redux';
 import { setToken } from '@redux/loginSlice';
 import { useLoginTokensMutation } from '@api/getLoginTokensApi';
 import { setBasicToken, tokenSelector } from '@/redux/tokenSlice';
 import { useLazyGetCartsQuery } from '@/api/getCartsApi';
 import { setCartId } from '@/redux/cartIdSlice';
 import { clearCart, setProductInCart } from '@/redux/productInCartSlice';
+import { useAppDispatch, useAppSelector } from '@/hooks';
 
 const currencies = [{ value: 'USA' }, { value: 'Canada' }];
 
@@ -63,9 +63,9 @@ const RegistrationForm = () => {
   const [messageSnackbar, setMessageSnackbar] = useState('');
   const [signUpUser] = useSignUpUserMutation();
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const [getLoginTokens] = useLoginTokensMutation();
-  const token = useSelector(tokenSelector);
+  const token = useAppSelector(tokenSelector);
   const [getCarts] = useLazyGetCartsQuery();
   const {
     register,
