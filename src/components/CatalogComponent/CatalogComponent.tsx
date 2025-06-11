@@ -37,7 +37,7 @@ const CatalogComponent = () => {
   const { selectedIndex } = useParams<{ selectedIndex: string }>();
   const { categoryName } = useParams<{ categoryName: string }>();
 
-  const { data, isLoading } = useGetProductTypesQuery({
+  const { data, isLoading, isFetching } = useGetProductTypesQuery({
     ...products,
     category: id || '',
     selectedIndex: selectedIndex || '3',
@@ -213,7 +213,7 @@ const CatalogComponent = () => {
           onChange={handleChangePage}
         />
         <Box>
-          <Outlet context={{ data }} />
+          <Outlet context={{ data, isLoading, isFetching }} />
         </Box>
         <Pagination
           count={Math.ceil(data.total / 9)}

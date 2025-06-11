@@ -31,9 +31,15 @@ export const styles = {
     cursor: 'zoom-in',
   },
 
-  button: {
+  buttonAdd: {
     mt: 2,
     maxWidth: '150px',
+  },
+
+  buttonRemove: {
+    mt: 2,
+    maxWidth: '150px',
+    backgroundColor: 'orange',
   },
 
   arrowLeft: {

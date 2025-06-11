@@ -10,6 +10,7 @@ import { useLazyGetCartsQuery } from '@/api/getCartsApi';
 import { useLazyAddCartQuery } from '@/api/addCartsApi';
 import { setBasicToken } from '@/redux/tokenSlice';
 import { setCartId } from '@/redux/cartIdSlice';
+import { clearCart } from '@/redux/productInCartSlice';
 
 const Avatars = () => {
   const [open, setOpen] = useState(false);
@@ -33,6 +34,7 @@ const Avatars = () => {
     } else {
       dispatch(setCartId({ cartId: carts?.data?.results[0].id || '' }));
     }
+    dispatch(clearCart());
   };
   return (
     <Box>

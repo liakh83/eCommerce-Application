@@ -15,6 +15,7 @@ import { ErrorMessage } from '@utils/interfaces/errorMessageInterfaces';
 import { setBasicToken, tokenSelector } from '@/redux/tokenSlice';
 import { useLazyGetCartsQuery } from '@/api/getCartsApi';
 import { setCartId } from '@/redux/cartIdSlice';
+import { clearCart, setProductInCart } from '@/redux/productInCartSlice';
 
 const LoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -55,6 +56,8 @@ const LoginForm = () => {
       dispatch(setBasicToken({ token: loginTokens.access_token }));
       dispatch(setToken({ token: loginTokens.access_token }));
       dispatch(setCartId({ cartId: cart?.data?.results[0].id || '' }));
+      dispatch(clearCart());
+      cart?.data?.results[0].lineItems.forEach((product) => dispatch(setProductInCart(product.productId)));
       void customer;
       navigate('/main');
     } catch (error) {
