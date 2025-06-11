@@ -3,24 +3,25 @@ import { Outlet, Link as RouterLink } from 'react-router-dom';
 import { styles } from '@components/ProfileComponents/Profile.styles';
 import { useGetUserProfileQuery } from '@api/getUserProfileApi';
 import { useAppSelector } from '@/hooks';
+import { AppRoutes } from '@utils/enums/enumRoutes';
 
 const ProfileLayout = () => {
   const token = useAppSelector((state) => state.login.token);
-  const { data: userData, isLoading, refetch } = useGetUserProfileQuery(token);
+  const { data: userData, isFetching, refetch } = useGetUserProfileQuery(token);
 
-  if (isLoading || !userData) return <div>Loading...</div>;
+  if (isFetching) return <div>Loading...</div>;
 
   return (
     <Box sx={styles.mainLayoutContainer}>
       <Box sx={styles.listBox}>
         <List>
-          <ListItem component={RouterLink} to="/profile/">
+          <ListItem component={RouterLink} to={`/${AppRoutes.PROFILE}`}>
             <ListItemText primary="User Information" sx={styles.navButtons} />
           </ListItem>
-          <ListItem component={RouterLink} to="/profile/password">
+          <ListItem component={RouterLink} to={`/${AppRoutes.PROFILE}/${AppRoutes.PASSWORD}`}>
             <ListItemText primary="User Password" sx={styles.navButtons} />
           </ListItem>
-          <ListItem component={RouterLink} to="/profile/address">
+          <ListItem component={RouterLink} to={`/${AppRoutes.PROFILE}/${AppRoutes.ADDRESS}`}>
             <ListItemText primary="User Address" sx={styles.navButtons} />
           </ListItem>
         </List>

@@ -1,7 +1,7 @@
 import { Box } from '@mui/material';
 
-const CardComponent = () => {
+const CartComponent = () => {
   return <Box>pkfvnpwrrvp</Box>;
 };
 
-export default CardComponent;
+export default CartComponent;

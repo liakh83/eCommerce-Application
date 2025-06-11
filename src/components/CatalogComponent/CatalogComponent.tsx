@@ -20,13 +20,14 @@ import {
 import { styles } from './Catalog.style';
 import { useState } from 'react';
 import { useGetProductTypesQuery } from '@api/getProductTypesApi';
-import { Params } from '@utils/interfaces/parametersInterfaces';
+import { Params } from '@interfaces/parametersInterfaces';
 import { setCatalogParam } from '@redux/catalogSlice';
 import LaptopIcon from '@mui/icons-material/Laptop';
 import PowerSettingsNewIcon from '@mui/icons-material/PowerSettingsNew';
 import ScreenshotMonitorIcon from '@mui/icons-material/ScreenshotMonitor';
 import { Outlet, useNavigate, useParams, Link as RouterLink } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/hooks';
+import { AppRoutes } from '@enums/enumRoutes';
 
 const CatalogComponent = () => {
   const dispatch = useAppDispatch();
@@ -161,7 +162,7 @@ const CatalogComponent = () => {
       <Box sx={styles.content}>
         <Box>
           <List sx={styles.breadcrumbs}>
-            <ListItem component={RouterLink} to="/catalog" sx={styles.listItem}>
+            <ListItem component={RouterLink} to={`/${AppRoutes.CATALOG}`} sx={styles.listItem}>
               <ListItemText primary="catalog" text-align="center" />
             </ListItem>
             {categoryName ? (

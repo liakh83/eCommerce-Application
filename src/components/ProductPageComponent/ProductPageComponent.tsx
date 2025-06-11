@@ -29,7 +29,7 @@ const ProductPageComponent = () => {
   const [updateCart] = useLazyUpdateCartQuery();
 
   if (!data) return <Typography>Loading...</Typography>;
-  const images = data?.masterData.current.masterVariant.images || [];
+  const images = data.masterData.current.masterVariant.images || [];
 
   const handleModalOpen = (index: number) => {
     setModalImageIndex(index);

@@ -1,16 +1,5 @@
-import {
-  Box,
-  TextField,
-  Typography,
-  Button,
-  Avatar,
-  Snackbar,
-  Alert,
-  Checkbox,
-  FormControlLabel,
-  MenuItem,
-} from '@mui/material';
-import { useState, useEffect } from 'react';
+import { Box, TextField, Typography, Button, Avatar, Checkbox, FormControlLabel, MenuItem } from '@mui/material';
+import { useState, useEffect, ChangeEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { profileAddressSchema } from '@/utils/schemes/profileAddressSchema';
@@ -19,17 +8,18 @@ import { checkboxContainer, style, styles } from '@components/ProfileComponents/
 import { useOutletContext } from 'react-router-dom';
 import { OutletContextType } from '@interfaces/profileInterfaces';
 import { useUpdateUserProfileMutation } from '@api/updateProfileApi';
-import { extractErrorMessage } from '@/utils/errorHelpers';
 import { mapUserAddressesToForm } from '@/utils/formMappers';
+import { useNotifications } from '@toolpad/core/useNotifications';
+import { ErrorMessage } from '@interfaces/errorMessageInterfaces';
+
+const currencies = [{ value: 'USA' }, { value: 'Canada' }];
 
 const ProfileAddressForm = () => {
   const { userData, token, refetch } = useOutletContext<OutletContextType>();
   const [isDisabled, setIsDisabled] = useState(true);
   const [updateUserProfile] = useUpdateUserProfileMutation();
-  const [errorMessage, setErrorMessage] = useState('');
-  const [open, setOpen] = useState(false);
   const [isShippingAddress, setIsShippingAddress] = useState(false);
-  const currencies = [{ value: 'USA' }, { value: 'Canada' }];
+  const notifications = useNotifications();
 
   const {
     register,
@@ -53,7 +43,7 @@ const ProfileAddressForm = () => {
     reset(mapUserAddressesToForm(userData));
   }, [userData, reset]);
 
-  const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleCheckboxChange = (event: ChangeEvent<HTMLInputElement>) => {
     setIsShippingAddress(event.target.checked);
     if (event.target.checked) {
       setValue('billingAddressCity', getValues('shippingAddressCity'));
@@ -69,28 +59,28 @@ const ProfileAddressForm = () => {
     }
   };
 
-  const handleShippingAddressStreetChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleShippingAddressStreetChange = (e: ChangeEvent<HTMLInputElement>) => {
     register('shippingAddressStreet').onChange(e);
     if (isShippingAddress) {
       setValue('billingAddressStreet', e.target.value);
     }
   };
 
-  const handleShippingAddressCityChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleShippingAddressCityChange = (e: ChangeEvent<HTMLInputElement>) => {
     register('shippingAddressCity').onChange(e);
     if (isShippingAddress) {
       setValue('billingAddressCity', e.target.value);
     }
   };
 
-  const handleShippingAddressPostalCodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleShippingAddressPostalCodeChange = (e: ChangeEvent<HTMLInputElement>) => {
     register('shippingAddressPostalCode').onChange(e);
     if (isShippingAddress) {
       setValue('billingAddressPostalCode', e.target.value);
     }
   };
 
-  const handleShippingAddressCountry = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleShippingAddressCountry = (e: ChangeEvent<HTMLInputElement>) => {
     register('shippingAddressCountry').onChange(e);
     trigger('shippingAddressPostalCode');
     if (isShippingAddress) {
@@ -98,7 +88,7 @@ const ProfileAddressForm = () => {
     }
   };
 
-  const handleBillingAddressCountry = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleBillingAddressCountry = (e: ChangeEvent<HTMLInputElement>) => {
     register('billingAddressCountry').onChange(e);
     trigger('billingAddressPostalCode');
   };
@@ -133,9 +123,11 @@ const ProfileAddressForm = () => {
       }).unwrap();
       await refetch();
       setIsDisabled(true);
-    } catch (err: unknown) {
-      setErrorMessage(extractErrorMessage(err));
-      setOpen(true);
+    } catch (error) {
+      notifications.show((error as ErrorMessage).data.message + 'Problem with update.', {
+        severity: 'error',
+        autoHideDuration: 6000,
+      });
     }
   };
 
@@ -294,11 +286,6 @@ const ProfileAddressForm = () => {
           {isDisabled ? 'Edit ✏️' : 'Double click to save 📄'}
         </Button>
       </Box>
-      <Snackbar open={open} autoHideDuration={6000} onClose={() => setOpen(false)}>
-        <Alert onClose={() => setOpen(false)} severity="error" sx={{ width: '100%' }}>
-          {errorMessage}
-        </Alert>
-      </Snackbar>
     </Box>
   );
 };

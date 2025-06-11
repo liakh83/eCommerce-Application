@@ -10,6 +10,8 @@ import { setBasicToken } from '@/redux/tokenSlice';
 import { setCartId } from '@/redux/cartIdSlice';
 import { clearCart } from '@/redux/productInCartSlice';
 import { useAppDispatch, useAppSelector } from '@/hooks';
+import { AppRoutes } from '@utils/enums/enumRoutes';
+
 
 const Avatars = () => {
   const [open, setOpen] = useState(false);
@@ -55,10 +57,10 @@ const Avatars = () => {
               <Box sx={styles.bigAvatarBox}>
                 <Avatar alt="User Avatar" src="/avatar-no-authorizated.png" sx={styles.bigAvatar} />
               </Box>
-              <Button component={NavLink} to="/profile" variant="contained" sx={styles.navButtons}>
+              <Button component={NavLink} to={`/${AppRoutes.PROFILE}`} variant="contained" sx={styles.navButtons}>
                 Profile
               </Button>
-              <Button component={NavLink} to="/card" variant="contained" sx={styles.navButtons}>
+              <Button component={NavLink} to={`/${AppRoutes.CART}`} variant="contained" sx={styles.navButtons}>
                 Cart
               </Button>
               <Button sx={styles.navButtons} onClick={logOut}>

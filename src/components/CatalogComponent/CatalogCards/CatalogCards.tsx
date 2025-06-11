@@ -6,6 +6,8 @@ import { useLazyGetCartByIdQuery } from '@/api/getCartByIdApi';
 import { useLazyUpdateCartQuery } from '@/api/updateCartApi';
 import { setProductInCart } from '@/redux/productInCartSlice';
 import { useAppDispatch, useAppSelector } from '@/hooks';
+import { AppRoutes } from '@utils/enums/enumRoutes';
+
 
 export const CatalogCards = () => {
   const dispatch = useAppDispatch();
@@ -18,7 +20,7 @@ export const CatalogCards = () => {
   const productInCart = useAppSelector((state) => state.productInCart.productInCart);
 
   const handleClick = (id: string) => {
-    navigate(`/product/${id}`);
+    navigate(`/${AppRoutes.PRODUCT}/${id}`);
   };
 
   const isDiscounted = (prices: Prices) => {

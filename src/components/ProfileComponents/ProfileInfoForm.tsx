@@ -1,4 +1,4 @@
-import { Box, TextField, Typography, Button, Avatar, Snackbar, Alert } from '@mui/material';
+import { Box, TextField, Typography, Button, Avatar } from '@mui/material';
 import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -8,15 +8,15 @@ import { styles } from '@components/ProfileComponents/Profile.styles';
 import { useOutletContext } from 'react-router-dom';
 import { OutletContextType } from '@interfaces/profileInterfaces';
 import { useUpdateUserProfileMutation } from '@api/updateProfileApi';
-import { extractErrorMessage } from '@/utils/errorHelpers';
 import { mapUserInfoToForm } from '@/utils/formMappers';
+import { ErrorMessage } from '@/utils/interfaces/errorMessageInterfaces';
+import { useNotifications } from '@toolpad/core/useNotifications';
 
 const ProfileInfoForm = () => {
   const { userData, token, refetch } = useOutletContext<OutletContextType>();
   const [isDisabled, setIsDisabled] = useState(true);
   const [updateUserProfile] = useUpdateUserProfileMutation();
-  const [errorMessage, setErrorMessage] = useState('');
-  const [open, setOpen] = useState(false);
+  const notifications = useNotifications();
 
   const {
     register,
@@ -57,9 +57,11 @@ const ProfileInfoForm = () => {
         }).unwrap();
         await refetch();
         setIsDisabled(true);
-      } catch (err: unknown) {
-        setErrorMessage(extractErrorMessage(err));
-        setOpen(true);
+      } catch (error) {
+        notifications.show((error as ErrorMessage).data.message + 'Problem with update.', {
+          severity: 'error',
+          autoHideDuration: 6000,
+        });
       }
     } else {
       setIsDisabled(true);
@@ -138,11 +140,6 @@ const ProfileInfoForm = () => {
           {isDisabled ? 'Edit ✏️' : 'Save 📄'}
         </Button>
       </Box>
-      <Snackbar open={open} autoHideDuration={6000} onClose={() => setOpen(false)}>
-        <Alert onClose={() => setOpen(false)} severity="error" sx={styles.width100}>
-          {errorMessage}
-        </Alert>
-      </Snackbar>
     </Box>
   );
 };
