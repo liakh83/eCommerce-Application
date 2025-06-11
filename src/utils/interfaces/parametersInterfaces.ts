@@ -37,4 +37,6 @@ export interface Cards {
     results: Product[];
     total: number;
   };
+  isLoading: boolean;
+  isFetching: boolean;
 }

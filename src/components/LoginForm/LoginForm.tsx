@@ -9,14 +9,14 @@ import { useLoginUserMutation } from '@api/loginUserApi';
 import { useNavigate } from 'react-router-dom';
 import { setToken } from '@redux/loginSlice';
 import { ErrorMessage } from '@utils/interfaces/errorMessageInterfaces';
-import { useAppDispatch } from '@/hooks';
-import { useAppSelector } from '@/hooks';
 import { AppRoutes } from '@utils/enums/enumRoutes';
 import { useNotifications } from '@toolpad/core/useNotifications';
 import PasswordInput from '@PasswordInput/PasswordInput';
 import { setBasicToken } from '@/redux/tokenSlice';
 import { useLazyGetCartsQuery } from '@/api/getCartsApi';
 import { setCartId } from '@/redux/cartIdSlice';
+import { clearCart, setProductInCart } from '@/redux/productInCartSlice';
+import { useAppDispatch, useAppSelector } from '@/hooks';
 
 const LoginForm = () => {
   const [getCarts] = useLazyGetCartsQuery();
@@ -52,6 +52,8 @@ const LoginForm = () => {
       dispatch(setBasicToken({ token: loginTokens.access_token }));
       dispatch(setToken({ token: loginTokens.access_token }));
       dispatch(setCartId({ cartId: cart?.data?.results[0].id || '' }));
+      dispatch(clearCart());
+      cart?.data?.results[0].lineItems.forEach((product) => dispatch(setProductInCart(product.productId)));
       void customer;
       navigate(`/${AppRoutes.MAIN}`);
     } catch (error) {

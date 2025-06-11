@@ -8,8 +8,10 @@ import { useLazyGetCartsQuery } from '@/api/getCartsApi';
 import { useLazyAddCartQuery } from '@/api/addCartsApi';
 import { setBasicToken } from '@/redux/tokenSlice';
 import { setCartId } from '@/redux/cartIdSlice';
+import { clearCart } from '@/redux/productInCartSlice';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import { AppRoutes } from '@utils/enums/enumRoutes';
+
 
 const Avatars = () => {
   const [open, setOpen] = useState(false);
@@ -19,7 +21,6 @@ const Avatars = () => {
   const toggleDrawer = (open: boolean) => () => {
     setOpen(open);
   };
-
   const dispatch = useAppDispatch();
   const token = useAppSelector((state) => state.login.token);
 
@@ -34,6 +35,7 @@ const Avatars = () => {
     } else {
       dispatch(setCartId({ cartId: carts?.data?.results[0].id || '' }));
     }
+    dispatch(clearCart());
   };
   return (
     <Box>

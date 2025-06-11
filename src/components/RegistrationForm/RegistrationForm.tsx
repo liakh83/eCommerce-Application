@@ -13,11 +13,12 @@ import { useLoginTokensMutation } from '@api/getLoginTokensApi';
 import { setBasicToken } from '@/redux/tokenSlice';
 import { useLazyGetCartsQuery } from '@/api/getCartsApi';
 import { setCartId } from '@/redux/cartIdSlice';
-import { useAppDispatch } from '@/hooks';
-import { useAppSelector } from '@/hooks';
+import { clearCart, setProductInCart } from '@/redux/productInCartSlice';
+import { useAppDispatch, useAppSelector } from '@/hooks';
 import { AppRoutes } from '@utils/enums/enumRoutes';
 import { useNotifications } from '@toolpad/core/useNotifications';
 import PasswordInput from '../InputComponents/PasswordInput/PasswordInput';
+
 
 const currencies = [{ value: 'USA' }, { value: 'Canada' }];
 
@@ -159,6 +160,8 @@ const RegistrationForm = () => {
         dispatch(setToken({ token: loginTokens.access_token }));
         dispatch(setBasicToken({ token: loginTokens.access_token }));
         dispatch(setCartId({ cartId: cart?.data?.results[0].id || '' }));
+        dispatch(clearCart());
+        cart?.data?.results[0].lineItems.forEach((product) => dispatch(setProductInCart(product.productId)));
 
         notifications.show('Registration was successful', {
           severity: 'success',
