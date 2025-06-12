@@ -8,39 +8,42 @@ import ProfilePage from '@pages/ProfilePage';
 import ProfileInfoForm from '@components/ProfileComponents/ProfileInfoForm';
 import ProfilePasswordForm from '@components/ProfileComponents/ProfilePasswordForm';
 import ProfileAddressForm from '@components/ProfileComponents/ProfileAddressForm';
-import CatalogPage from '@components/CatalogComponent';
+import CatalogPage from '@pages/CatalogPage';
 import ProductPage from '@pages/ProductPage';
 import { CatalogCards } from '@CatalogCards/CatalogCards';
-import AuthGuard from '@utils/AuthGuard';
 import CartPage from '@/pages/CartPage';
+import AuthGuard from '@/routers/AuthGuard';
+import { AppRoutes } from '@/utils/enums/enumRoutes';
 
 export const AppRouter = createBrowserRouter([
   {
-    path: '/',
+    path: AppRoutes.ROOT,
     element: <MainLayout />,
     errorElement: <Error404 />,
     children: [
-      { index: true, element: <Navigate to="/main" replace /> },
-      { path: 'main', element: <MainPage /> },
+      { index: true, element: <Navigate to={`/${AppRoutes.MAIN}`} replace /> },
+      { path: AppRoutes.MAIN, element: <MainPage /> },
       {
-        path: 'catalog',
+        path: AppRoutes.CATALOG,
         element: <CatalogPage />,
         children: [
           { index: true, element: <CatalogCards /> },
-          { path: ':categoryName/:selectedIndex/:id', element: <CatalogCards /> },
+          { path: AppRoutes.CATEGORY, element: <CatalogCards /> },
         ],
       },
-      { path: 'about_us', element: <Error404 /> },
+      { path: AppRoutes.ABOUT_US, element: <Error404 /> },
       {
-        path: 'login',
+        path: AppRoutes.LOGIN,
+
         element: <AuthGuard requireAuth={false} />,
         children: [{ index: true, element: <LoginPage /> }],
       },
-      { path: 'registers', element: <RegistrationPage /> },
       { path: 'cart', element: <CartPage /> },
-      { path: 'product/:id', element: <ProductPage /> },
+      { path: AppRoutes.REGISTERS, element: <RegistrationPage /> },
+      { path: AppRoutes.PRODUCT_ID, element: <ProductPage /> },
       {
-        path: 'profile',
+        path: AppRoutes.PROFILE,
+
         element: <AuthGuard requireAuth={true} />,
         children: [
           {
@@ -48,8 +51,9 @@ export const AppRouter = createBrowserRouter([
             element: <ProfilePage />,
             children: [
               { index: true, element: <ProfileInfoForm /> },
-              { path: 'password', element: <ProfilePasswordForm /> },
-              { path: 'address', element: <ProfileAddressForm /> },
+              { path: AppRoutes.PASSWORD, element: <ProfilePasswordForm /> },
+              { path: AppRoutes.ADDRESS, element: <ProfileAddressForm /> },
+
             ],
           },
         ],

@@ -3,10 +3,12 @@ import { lazy, Suspense } from 'react';
 
 const MainComponent = lazy(() => import('@components/MainComponent'));
 
-const MainPage = () => (
-  <Suspense fallback={<CircularProgress />}>
-    <MainComponent />
-  </Suspense>
-);
+const MainPage = () => {
+  return (
+    <Suspense fallback={<CircularProgress />}>
+      <MainComponent />
+    </Suspense>
+  );
+};
 
 export default MainPage;

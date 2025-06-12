@@ -30,6 +30,7 @@ export const cartActionsSchema = z.object({
   productId: z.string().optional(),
   variantId: z.number().optional(),
   quantity: z.number().optional(),
+  lineItemId: z.string().optional(),
 });
 
 export type lineItems = z.infer<typeof lineItemsSchema>;

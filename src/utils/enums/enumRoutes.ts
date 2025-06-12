@@ -1,0 +1,15 @@
+export enum AppRoutes {
+  ROOT = '/',
+  MAIN = 'main',
+  CATALOG = 'catalog',
+  ABOUT_US = 'about_us',
+  LOGIN = 'login',
+  CATEGORY = ':categoryName/:selectedIndex/:id',
+  REGISTERS = 'registers',
+  PRODUCT_ID = 'product/:id',
+  PROFILE = 'profile',
+  PASSWORD = 'password',
+  ADDRESS = 'address',
+  PRODUCT = 'product',
+  CART = 'cart',
+}

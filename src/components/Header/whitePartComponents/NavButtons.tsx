@@ -3,8 +3,8 @@ import { Box, Button, IconButton, Drawer, List, ListItem, ListItemText, Slide } 
 import { Link, useLocation } from 'react-router-dom';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
-import { styles } from '../Header.styles.ts';
-import { navItems } from '@/constants/navItems.ts';
+import { styles } from '../Header.styles';
+import { navItems } from '@/utils/constants/navItems';
 
 const NavigationButtons = () => {
   const [open, setOpen] = useState(false);

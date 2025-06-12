@@ -9,4 +9,5 @@ const CartPage = () => (
   </Suspense>
 );
 
+
 export default CartPage;
