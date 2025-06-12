@@ -16,6 +16,9 @@ export const oneCartSchema = z.object({
   id: z.string(),
   lineItems: z.array(lineItemsSchema),
   version: z.number(),
+  totalPrice: z.object({
+    centAmount: z.number(),
+  }),
 });
 
 export const cartsSchema = z.object({
@@ -30,6 +33,7 @@ export const cartActionsSchema = z.object({
   lineItemId: z.string().optional(),
 });
 
+export type lineItems = z.infer<typeof lineItemsSchema>;
 export type Carts = z.infer<typeof cartsSchema>;
 
 export type OneCart = z.infer<typeof oneCartSchema>;

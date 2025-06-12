@@ -11,9 +11,11 @@ import ProfileAddressForm from '@components/ProfileComponents/ProfileAddressForm
 import CatalogPage from '@pages/CatalogPage';
 import ProductPage from '@pages/ProductPage';
 import { CatalogCards } from '@CatalogCards/CatalogCards';
+import CartPage from '@/pages/CartPage';
 import AuthGuard from '@/routers/AuthGuard';
 import { AppRoutes } from '@/utils/enums/enumRoutes';
 import AboutUsPage from '@/pages/AboutUsPage';
+
 
 export const AppRouter = createBrowserRouter([
   {
@@ -38,6 +40,7 @@ export const AppRouter = createBrowserRouter([
         element: <AuthGuard requireAuth={false} />,
         children: [{ index: true, element: <LoginPage /> }],
       },
+      { path: 'cart', element: <CartPage /> },
       { path: AppRoutes.REGISTERS, element: <RegistrationPage /> },
       { path: AppRoutes.PRODUCT_ID, element: <ProductPage /> },
       {
