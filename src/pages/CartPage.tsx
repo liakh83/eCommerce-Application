@@ -1,12 +1,12 @@
 import { CircularProgress } from '@mui/material';
 import { lazy, Suspense } from 'react';
 
-const CardComponent = lazy(() => import('@components/CardComponents/CardComponent'));
+const CardComponent = lazy(() => import('@/components/CartComponents/CartComponent'));
 
-const CardPage = () => (
+const CartPage = () => (
   <Suspense fallback={<CircularProgress />}>
     <CardComponent />
   </Suspense>
 );
 
-export default CardPage;
+export default CartPage;

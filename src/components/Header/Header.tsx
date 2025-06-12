@@ -32,7 +32,7 @@ const Header = () => {
           <IconButton>
             <SearchIcon />
           </IconButton>
-          <NavLink to="/card">
+          <NavLink to="/cart">
             <IconButton>
               <Badge badgeContent={4} color="primary">
                 <ShoppingCartIcon />
