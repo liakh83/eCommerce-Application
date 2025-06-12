@@ -19,7 +19,6 @@ import { AppRoutes } from '@utils/enums/enumRoutes';
 import { useNotifications } from '@toolpad/core/useNotifications';
 import PasswordInput from '../InputComponents/PasswordInput/PasswordInput';
 
-
 const currencies = [{ value: 'USA' }, { value: 'Canada' }];
 
 const defaultValues: RegistrationFormData = {
