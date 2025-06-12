@@ -11,7 +11,7 @@ import {
   TableHead,
   TableRow,
 } from '@mui/material';
-import { styles } from '@/components/CartComponents/CartComponent.styles';
+import { styles } from '@components/CartComponents/CartItem/CartItem.styles';
 
 type CartItems = {
   cartItems: lineItems[];

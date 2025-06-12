@@ -1,5 +1,5 @@
 import { Box, Typography, Divider, TextField, Button } from '@mui/material';
-import { styles } from '@/components/CartComponents/CartComponent.styles';
+import { styles } from '@/components/CartComponents/TotalPrice/TotalPrice.styles';
 import { OneCart } from '@/utils/schemes/cartSchema';
 
 type TotalPriceProps = {
@@ -9,28 +9,24 @@ type TotalPriceProps = {
 const TotalPrice = ({ data }: TotalPriceProps) => {
   return (
     <Box sx={styles.totalItem}>
-      <Typography variant="h6" gutterBottom>
-        Cart Totals
-      </Typography>
+      <Typography sx={styles.boldText}>Cart Totals</Typography>
       <Divider />
-      <TextField label="Apply Coupon" size="small" fullWidth />
-      <Button variant="outlined" fullWidth sx={styles.applyButton}>
+      <TextField label="Apply Coupon" size="small" />
+      <Button variant="outlined" sx={styles.applyButton}>
         Apply
       </Button>
       <Divider />
       <Box sx={styles.totalTextItem}>
-        <Typography>Subtotal</Typography>
-        <Typography>${data.totalPrice.centAmount}</Typography>
+        <Typography sx={styles.fontSize}>Subtotal</Typography>
+        <Typography sx={styles.fontSize}>${data.totalPrice.centAmount}</Typography>
       </Box>
       <Divider />
       <Box sx={styles.totalTextItem}>
         <Typography sx={styles.boldText}>Total</Typography>
         <Typography sx={styles.boldText}>${data.totalPrice.centAmount}</Typography>
       </Box>
-      <Button variant="contained" fullWidth>
-        Proceed to Checkout
-      </Button>
-      <Button variant="outlined" fullWidth sx={styles.applyButton}>
+      <Button variant="contained">Proceed to Checkout</Button>
+      <Button variant="outlined" sx={styles.applyButton}>
         Clear all
       </Button>
     </Box>
