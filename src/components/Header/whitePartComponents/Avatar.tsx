@@ -12,7 +12,6 @@ import { clearCart } from '@/redux/productInCartSlice';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import { AppRoutes } from '@utils/enums/enumRoutes';
 
-
 const Avatars = () => {
   const [open, setOpen] = useState(false);
   const [getToken] = useLazyGetBasicTokenApiQuery();
