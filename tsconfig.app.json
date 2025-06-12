@@ -50,7 +50,9 @@
       "@redux/*": ["src/redux/*"],
       "@layout/*": ["src/layout/*"],
       "@CatalogCards/*": ["src/components/CatalogComponent/CatalogCards/*"],
-      "@schemes/*": ["src/utils/schemes/*"]
+      "@schemes/*": ["src/utils/schemes/*"],
+      "@enums/*": ["src/utils/enums/*"],
+      "@PasswordInput/*": ["src/components/InputComponents/PasswordInput/*"]
     }
   },
   "include": ["src"]

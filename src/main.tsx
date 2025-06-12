@@ -8,6 +8,7 @@ import { CssBaseline } from '@mui/material';
 import { ThemeProvider } from '@mui/material/styles';
 import { theme } from './theme';
 import { PersistGate } from 'redux-persist/integration/react';
+import { NotificationsProvider } from '@toolpad/core/useNotifications';
 
 const container = document.getElementById('root');
 
@@ -21,7 +22,9 @@ ReactDOM.createRoot(container).render(
       <PersistGate loading={null} persistor={persistor}>
         <ThemeProvider theme={theme}>
           <CssBaseline />
-          <RouterProvider router={AppRouter} />
+          <NotificationsProvider>
+            <RouterProvider router={AppRouter} />
+          </NotificationsProvider>
         </ThemeProvider>
       </PersistGate>
     </Provider>

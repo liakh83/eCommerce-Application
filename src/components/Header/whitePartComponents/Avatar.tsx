@@ -1,15 +1,17 @@
 import { Avatar, Box, Button, Drawer, IconButton, List, Slide } from '@mui/material';
 import { styles } from '@components/Header/Header.styles';
 import { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '@redux/loginSlice';
-import { RootState } from '@redux/store';
 import { NavLink } from 'react-router-dom';
 import { useLazyGetBasicTokenApiQuery } from '@/api/getBasicTokenApi';
 import { useLazyGetCartsQuery } from '@/api/getCartsApi';
 import { useLazyAddCartQuery } from '@/api/addCartsApi';
 import { setBasicToken } from '@/redux/tokenSlice';
 import { setCartId } from '@/redux/cartIdSlice';
+import { clearCart } from '@/redux/productInCartSlice';
+import { useAppDispatch, useAppSelector } from '@/hooks';
+import { AppRoutes } from '@utils/enums/enumRoutes';
+
 
 const Avatars = () => {
   const [open, setOpen] = useState(false);
@@ -19,8 +21,8 @@ const Avatars = () => {
   const toggleDrawer = (open: boolean) => () => {
     setOpen(open);
   };
-  const dispatch = useDispatch();
-  const token = useSelector((state: RootState) => state.login.token);
+  const dispatch = useAppDispatch();
+  const token = useAppSelector((state) => state.login.token);
 
   const logOut = async () => {
     dispatch(logout());
@@ -33,6 +35,7 @@ const Avatars = () => {
     } else {
       dispatch(setCartId({ cartId: carts?.data?.results[0].id || '' }));
     }
+    dispatch(clearCart());
   };
   return (
     <Box>
@@ -54,10 +57,10 @@ const Avatars = () => {
               <Box sx={styles.bigAvatarBox}>
                 <Avatar alt="User Avatar" src="/avatar-no-authorizated.png" sx={styles.bigAvatar} />
               </Box>
-              <Button component={NavLink} to="/profile" variant="contained" sx={styles.navButtons}>
+              <Button component={NavLink} to={`/${AppRoutes.PROFILE}`} variant="contained" sx={styles.navButtons}>
                 Profile
               </Button>
-              <Button component={NavLink} to="/cart" variant="contained" sx={styles.navButtons}>
+              <Button component={NavLink} to={`/${AppRoutes.CART}`} variant="contained" sx={styles.navButtons}>
                 Cart
               </Button>
               <Button sx={styles.navButtons} onClick={logOut}>

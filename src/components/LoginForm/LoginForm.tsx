@@ -1,31 +1,31 @@
-import { Box, TextField, Button, Typography, Link, IconButton, InputAdornment, Snackbar, Alert } from '@mui/material';
-import { styles } from '@components/LoginForm/Login.styles';
+import { Box, TextField, Button, Typography, Link } from '@mui/material';
+import { styles } from './Login.styles';
 import { Link as RouterLink } from 'react-router-dom';
-import { Visibility, VisibilityOff } from '@mui/icons-material';
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { LoginFormData, loginSchema } from '@schemes/loginSchema';
 import { useLoginTokensMutation } from '@api/getLoginTokensApi';
 import { useLoginUserMutation } from '@api/loginUserApi';
 import { useNavigate } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
 import { setToken } from '@redux/loginSlice';
 import { ErrorMessage } from '@utils/interfaces/errorMessageInterfaces';
-import { setBasicToken, tokenSelector } from '@/redux/tokenSlice';
+import { AppRoutes } from '@utils/enums/enumRoutes';
+import { useNotifications } from '@toolpad/core/useNotifications';
+import PasswordInput from '@PasswordInput/PasswordInput';
+import { setBasicToken } from '@/redux/tokenSlice';
 import { useLazyGetCartsQuery } from '@/api/getCartsApi';
 import { setCartId } from '@/redux/cartIdSlice';
+import { clearCart, setProductInCart } from '@/redux/productInCartSlice';
+import { useAppDispatch, useAppSelector } from '@/hooks';
 
 const LoginForm = () => {
-  const [showPassword, setShowPassword] = useState(false);
-  const [openSnackbar, setOpenSnackbar] = useState(false);
-  const [messageSnackbar, setMessageSnackbar] = useState('');
   const [getCarts] = useLazyGetCartsQuery();
   const [getLoginTokens] = useLoginTokensMutation();
   const [loginUser] = useLoginUserMutation();
   const navigate = useNavigate();
-  const token = useSelector(tokenSelector);
-  const dispatch = useDispatch();
+  const token = useAppSelector((state) => state.token.token);
+  const notifications = useNotifications();
+  const dispatch = useAppDispatch();
 
   const {
     register,
@@ -35,9 +35,6 @@ const LoginForm = () => {
     resolver: zodResolver(loginSchema),
     mode: 'onChange',
   });
-
-  const handleTogglePassword = () => setShowPassword((prev) => !prev);
-  const handleCloseSnackbar = () => setOpenSnackbar(false);
 
   const onSubmit = async (data: LoginFormData) => {
     try {
@@ -55,11 +52,15 @@ const LoginForm = () => {
       dispatch(setBasicToken({ token: loginTokens.access_token }));
       dispatch(setToken({ token: loginTokens.access_token }));
       dispatch(setCartId({ cartId: cart?.data?.results[0].id || '' }));
+      dispatch(clearCart());
+      cart?.data?.results[0].lineItems.forEach((product) => dispatch(setProductInCart(product.productId)));
       void customer;
-      navigate('/main');
+      navigate(`/${AppRoutes.MAIN}`);
     } catch (error) {
-      setMessageSnackbar((error as ErrorMessage).data.message);
-      setOpenSnackbar(true);
+      notifications.show((error as ErrorMessage).data.message + 'Please try again or registration.', {
+        severity: 'error',
+        autoHideDuration: 5000,
+      });
     }
   };
 
@@ -81,27 +82,14 @@ const LoginForm = () => {
         error={!!errors.email}
         helperText={errors.email?.message}
       />
-      <TextField
+      <PasswordInput
+        id="password"
         label="Password"
-        required
-        placeholder="1Password$"
-        type={showPassword ? 'text' : 'password'}
-        autoComplete="new-password"
-        sx={styles.inputSignIn}
-        {...register('password')}
+        register={register}
         error={!!errors.password}
         helperText={errors.password?.message}
-        slotProps={{
-          input: {
-            endAdornment: (
-              <InputAdornment position="end">
-                <IconButton onClick={handleTogglePassword}>
-                  {showPassword ? <VisibilityOff /> : <Visibility />}
-                </IconButton>
-              </InputAdornment>
-            ),
-          },
-        }}
+        sx={styles.inputSignIn}
+        name="password"
       />
       <Button type="submit" variant="contained" disabled={!isValid}>
         Sign in
@@ -109,19 +97,9 @@ const LoginForm = () => {
       <Typography component="h3" sx={styles.titleRegular}>
         Don’t have an account?
       </Typography>
-      <Link component={RouterLink} to="/registers" sx={styles.linkSignUp}>
+      <Link component={RouterLink} to={`/${AppRoutes.REGISTERS}`} sx={styles.linkSignUp}>
         Registration
       </Link>
-      <Snackbar
-        open={openSnackbar}
-        autoHideDuration={5000}
-        onClose={handleCloseSnackbar}
-        anchorOrigin={{ vertical: 'top', horizontal: 'left' }}
-      >
-        <Alert onClose={handleCloseSnackbar} severity="error">
-          {messageSnackbar + 'Please try again or registration.'}
-        </Alert>
-      </Snackbar>
     </Box>
   );
 };
