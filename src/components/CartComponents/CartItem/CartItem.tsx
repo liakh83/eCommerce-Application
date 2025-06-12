@@ -48,7 +48,8 @@ const CartItem = (cartItems: CartItems) => {
                   $
                   {
                     (price =
-                      item.variant.prices[0]?.discounted?.value?.centAmount || item.variant.prices[0].value.centAmount)
+                      (item.variant.prices[0]?.discounted?.value?.centAmount ||
+                        item.variant.prices[0].value.centAmount) / 100)
                   }
                 </TableCell>
                 <TableCell>
