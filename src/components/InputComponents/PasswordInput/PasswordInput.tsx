@@ -1,7 +1,8 @@
-import { PasswordVisibilityToggle } from '@/UI/passwordVisibilityToggle/PasswordVisibilityToggle';
-import { FormControl, FormHelperText, InputLabel, OutlinedInput } from '@mui/material';
+import { FormControl, FormHelperText, IconButton, InputAdornment, InputLabel, OutlinedInput } from '@mui/material';
 import { useState } from 'react';
 import { FieldValues, Path, UseFormRegister } from 'react-hook-form';
+import Visibility from '@mui/icons-material/Visibility';
+import VisibilityOff from '@mui/icons-material/VisibilityOff';
 
 interface Props<T extends FieldValues> {
   id: string;
@@ -27,7 +28,13 @@ const PasswordInput = <T extends FieldValues>({ id, label, sx, name, error, regi
         id={id}
         label={label}
         type={showPassword ? 'text' : 'password'}
-        endAdornment={<PasswordVisibilityToggle visible={showPassword} onToggle={handleClickShowPassword} />}
+        endAdornment={
+          <InputAdornment position="end">
+            <IconButton aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={handleClickShowPassword}>
+              {showPassword ? <VisibilityOff /> : <Visibility />}
+            </IconButton>
+          </InputAdornment>
+        }
         {...register(name)}
       />
       {error && helperText && <FormHelperText>{helperText} </FormHelperText>}

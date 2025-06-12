@@ -40,7 +40,7 @@ const Avatars = () => {
   return (
     <Box>
       <IconButton onClick={token ? toggleDrawer(true) : undefined}>
-        <Avatar alt="User Avatar" src="/avatar-no-authorizated.png" />
+        <Avatar alt="User Avatar" src="/avatar-no-authorizated.svg" />
       </IconButton>
 
       <Drawer

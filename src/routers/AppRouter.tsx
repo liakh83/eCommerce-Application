@@ -13,7 +13,7 @@ import ProductPage from '@pages/ProductPage';
 import { CatalogCards } from '@CatalogCards/CatalogCards';
 import AuthGuard from '@/routers/AuthGuard';
 import { AppRoutes } from '@/utils/enums/enumRoutes';
-
+import AboutUsPage from '@/pages/AboutUsPage';
 
 export const AppRouter = createBrowserRouter([
   {
@@ -31,7 +31,7 @@ export const AppRouter = createBrowserRouter([
           { path: AppRoutes.CATEGORY, element: <CatalogCards /> },
         ],
       },
-      { path: AppRoutes.ABOUT_US, element: <Error404 /> },
+      { path: AppRoutes.ABOUT_US, element: <AboutUsPage /> },
       {
         path: AppRoutes.LOGIN,
 
@@ -52,7 +52,6 @@ export const AppRouter = createBrowserRouter([
               { index: true, element: <ProfileInfoForm /> },
               { path: AppRoutes.PASSWORD, element: <ProfilePasswordForm /> },
               { path: AppRoutes.ADDRESS, element: <ProfileAddressForm /> },
-
             ],
           },
         ],

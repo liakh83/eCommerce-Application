@@ -3,6 +3,16 @@ import { createTheme } from '@mui/material/styles';
 export const theme = createTheme({
   typography: {
     fontFamily: 'Roboto, Helvetica, Arial, sans-serif',
+    h3: {
+      fontSize: '20px',
+      fontWeight: 600,
+      letterSpacing: '0.06em',
+    },
+    body2: {
+      fontSize: '14px',
+      fontWeight: 300,
+      lineHeight: 1.4,
+    },
   },
   components: {
     MuiCssBaseline: {
