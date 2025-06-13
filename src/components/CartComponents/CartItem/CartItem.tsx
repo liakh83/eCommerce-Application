@@ -15,12 +15,12 @@ import { styles } from '@components/CartComponents/CartItem/CartItem.styles';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { deleteProductInCart } from '@/redux/productInCartSlice';
 import { useAppDispatch, useAppSelector } from '@/hooks';
-import { RootState } from '@/redux/store';
 import { useLazyUpdateCartQuery } from '@/api/updateCartApi';
 import { useLazyGetCartByIdQuery } from '@/api/getCartByIdApi';
 
 type TotalPriceProps = {
   data: OneCart;
+  refetch: () => void;
 };
 
 const CartItem = (data: TotalPriceProps) => {
@@ -29,8 +29,8 @@ const CartItem = (data: TotalPriceProps) => {
   const [updateCart] = useLazyUpdateCartQuery();
   const items = data.data.lineItems;
   let price: number;
-  const cartId = useAppSelector((state: RootState) => state.cartId.cartId);
-  const token = useAppSelector((state: RootState) => state.token.token);
+  const cartId = useAppSelector((state) => state.cartId.cartId);
+  const token = useAppSelector((state) => state.token.token);
 
   const handleDelete = async (event: React.MouseEvent<HTMLButtonElement>, id: string) => {
     event.stopPropagation();
@@ -42,6 +42,7 @@ const CartItem = (data: TotalPriceProps) => {
       actions: [{ action: 'removeLineItem', lineItemId: id }],
     });
     dispatch(deleteProductInCart(id));
+    data.refetch();
   };
   return (
     <Box sx={styles.cardList}>
@@ -84,7 +85,7 @@ const CartItem = (data: TotalPriceProps) => {
                 </TableCell>
                 <TableCell>${(item.quantity * price).toFixed(2)}</TableCell>
                 <TableCell>
-                  <IconButton color="error" onClick={(event) => handleDelete(event, item.id)}>
+                  <IconButton onClick={(event) => handleDelete(event, item.id)}>
                     <DeleteIcon />
                   </IconButton>
                 </TableCell>
