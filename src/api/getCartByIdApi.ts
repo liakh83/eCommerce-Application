@@ -12,6 +12,7 @@ const getCartByIdApi = api.injectEndpoints({
           Authorization: `Bearer ${token}`,
         },
       }),
+      providesTags: ['Cart'],
     }),
   }),
 });

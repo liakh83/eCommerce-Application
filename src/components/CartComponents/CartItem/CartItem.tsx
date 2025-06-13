@@ -1,4 +1,4 @@
-import { lineItems } from '@/utils/schemes/cartSchema';
+import { OneCart } from '@/utils/schemes/cartSchema';
 import {
   Box,
   Typography,
@@ -13,14 +13,36 @@ import {
 } from '@mui/material';
 import { styles } from '@components/CartComponents/CartItem/CartItem.styles';
 import DeleteIcon from '@mui/icons-material/Delete';
+import { deleteProductInCart } from '@/redux/productInCartSlice';
+import { useAppDispatch, useAppSelector } from '@/hooks';
+import { RootState } from '@/redux/store';
+import { useLazyUpdateCartQuery } from '@/api/updateCartApi';
+import { useLazyGetCartByIdQuery } from '@/api/getCartByIdApi';
 
-type CartItems = {
-  cartItems: lineItems[];
+type TotalPriceProps = {
+  data: OneCart;
 };
 
-const CartItem = (cartItems: CartItems) => {
-  const items = cartItems.cartItems;
+const CartItem = (data: TotalPriceProps) => {
+  const dispatch = useAppDispatch();
+  const [getCartById] = useLazyGetCartByIdQuery();
+  const [updateCart] = useLazyUpdateCartQuery();
+  const items = data.data.lineItems;
   let price: number;
+  const cartId = useAppSelector((state: RootState) => state.cartId.cartId);
+  const token = useAppSelector((state: RootState) => state.token.token);
+
+  const handleDelete = async (event: React.MouseEvent<HTMLButtonElement>, id: string) => {
+    event.stopPropagation();
+    const cart = await getCartById({ token, cartId });
+    updateCart({
+      token,
+      cartId,
+      version: cart?.data?.version || 1,
+      actions: [{ action: 'removeLineItem', lineItemId: id }],
+    });
+    dispatch(deleteProductInCart(id));
+  };
   return (
     <Box sx={styles.cardList}>
       <TableContainer component={Paper}>
@@ -62,7 +84,7 @@ const CartItem = (cartItems: CartItems) => {
                 </TableCell>
                 <TableCell>${(item.quantity * price).toFixed(2)}</TableCell>
                 <TableCell>
-                  <IconButton>
+                  <IconButton color="error" onClick={(event) => handleDelete(event, item.id)}>
                     <DeleteIcon />
                   </IconButton>
                 </TableCell>

@@ -35,7 +35,7 @@ const CartComponent = () => {
 
     return (
       <Box sx={styles.filledCart}>
-        <CartItem cartItems={cartItems} />
+        <CartItem data={data} />
         <TotalPrice data={data} />
       </Box>
     );
