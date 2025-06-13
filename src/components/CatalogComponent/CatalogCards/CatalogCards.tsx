@@ -8,7 +8,6 @@ import { setProductInCart } from '@/redux/productInCartSlice';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import { AppRoutes } from '@utils/enums/enumRoutes';
 
-
 export const CatalogCards = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();

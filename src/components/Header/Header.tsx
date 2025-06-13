@@ -1,7 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { IconButton, Badge, Box } from '@mui/material';
 import { styles } from '@components/Header/Header.styles';
-import SearchIcon from '@mui/icons-material/Search';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import Avatars from '@components/Header/whitePartComponents/Avatar';
 import NavigationButtons from '@components/Header/whitePartComponents/NavButtons';
@@ -30,9 +29,6 @@ const Header = () => {
           <NavigationButtons />
         </Box>
         <Box sx={styles.usersButtons}>
-          <IconButton>
-            <SearchIcon />
-          </IconButton>
           <NavLink to={`/${AppRoutes.CART}`}>
             <IconButton>
               <Badge badgeContent={4} color="primary">

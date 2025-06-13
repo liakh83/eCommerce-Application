@@ -11,10 +11,7 @@ import { RootState } from '@/redux/store';
 const CartComponent = () => {
   const cartId = useAppSelector((state: RootState) => state.cartId.cartId);
   const token = useAppSelector((state: RootState) => state.token.token);
-  const { data, isLoading } = useGetCartByIdQuery({
-    token: token,
-    cartId: cartId,
-  });
+  const { data, isLoading } = useGetCartByIdQuery({ token, cartId }, { refetchOnMountOrArgChange: true });
   if (isLoading || !data) return <div>Loading...</div>;
   if (!isLoading && data) {
     const cartItems = data.lineItems;

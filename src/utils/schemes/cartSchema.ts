@@ -34,7 +34,6 @@ export const cartActionsSchema = z.object({
 });
 
 export type lineItems = z.infer<typeof lineItemsSchema>;
-
 export type Carts = z.infer<typeof cartsSchema>;
 
 export type OneCart = z.infer<typeof oneCartSchema>;

@@ -22,6 +22,7 @@ export default defineConfig({
       '@schemes': path.resolve(__dirname, 'src/utils/schemes'),
       '@enums': path.resolve(__dirname, 'src/utils/enums'),
       '@PasswordInput': path.resolve(__dirname, 'src/components/InputComponents/PasswordInput'),
+      '@TeamMemberCard': path.resolve(__dirname, 'src/components/TeamMemberCard'),
     },
   },
   server: {
