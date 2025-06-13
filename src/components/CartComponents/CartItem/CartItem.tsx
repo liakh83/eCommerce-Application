@@ -12,6 +12,7 @@ import {
   TableRow,
 } from '@mui/material';
 import { styles } from '@components/CartComponents/CartItem/CartItem.styles';
+import DeleteIcon from '@mui/icons-material/Delete';
 
 type CartItems = {
   cartItems: lineItems[];
@@ -61,7 +62,9 @@ const CartItem = (cartItems: CartItems) => {
                 </TableCell>
                 <TableCell>${(item.quantity * price).toFixed(2)}</TableCell>
                 <TableCell>
-                  <IconButton color="error"></IconButton>
+                  <IconButton>
+                    <DeleteIcon />
+                  </IconButton>
                 </TableCell>
               </TableRow>
             ))}
