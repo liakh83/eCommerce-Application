@@ -13,10 +13,11 @@ import {
 } from '@mui/material';
 import { styles } from '@components/CartComponents/CartItem/CartItem.styles';
 import DeleteIcon from '@mui/icons-material/Delete';
+import AddIcon from '@mui/icons-material/Add';
+import RemoveIcon from '@mui/icons-material/Remove';
 import { deleteProductInCart } from '@/redux/productInCartSlice';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import { useLazyUpdateCartQuery } from '@/api/updateCartApi';
-import { useLazyGetCartByIdQuery } from '@/api/getCartByIdApi';
 
 type TotalPriceProps = {
   data: OneCart;
@@ -25,16 +26,14 @@ type TotalPriceProps = {
 
 const CartItem = (data: TotalPriceProps) => {
   const dispatch = useAppDispatch();
-  const [getCartById] = useLazyGetCartByIdQuery();
   const [updateCart] = useLazyUpdateCartQuery();
   const items = data.data.lineItems;
   let price: number;
   const cartId = useAppSelector((state) => state.cartId.cartId);
   const token = useAppSelector((state) => state.token.token);
 
-  const handleDelete = async (event: React.MouseEvent<HTMLButtonElement>, id: string) => {
-    event.stopPropagation();
-    const cart = await getCartById({ token, cartId });
+  const handleDelete = async (id: string) => {
+    const cart = data;
     updateCart({
       token,
       cartId,
@@ -43,6 +42,37 @@ const CartItem = (data: TotalPriceProps) => {
     });
     dispatch(deleteProductInCart(id));
     data.refetch();
+  };
+  const handleAdd = (itemId: string, currentQuantity: number) => {
+    handleChangeQuantity(itemId, currentQuantity + 1);
+  };
+
+  const handleRemove = (itemId: string, currentQuantity: number) => {
+    if (currentQuantity > 1) {
+      handleChangeQuantity(itemId, currentQuantity - 1);
+    } else {
+      handleDelete(itemId);
+    }
+  };
+  const handleChangeQuantity = async (lineItemId: string, newQuantity: number) => {
+    const cart = data;
+
+    if (!cart?.data) return;
+
+    await updateCart({
+      token,
+      cartId,
+      version: cart.data.version,
+      actions: [
+        {
+          action: 'changeLineItemQuantity',
+          lineItemId,
+          quantity: newQuantity,
+        },
+      ],
+    });
+
+    await data.refetch();
   };
   return (
     <Box sx={styles.cardList}>
@@ -78,14 +108,20 @@ const CartItem = (data: TotalPriceProps) => {
                 </TableCell>
                 <TableCell>
                   <Box sx={styles.informBox}>
-                    <IconButton></IconButton>
+                    <IconButton onClick={() => handleRemove(item.id, item.quantity)}>
+                      <RemoveIcon />
+                    </IconButton>
+
                     <Typography>{item.quantity}</Typography>
-                    <IconButton></IconButton>
+
+                    <IconButton onClick={() => handleAdd(item.id, item.quantity)}>
+                      <AddIcon />
+                    </IconButton>
                   </Box>
                 </TableCell>
                 <TableCell>${(item.quantity * price).toFixed(2)}</TableCell>
                 <TableCell>
-                  <IconButton onClick={(event) => handleDelete(event, item.id)}>
+                  <IconButton onClick={() => handleDelete(item.id)}>
                     <DeleteIcon />
                   </IconButton>
                 </TableCell>
