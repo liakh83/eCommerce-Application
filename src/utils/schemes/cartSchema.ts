@@ -27,6 +27,7 @@ export const cartsSchema = z.object({
 
 export const cartActionsSchema = z.object({
   action: z.string(),
+  code: z.string().optional(),
   productId: z.string().optional(),
   variantId: z.number().optional(),
   quantity: z.number().optional(),

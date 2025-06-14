@@ -32,7 +32,7 @@ const CartComponent = () => {
     return (
       <Box sx={styles.filledCart}>
         <CartItem data={data} refetch={refetch} />
-        <TotalPrice data={data} />
+        <TotalPrice data={data} refetch={refetch} />
       </Box>
     );
   }
