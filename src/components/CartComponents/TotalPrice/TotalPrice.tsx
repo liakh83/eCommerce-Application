@@ -17,6 +17,7 @@ const TotalPrice = (data: TotalPriceProps) => {
   const [message, setMessage] = useState('');
   const [updateCart] = useLazyUpdateCartQuery();
   const validCode = 'HOT ТЕХНО SUMMER 2025';
+  const discount = data.data?.discountOnTotalPrice?.discountedAmount?.centAmount / 100 || 0;
 
   const handleApply = async () => {
     if (promoCode === validCode) {
@@ -57,7 +58,11 @@ const TotalPrice = (data: TotalPriceProps) => {
       <Divider />
       <Box sx={styles.totalTextItem}>
         <Typography sx={styles.fontSize}>Subtotal</Typography>
-        <Typography sx={styles.fontSize}>${data.data.totalPrice.centAmount / 100}</Typography>
+        <Typography sx={styles.fontSize}>${data.data.totalPrice.centAmount / 100 + discount}</Typography>
+      </Box>
+      <Box sx={styles.totalTextItem}>
+        <Typography sx={styles.discountFSize}>Discount</Typography>
+        <Typography sx={styles.discountFSize}>${discount}</Typography>
       </Box>
       <Divider />
       <Box sx={styles.totalTextItem}>

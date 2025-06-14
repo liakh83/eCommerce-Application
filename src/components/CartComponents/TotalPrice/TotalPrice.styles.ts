@@ -20,4 +20,5 @@ export const styles = {
   },
   boldText: { fontWeight: 'bold' },
   fontSize: { fontSize: '14px' },
+  discountFSize: { fontSize: '10px' },
 };
