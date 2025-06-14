@@ -2,8 +2,9 @@ import { Box, Typography, Divider, TextField, Button } from '@mui/material';
 import { styles } from '@/components/CartComponents/TotalPrice/TotalPrice.styles';
 import { OneCart } from '@/utils/schemes/cartSchema';
 import { useState } from 'react';
-import { useAppSelector } from '@/hooks';
+import { useAppDispatch, useAppSelector } from '@/hooks';
 import { useLazyUpdateCartQuery } from '@/api/updateCartApi';
+import { clearCart } from '@/redux/productInCartSlice';
 
 type TotalPriceProps = {
   data: OneCart;
@@ -16,8 +17,23 @@ const TotalPrice = (data: TotalPriceProps) => {
   const [promoCode, setPromoCode] = useState('');
   const [message, setMessage] = useState('');
   const [updateCart] = useLazyUpdateCartQuery();
+  const dispatch = useAppDispatch();
   const validCode = 'HOT ТЕХНО SUMMER 2025';
   const discount = data.data?.discountOnTotalPrice?.discountedAmount?.centAmount / 100 || 0;
+
+  const handleClearAll = async () => {
+    const cart = data;
+    updateCart({
+      token,
+      cartId,
+      version: cart?.data?.version || 1,
+      actions: data.data.lineItems.map((el) => {
+        return { action: 'removeLineItem', lineItemId: el.id };
+      }),
+    });
+    dispatch(clearCart());
+    data.refetch();
+  };
 
   const handleApply = async () => {
     if (promoCode === validCode) {
@@ -70,7 +86,7 @@ const TotalPrice = (data: TotalPriceProps) => {
         <Typography sx={styles.boldText}>${data.data.totalPrice.centAmount / 100}</Typography>
       </Box>
       <Button variant="contained">Proceed to Checkout</Button>
-      <Button variant="outlined" sx={styles.applyButton}>
+      <Button variant="outlined" sx={styles.applyButton} onClick={handleClearAll}>
         Clear all
       </Button>
     </Box>
