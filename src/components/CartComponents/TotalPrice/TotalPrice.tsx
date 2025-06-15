@@ -1,4 +1,15 @@
-import { Box, Typography, Divider, TextField, Button } from '@mui/material';
+import {
+  Box,
+  Typography,
+  Divider,
+  TextField,
+  Button,
+  DialogContentText,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+} from '@mui/material';
 import { styles } from '@/components/CartComponents/TotalPrice/TotalPrice.styles';
 import { OneCart } from '@/utils/schemes/cartSchema';
 import { useState } from 'react';
@@ -21,18 +32,29 @@ const TotalPrice = (data: TotalPriceProps) => {
   const validCode = 'HOT ТЕХНО SUMMER 2025';
   const discount = data.data?.discountOnTotalPrice?.discountedAmount?.centAmount / 100 || 0;
 
+  const [openConfirm, setOpenConfirm] = useState(false);
+  const handleOpenConfirm = () => setOpenConfirm(true);
+  const handleCloseConfirm = () => setOpenConfirm(false);
+
   const handleClearAll = async () => {
     const cart = data;
-    updateCart({
+    await updateCart({
       token,
       cartId,
       version: cart?.data?.version || 1,
-      actions: data.data.lineItems.map((el) => {
-        return { action: 'removeLineItem', lineItemId: el.id };
-      }),
-    });
+      actions: data.data.lineItems.map((el) => ({
+        action: 'removeLineItem',
+        lineItemId: el.id,
+      })),
+    }).unwrap();
+
     dispatch(clearCart());
     data.refetch();
+  };
+
+  const handleConfirmDeleteAll = async () => {
+    handleCloseConfirm();
+    await handleClearAll();
   };
 
   const handleApply = async () => {
@@ -64,7 +86,7 @@ const TotalPrice = (data: TotalPriceProps) => {
         size="small"
         value={promoCode}
         onChange={(e) => setPromoCode(e.target.value)}
-        error={message.startsWith('❌')}
+        error={message.startsWith('error')}
         helperText={message}
       />
 
@@ -86,9 +108,21 @@ const TotalPrice = (data: TotalPriceProps) => {
         <Typography sx={styles.boldText}>${data.data.totalPrice.centAmount / 100}</Typography>
       </Box>
       <Button variant="contained">Proceed to Checkout</Button>
-      <Button variant="outlined" sx={styles.applyButton} onClick={handleClearAll}>
+      <Button variant="outlined" sx={styles.applyButton} onClick={handleOpenConfirm}>
         Clear all
       </Button>
+      <Dialog open={openConfirm} onClose={handleCloseConfirm} aria-labelledby="confirm-dialog-title">
+        <DialogTitle id="confirm-dialog-title">Clear All</DialogTitle>
+        <DialogContent>
+          <DialogContentText>Are you sure you want to clear the cart?</DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCloseConfirm}>No</Button>
+          <Button onClick={handleConfirmDeleteAll} variant="contained">
+            Delete
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 };
