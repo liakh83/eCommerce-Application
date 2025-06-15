@@ -1,6 +1,6 @@
 import { Box, Typography, Button } from '@mui/material';
 import { Link } from 'react-router-dom';
-import emptyCartImage from '/NoCard.jpg';
+import emptyCartImage from '/NoCard.webp';
 import { styles } from '@/components/CartComponents/CartComponent.styles';
 import { useAppSelector } from '@/hooks';
 import { useGetCartByIdQuery } from '@/api/getCartByIdApi';

@@ -94,7 +94,7 @@ const CartItem = (data: TotalPriceProps) => {
                   <Box sx={styles.informBox}>
                     <Box component="img" src={item.variant.images[0].url} alt={item.variant.sku} sx={styles.imgCart} />
                     <Box>
-                      <Typography>{item.variant.sku}</Typography>
+                      <Typography sx={styles.informBoxText}>{item.variant.sku}</Typography>
                     </Box>
                   </Box>
                 </TableCell>
@@ -107,7 +107,7 @@ const CartItem = (data: TotalPriceProps) => {
                   }
                 </TableCell>
                 <TableCell>
-                  <Box sx={styles.informBox}>
+                  <Box sx={styles.queBox}>
                     <IconButton onClick={() => handleRemove(item.id, item.quantity)}>
                       <RemoveIcon />
                     </IconButton>

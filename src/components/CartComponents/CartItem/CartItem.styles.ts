@@ -6,6 +6,14 @@ export const styles = {
   informBox: {
     display: 'flex',
     alignItems: 'center',
+    flexDirection: { md: 'row', sm: 'column', xs: 'column' },
+  },
+  informBoxText: {
+    fontSize: { md: '16px', sm: '10px', xs: '10px' },
+  },
+  queBox: {
+    display: 'flex',
+    alignItems: 'center',
   },
   imgCart: {
     width: '80px',
