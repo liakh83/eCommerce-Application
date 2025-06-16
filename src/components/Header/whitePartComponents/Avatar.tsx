@@ -26,13 +26,14 @@ const Avatars = () => {
   const logOut = async () => {
     dispatch(logout());
     const anonymousToken = await getToken(null);
-    dispatch(setBasicToken({ token: anonymousToken.data.access_token }));
     const carts = await getCarts({ token: anonymousToken.data.access_token });
     if (carts?.data?.results?.length === 0) {
       const cart = await addCarts({ token: anonymousToken.data.access_token });
+      dispatch(setBasicToken({ token: anonymousToken.data.access_token }));
       dispatch(setCartId({ cartId: cart?.data?.id || '' }));
     } else {
       dispatch(setCartId({ cartId: carts?.data?.results[0].id || '' }));
+      dispatch(setBasicToken({ token: anonymousToken.data.access_token }));
     }
     dispatch(clearCart());
   };

@@ -40,6 +40,7 @@ export const styles = {
   },
   discountCode: {
     marginLeft: '50px',
+    marginTop: '-10px',
     color: 'white',
     fontSize: '40px',
     '@media (max-width:580px)': {
@@ -72,13 +73,19 @@ export const styles = {
     },
   },
   copyIcon: {
-    marginLeft: '250px',
+    marginLeft: '25px',
     color: 'white',
     cursor: 'pointer',
     '@media (max-width:580px)': {
       fontSize: '30px',
       textAlign: 'center',
       marginLeft: '0px',
+    },
+  },
+  promoCode: {
+    display: 'flex',
+    '@media (max-width:580px)': {
+      m: 'auto',
     },
   },
 };
