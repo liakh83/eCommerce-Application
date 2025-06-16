@@ -4,8 +4,8 @@ import emptyCartImage from '/NoCard.webp';
 import { styles } from '@/components/CartComponents/CartComponent.styles';
 import { useAppSelector } from '@/hooks';
 import { useGetCartByIdQuery } from '@/api/getCartByIdApi';
-import TotalPrice from './TotalPrice/TotalPrice';
-import CartItem from './CartItem/CartItem';
+import TotalPrice from '@components/CartComponents/TotalPrice/TotalPrice';
+import CartItem from '@components/CartComponents/CartItem/CartItem';
 import { AppRoutes } from '@enums/enumRoutes';
 
 const CartComponent = () => {
