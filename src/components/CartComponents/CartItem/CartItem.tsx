@@ -41,7 +41,7 @@ const CartItem = (data: TotalPriceProps) => {
       actions: [{ action: 'removeLineItem', lineItemId: id }],
     });
     dispatch(deleteProductInCart(id));
-    data.refetch();
+    await data.refetch();
   };
   const handleAdd = (itemId: string, currentQuantity: number) => {
     handleChangeQuantity(itemId, currentQuantity + 1);
