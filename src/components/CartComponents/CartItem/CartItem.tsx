@@ -32,7 +32,7 @@ const CartItem = (data: TotalPriceProps) => {
   const cartId = useAppSelector((state) => state.cartId.cartId);
   const token = useAppSelector((state) => state.token.token);
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = async (id: string, productId: string) => {
     const cart = data;
     await updateCart({
       token,
@@ -40,18 +40,18 @@ const CartItem = (data: TotalPriceProps) => {
       version: cart?.data?.version || 1,
       actions: [{ action: 'removeLineItem', lineItemId: id }],
     });
-    dispatch(deleteProductInCart(id));
+    dispatch(deleteProductInCart(productId));
     await data.refetch();
   };
   const handleAdd = (itemId: string, currentQuantity: number) => {
     handleChangeQuantity(itemId, currentQuantity + 1);
   };
 
-  const handleRemove = (itemId: string, currentQuantity: number) => {
+  const handleRemove = (itemId: string, currentQuantity: number, productId: string) => {
     if (currentQuantity > 1) {
       handleChangeQuantity(itemId, currentQuantity - 1);
     } else {
-      handleDelete(itemId);
+      handleDelete(itemId, productId);
     }
   };
   const handleChangeQuantity = async (lineItemId: string, newQuantity: number) => {
@@ -108,7 +108,7 @@ const CartItem = (data: TotalPriceProps) => {
                 </TableCell>
                 <TableCell>
                   <Box sx={styles.queBox}>
-                    <IconButton onClick={() => handleRemove(item.id, item.quantity)}>
+                    <IconButton onClick={() => handleRemove(item.id, item.quantity, item.productId)}>
                       <RemoveIcon />
                     </IconButton>
 
@@ -121,7 +121,7 @@ const CartItem = (data: TotalPriceProps) => {
                 </TableCell>
                 <TableCell>${(item.quantity * price).toFixed(2)}</TableCell>
                 <TableCell>
-                  <IconButton onClick={() => handleDelete(item.id)}>
+                  <IconButton onClick={() => handleDelete(item.id, item.productId)}>
                     <DeleteIcon />
                   </IconButton>
                 </TableCell>

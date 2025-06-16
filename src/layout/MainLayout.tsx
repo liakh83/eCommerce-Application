@@ -54,6 +54,10 @@ const MainLayout = () => {
       get();
     }
   }, [token, addCarts, dispatch, getCarts, getToken, isTokenActive, login]);
+
+  if (!token) {
+    return <div>Loading...</div>;
+  }
   return (
     <Box sx={styles.app}>
       <Box component="header" sx={styles.header}>
