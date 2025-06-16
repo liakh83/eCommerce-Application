@@ -12,6 +12,8 @@ import { deleteProductInCart, setProductInCart } from '@/redux/productInCartSlic
 import { useLazyUpdateCartQuery } from '@/api/updateCartApi';
 import { useGetCartByIdQuery, useLazyGetCartByIdQuery } from '@/api/getCartByIdApi';
 import { useAppDispatch, useAppSelector } from '@/hooks';
+import { useNotifications } from '@toolpad/core/useNotifications';
+import { ErrorMessage } from '@/utils/interfaces/errorMessageInterfaces';
 import SwiperImage from '@/UI/SwiperImage/SwiperImage';
 
 const ProductPageComponent = () => {
@@ -26,6 +28,7 @@ const ProductPageComponent = () => {
   const cartId = useAppSelector((state) => state.cartId.cartId);
   const productInCart = useAppSelector((state) => state.productInCart.productInCart);
   const [updateCart] = useLazyUpdateCartQuery();
+  const notifications = useNotifications();
   const { refetch } = useGetCartByIdQuery({ token, cartId }, { refetchOnMountOrArgChange: true });
 
   if (!data) return <Typography>Loading...</Typography>;
@@ -58,29 +61,51 @@ const ProductPageComponent = () => {
 
   const addProductInCart = async (event: React.MouseEvent<HTMLButtonElement>, id: string) => {
     event.stopPropagation();
-    const cart = await getCartById({ token, cartId });
-    updateCart({
-      token,
-      cartId,
-      version: cart?.data?.version || 1,
-      actions: [{ action: 'addLineItem', productId: id, variantId: 1, quantity: 1 }],
-    });
-    dispatch(setProductInCart(id));
-    await refetch();
+    try {
+      const cart = await getCartById({ token, cartId });
+      updateCart({
+        token,
+        cartId,
+        version: cart?.data?.version || 1,
+        actions: [{ action: 'addLineItem', productId: id, variantId: 1, quantity: 1 }],
+      });
+      dispatch(setProductInCart(id));
+      notifications.show('Product added to cart', {
+        severity: 'success',
+        autoHideDuration: 5000,
+      });
+      await refetch();
+    } catch (error) {
+      notifications.show((error as ErrorMessage).data.message, {
+        severity: 'error',
+        autoHideDuration: 5000,
+      });
+    }
   };
 
   const removeProductInCart = async (event: React.MouseEvent<HTMLButtonElement>, id: string) => {
     event.stopPropagation();
-    const cart = await getCartById({ token, cartId });
-    const lineItemId = cart.data?.lineItems.find((product) => product.productId === id);
-    updateCart({
-      token,
-      cartId,
-      version: cart.data?.version || 1,
-      actions: [{ action: 'removeLineItem', lineItemId: lineItemId?.id }],
-    });
-    dispatch(deleteProductInCart(id));
-    await refetch();
+    try {
+      const cart = await getCartById({ token, cartId });
+      const lineItemId = cart.data?.lineItems.find((product) => product.productId === id);
+      updateCart({
+        token,
+        cartId,
+        version: cart.data?.version || 1,
+        actions: [{ action: 'removeLineItem', lineItemId: lineItemId?.id }],
+      });
+      dispatch(deleteProductInCart(id));
+      notifications.show('The product has been removed from the cart', {
+        severity: 'success',
+        autoHideDuration: 5000,
+      });
+      await refetch();
+    } catch (error) {
+      notifications.show((error as ErrorMessage).data.message, {
+        severity: 'error',
+        autoHideDuration: 5000,
+      });
+    }
   };
 
   const buttonSelection = (id: string) => {

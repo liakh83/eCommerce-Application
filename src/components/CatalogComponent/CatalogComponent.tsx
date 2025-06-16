@@ -1,7 +1,10 @@
 import {
   Box,
   Button,
+  Checkbox,
   FormControl,
+  FormControlLabel,
+  FormGroup,
   InputLabel,
   List,
   ListItem,
@@ -18,7 +21,7 @@ import {
   Typography,
 } from '@mui/material';
 import { styles } from './Catalog.style';
-import { useState } from 'react';
+import { FormEvent, useState } from 'react';
 import { useGetProductTypesQuery } from '@api/getProductTypesApi';
 import { Params } from '@interfaces/parametersInterfaces';
 import { setCatalogParam } from '@redux/catalogSlice';
@@ -29,6 +32,25 @@ import { Outlet, useNavigate, useParams, Link as RouterLink } from 'react-router
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import { AppRoutes } from '@enums/enumRoutes';
 
+const brand = [
+  'LG',
+  'Acer',
+  'JET',
+  'Dell',
+  'Honor',
+  'HAFF',
+  'Lenovo',
+  'AFF',
+  'MSI',
+  'Huawei',
+  'Thunderobot',
+  'ASUS',
+  'AOC',
+  'Machcreator',
+  'Philips',
+  'Chuwi',
+];
+
 const CatalogComponent = () => {
   const dispatch = useAppDispatch();
   const products = useAppSelector((state) => state.catalog.catalogParam);
@@ -37,7 +59,7 @@ const CatalogComponent = () => {
   const { selectedIndex } = useParams<{ selectedIndex: string }>();
   const { categoryName } = useParams<{ categoryName: string }>();
 
-  const { data, isLoading, isFetching } = useGetProductTypesQuery({
+  const { data, isLoading, isFetching, refetch } = useGetProductTypesQuery({
     ...products,
     category: id || '',
     selectedIndex: selectedIndex || '3',
@@ -85,11 +107,28 @@ const CatalogComponent = () => {
         search: '',
         value: 'All products',
         selectedIndex: '3',
+        brand: [],
       }),
     );
     navigate(``);
   };
 
+  const handleChangeBrand = (event: FormEvent<HTMLDivElement>) => {
+    if (event.target instanceof HTMLInputElement) {
+      if (event.target.checked) {
+        const checkedBrand = [...products.brand];
+        checkedBrand.push(event.target.value);
+        dispatch(setCatalogParam({ ...products, brand: checkedBrand }));
+        refetch();
+      } else {
+        const index = products.brand.indexOf(event.target.value);
+        const checkedBrand = [...products.brand];
+        checkedBrand.splice(index, 1);
+        dispatch(setCatalogParam({ ...products, brand: checkedBrand }));
+        refetch();
+      }
+    }
+  };
   return (
     <Box sx={styles.catalogPage}>
       <Box sx={styles.sidebar}>
@@ -154,6 +193,20 @@ const CatalogComponent = () => {
             onChange={handleChangePrice}
             onChangeCommitted={() => dispatch(setCatalogParam({ ...price, offset: 1 }))}
           />
+          <Typography sx={styles.header}>Brand</Typography>
+          <FormGroup onChange={handleChangeBrand}>
+            {brand.map((element, key) => {
+              return (
+                <FormControlLabel
+                  key={key}
+                  value={element}
+                  control={<Checkbox />}
+                  label={element}
+                  checked={products.brand.includes(element)}
+                />
+              );
+            })}
+          </FormGroup>
           <Button variant="outlined" onClick={handleChangePriceDel}>
             Reset
           </Button>

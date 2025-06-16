@@ -35,6 +35,12 @@ const getProductTypesApi = api.injectEndpoints({
             `variants.prices.discounted.discount.id:"7f5f67c8-ec4a-4306-ad92-53c79ff5693d"`,
           );
         }
+        if (userInf.brand.length) {
+          queryParams.append(
+            'filter.query',
+            `variants.attributes.Brand:${userInf.brand.map((element) => `"${element}"`).join(', ')}`,
+          );
+        }
         return {
           url: `${ENV.CTP_API_URL}/${ENV.CTP_PROJECT_KEY}/product-projections/search?limit=9&${queryParams}`,
           method: 'GET',

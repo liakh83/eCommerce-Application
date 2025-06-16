@@ -17,6 +17,7 @@ const initialState: CatalogParam = {
     search: '',
     value: 'All products',
     selectedIndex: '3',
+    brand: [],
   },
 };
 
