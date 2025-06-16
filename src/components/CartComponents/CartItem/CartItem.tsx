@@ -34,7 +34,7 @@ const CartItem = (data: TotalPriceProps) => {
 
   const handleDelete = async (id: string) => {
     const cart = data;
-    updateCart({
+    await updateCart({
       token,
       cartId,
       version: cart?.data?.version || 1,
