@@ -6,6 +6,7 @@ import { useAppSelector } from '@/hooks';
 import { useGetCartByIdQuery } from '@/api/getCartByIdApi';
 import TotalPrice from './TotalPrice/TotalPrice';
 import CartItem from './CartItem/CartItem';
+import { AppRoutes } from '@enums/enumRoutes';
 
 const CartComponent = () => {
   const cartId = useAppSelector((state) => state.cartId.cartId);
@@ -22,7 +23,7 @@ const CartComponent = () => {
           <Typography variant="h6" mb={2}>
             Oops! Looks like you haven't added any items to your cart yet
           </Typography>
-          <Button component={Link} to="/catalog" variant="contained">
+          <Button component={Link} to={`/${AppRoutes.CATALOG}`} variant="contained">
             Continue Shopping
           </Button>
         </Box>

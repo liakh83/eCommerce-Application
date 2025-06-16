@@ -4,8 +4,6 @@ import { styles } from './ProductPage.style';
 import { useGetProductByIdQuery } from '@api/getProductByIdApi';
 import { useParams } from 'react-router-dom';
 import { useRef, useState } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation } from 'swiper/modules';
 import { ChevronLeft, ChevronRight } from '@mui/icons-material';
 import { Swiper as SwiperClass } from 'swiper';
 import { Prices } from '@utils/interfaces/parametersInterfaces';
@@ -14,6 +12,7 @@ import { deleteProductInCart, setProductInCart } from '@/redux/productInCartSlic
 import { useLazyUpdateCartQuery } from '@/api/updateCartApi';
 import { useGetCartByIdQuery, useLazyGetCartByIdQuery } from '@/api/getCartByIdApi';
 import { useAppDispatch, useAppSelector } from '@/hooks';
+import SwiperImage from '@/UI/SwiperImage/SwiperImage';
 
 const ProductPageComponent = () => {
   const swiperRef = useRef<SwiperClass | null>(null);
@@ -56,6 +55,7 @@ const ProductPageComponent = () => {
     }
     return <Typography variant="h5">{'$ ' + (prices.value.centAmount / 100).toFixed(2)}</Typography>;
   };
+
   const addProductInCart = async (event: React.MouseEvent<HTMLButtonElement>, id: string) => {
     event.stopPropagation();
     const cart = await getCartById({ token, cartId });
@@ -82,6 +82,7 @@ const ProductPageComponent = () => {
     dispatch(deleteProductInCart(id));
     await refetch();
   };
+
   const buttonSelection = (id: string) => {
     if (productInCart.includes(id)) {
       return (
@@ -112,28 +113,7 @@ const ProductPageComponent = () => {
         <IconButton sx={styles.arrowRight} onClick={() => swiperRef.current?.slideNext()}>
           <ChevronRight sx={styles.chevronSize} />
         </IconButton>
-        <Swiper
-          modules={[Navigation]}
-          onSwiper={(swiper) => {
-            swiperRef.current = swiper;
-          }}
-          loop
-          spaceBetween={50}
-          slidesPerView={1}
-          style={{ width: '100%', height: '100%' }}
-        >
-          {images.map((image, index) => (
-            <SwiperSlide key={index}>
-              <Box
-                component={'img'}
-                src={image.url}
-                alt="Paella dish"
-                sx={styles.imgContainer}
-                onClick={() => handleModalOpen(index)}
-              />
-            </SwiperSlide>
-          ))}
-        </Swiper>
+        <SwiperImage images={images} onClickImage={handleModalOpen} swiperRef={swiperRef} />
       </Box>
       <Box sx={styles.discountedPrice}>{isDiscounted(data.masterData.current.masterVariant.prices[0])}</Box>
       <Typography>{data?.masterData.current.description?.['en']}</Typography>
@@ -143,21 +123,7 @@ const ProductPageComponent = () => {
           <CloseIcon />
         </IconButton>
         <DialogContent sx={styles.content}>
-          <Swiper
-            modules={[Navigation]}
-            navigation
-            initialSlide={modalImageIndex}
-            loop
-            spaceBetween={50}
-            slidesPerView={1}
-            style={{ width: '100%', height: '100%' }}
-          >
-            {images.map((image, index) => (
-              <SwiperSlide key={index}>
-                <Box component={'img'} src={image.url} alt="Paella dish" sx={styles.imgContainer} />
-              </SwiperSlide>
-            ))}
-          </Swiper>
+          <SwiperImage images={images} initialSlide={modalImageIndex} withNavigation />
         </DialogContent>
       </Dialog>
     </Box>

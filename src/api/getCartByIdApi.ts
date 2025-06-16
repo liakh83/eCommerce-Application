@@ -1,4 +1,4 @@
-import { OneCart } from '@/utils/schemes/cartSchema';
+import { OneCart } from '@schemes/cartSchema';
 import { api } from '@api/api';
 import { ENV } from '@schemes/envSchema';
 

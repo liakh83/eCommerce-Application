@@ -2,7 +2,7 @@ import { Params } from '@interfaces/parametersInterfaces';
 import { api } from '@api/api';
 import { ENV } from '@schemes/envSchema';
 
-export const getProductTypesApi = api.injectEndpoints({
+const getProductTypesApi = api.injectEndpoints({
   endpoints: (builder) => ({
     getProductTypes: builder.query({
       query: (userInf: Params) => {

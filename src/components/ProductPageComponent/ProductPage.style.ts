@@ -23,14 +23,6 @@ export const styles = {
     maxHeight: '400px',
   },
 
-  imgContainer: {
-    display: 'block',
-    width: '100%',
-    height: 'auto',
-    objectFit: 'contain',
-    cursor: 'zoom-in',
-  },
-
   buttonAdd: {
     mt: 2,
     maxWidth: '150px',
