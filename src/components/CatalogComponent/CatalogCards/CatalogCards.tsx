@@ -48,7 +48,7 @@ export const CatalogCards = () => {
     event.stopPropagation();
     try {
       const cart = await getCartById({ token, cartId });
-      updateCart({
+      await updateCart({
         token,
         cartId,
         version: cart?.data?.version || 1,
@@ -66,7 +66,6 @@ export const CatalogCards = () => {
         autoHideDuration: 5000,
       });
     }
-
   };
   if (isFetching) {
     return <Box sx={styles.notProducts}> Loading... </Box>;

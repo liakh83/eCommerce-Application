@@ -63,7 +63,7 @@ const ProductPageComponent = () => {
     event.stopPropagation();
     try {
       const cart = await getCartById({ token, cartId });
-      updateCart({
+      await updateCart({
         token,
         cartId,
         version: cart?.data?.version || 1,
@@ -88,7 +88,7 @@ const ProductPageComponent = () => {
     try {
       const cart = await getCartById({ token, cartId });
       const lineItemId = cart.data?.lineItems.find((product) => product.productId === id);
-      updateCart({
+      await updateCart({
         token,
         cartId,
         version: cart.data?.version || 1,
