@@ -7,6 +7,7 @@ import { useLazyUpdateCartQuery } from '@/api/updateCartApi';
 import { setProductInCart } from '@/redux/productInCartSlice';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import { AppRoutes } from '@utils/enums/enumRoutes';
+import { useGetCartByIdQuery } from '@/api/getCartByIdApi';
 
 export const CatalogCards = () => {
   const dispatch = useAppDispatch();
@@ -17,6 +18,7 @@ export const CatalogCards = () => {
   const cartId = useAppSelector((state) => state.cartId.cartId);
   const token = useAppSelector((state) => state.token.token);
   const productInCart = useAppSelector((state) => state.productInCart.productInCart);
+  const { refetch } = useGetCartByIdQuery({ token, cartId }, { refetchOnMountOrArgChange: true });
 
   const handleClick = (id: string) => {
     navigate(`/${AppRoutes.PRODUCT}/${id}`);
@@ -49,6 +51,7 @@ export const CatalogCards = () => {
       actions: [{ action: 'addLineItem', productId: id, variantId: 1, quantity: 1 }],
     });
     dispatch(setProductInCart(id));
+    await refetch();
   };
   if (isFetching) {
     return <Box sx={styles.notProducts}> Loading... </Box>;

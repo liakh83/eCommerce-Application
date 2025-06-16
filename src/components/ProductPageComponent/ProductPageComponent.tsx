@@ -12,7 +12,7 @@ import { Prices } from '@utils/interfaces/parametersInterfaces';
 import CloseIcon from '@mui/icons-material/Close';
 import { deleteProductInCart, setProductInCart } from '@/redux/productInCartSlice';
 import { useLazyUpdateCartQuery } from '@/api/updateCartApi';
-import { useLazyGetCartByIdQuery } from '@/api/getCartByIdApi';
+import { useGetCartByIdQuery, useLazyGetCartByIdQuery } from '@/api/getCartByIdApi';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 
 const ProductPageComponent = () => {
@@ -27,6 +27,7 @@ const ProductPageComponent = () => {
   const cartId = useAppSelector((state) => state.cartId.cartId);
   const productInCart = useAppSelector((state) => state.productInCart.productInCart);
   const [updateCart] = useLazyUpdateCartQuery();
+  const { refetch } = useGetCartByIdQuery({ token, cartId }, { refetchOnMountOrArgChange: true });
 
   if (!data) return <Typography>Loading...</Typography>;
   const images = data.masterData.current.masterVariant.images || [];
@@ -65,6 +66,7 @@ const ProductPageComponent = () => {
       actions: [{ action: 'addLineItem', productId: id, variantId: 1, quantity: 1 }],
     });
     dispatch(setProductInCart(id));
+    await refetch();
   };
 
   const removeProductInCart = async (event: React.MouseEvent<HTMLButtonElement>, id: string) => {
@@ -78,6 +80,7 @@ const ProductPageComponent = () => {
       actions: [{ action: 'removeLineItem', lineItemId: lineItemId?.id }],
     });
     dispatch(deleteProductInCart(id));
+    await refetch();
   };
   const buttonSelection = (id: string) => {
     if (productInCart.includes(id)) {

@@ -8,8 +8,23 @@ import WorkingHours from '@components/Header/blackPartComponents/WorkingHours';
 import AddressPanel from '@/components/Header/blackPartComponents/AddressPanel';
 import Contacts from '@components/Header/blackPartComponents/Contacts';
 import { AppRoutes } from '@utils/enums/enumRoutes';
+import { useAppSelector } from '@/hooks';
+import { useGetCartByIdQuery } from '@/api/getCartByIdApi';
 
 const Header = () => {
+  const cartId = useAppSelector((state) => state.cartId.cartId);
+  const token = useAppSelector((state) => state.token.token);
+
+  const { data } = useGetCartByIdQuery(
+    { token, cartId },
+    {
+      refetchOnMountOrArgChange: true,
+      pollingInterval: 0,
+    },
+  );
+
+  const totalQuantity = data?.lineItems?.reduce((sum, item) => sum + item.quantity, 0) || 0;
+
   return (
     <Box sx={styles.container}>
       <Box sx={styles.blackPart}>
@@ -31,7 +46,7 @@ const Header = () => {
         <Box sx={styles.usersButtons}>
           <NavLink to={`/${AppRoutes.CART}`}>
             <IconButton>
-              <Badge badgeContent={4} color="primary">
+              <Badge badgeContent={totalQuantity} color="primary">
                 <ShoppingCartIcon />
               </Badge>
             </IconButton>

@@ -19,6 +19,11 @@ export const oneCartSchema = z.object({
   totalPrice: z.object({
     centAmount: z.number(),
   }),
+  discountOnTotalPrice: z.object({
+    discountedAmount: z.object({
+      centAmount: z.number(),
+    }),
+  }),
 });
 
 export const cartsSchema = z.object({
@@ -27,6 +32,7 @@ export const cartsSchema = z.object({
 
 export const cartActionsSchema = z.object({
   action: z.string(),
+  code: z.string().optional(),
   productId: z.string().optional(),
   variantId: z.number().optional(),
   quantity: z.number().optional(),
