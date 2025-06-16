@@ -9,6 +9,7 @@ export interface Params {
   search: string;
   value: string;
   selectedIndex: string;
+  brand: string[];
 }
 
 export type Product = {
