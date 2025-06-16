@@ -9,6 +9,7 @@ import { useAppDispatch, useAppSelector } from '@/hooks';
 import { AppRoutes } from '@utils/enums/enumRoutes';
 import { useNotifications } from '@toolpad/core/useNotifications';
 import { ErrorMessage } from '@/utils/interfaces/errorMessageInterfaces';
+import { useGetCartByIdQuery } from '@/api/getCartByIdApi';
 
 export const CatalogCards = () => {
   const dispatch = useAppDispatch();
@@ -20,6 +21,7 @@ export const CatalogCards = () => {
   const token = useAppSelector((state) => state.token.token);
   const productInCart = useAppSelector((state) => state.productInCart.productInCart);
   const notifications = useNotifications();
+  const { refetch } = useGetCartByIdQuery({ token, cartId }, { refetchOnMountOrArgChange: true });
 
   const handleClick = (id: string) => {
     navigate(`/${AppRoutes.PRODUCT}/${id}`);
@@ -57,12 +59,14 @@ export const CatalogCards = () => {
         severity: 'success',
         autoHideDuration: 5000,
       });
+      await refetch();
     } catch (error) {
       notifications.show((error as ErrorMessage).data.message, {
         severity: 'error',
         autoHideDuration: 5000,
       });
     }
+
   };
   if (isFetching) {
     return <Box sx={styles.notProducts}> Loading... </Box>;

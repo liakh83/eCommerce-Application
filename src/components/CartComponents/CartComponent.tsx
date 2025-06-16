@@ -1,17 +1,17 @@
 import { Box, Typography, Button } from '@mui/material';
 import { Link } from 'react-router-dom';
-import emptyCartImage from '/NoCard.jpg';
+import emptyCartImage from '/NoCard.webp';
 import { styles } from '@/components/CartComponents/CartComponent.styles';
 import { useAppSelector } from '@/hooks';
 import { useGetCartByIdQuery } from '@/api/getCartByIdApi';
 import TotalPrice from './TotalPrice/TotalPrice';
 import CartItem from './CartItem/CartItem';
-import { RootState } from '@/redux/store';
+import { AppRoutes } from '@enums/enumRoutes';
 
 const CartComponent = () => {
-  const cartId = useAppSelector((state: RootState) => state.cartId.cartId);
-  const token = useAppSelector((state: RootState) => state.token.token);
-  const { data, isLoading } = useGetCartByIdQuery({ token, cartId }, { refetchOnMountOrArgChange: true });
+  const cartId = useAppSelector((state) => state.cartId.cartId);
+  const token = useAppSelector((state) => state.token.token);
+  const { data, isLoading, refetch } = useGetCartByIdQuery({ token, cartId }, { refetchOnMountOrArgChange: true });
   if (isLoading || !data) return <div>Loading...</div>;
   if (!isLoading && data) {
     const cartItems = data.lineItems;
@@ -23,7 +23,7 @@ const CartComponent = () => {
           <Typography variant="h6" mb={2}>
             Oops! Looks like you haven't added any items to your cart yet
           </Typography>
-          <Button component={Link} to="/catalog" variant="contained">
+          <Button component={Link} to={`/${AppRoutes.CATALOG}`} variant="contained">
             Continue Shopping
           </Button>
         </Box>
@@ -32,8 +32,8 @@ const CartComponent = () => {
 
     return (
       <Box sx={styles.filledCart}>
-        <CartItem cartItems={cartItems} />
-        <TotalPrice data={data} />
+        <CartItem data={data} refetch={refetch} />
+        <TotalPrice data={data} refetch={refetch} />
       </Box>
     );
   }
