@@ -25,8 +25,8 @@ const catalogSlice = createSlice({
   name: 'catalog',
   initialState,
   reducers: {
-    setCatalogParam: (state, action: PayloadAction<Params>) => {
-      state.catalogParam = action.payload;
+    setCatalogParam: (state, { payload }: PayloadAction<Params>) => {
+      state.catalogParam = payload;
     },
   },
 });

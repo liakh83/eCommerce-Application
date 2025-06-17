@@ -1,5 +1,4 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { RootState } from './store';
 
 type ProductInCart = {
   productInCart: string[];
@@ -27,7 +26,5 @@ const productInCartSlice = createSlice({
 });
 
 export const { setProductInCart, clearCart, deleteProductInCart } = productInCartSlice.actions;
-
-export const productInCartSelector = (state: RootState) => state.productInCart.productInCart;
 
 export default productInCartSlice.reducer;

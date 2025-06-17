@@ -1,4 +1,4 @@
-import { SignUpUserFull } from '@/utils/interfaces/signUpUserInterfaces';
+import { SignUpUserFull } from '@interfaces/signUpUserInterfaces';
 import { api } from '@api/api';
 import { ENV } from '@schemes/envSchema';
 

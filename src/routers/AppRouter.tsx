@@ -11,10 +11,10 @@ import ProfileAddressForm from '@components/ProfileComponents/ProfileAddressForm
 import CatalogPage from '@pages/CatalogPage';
 import ProductPage from '@pages/ProductPage';
 import { CatalogCards } from '@CatalogCards/CatalogCards';
-import CartPage from '@/pages/CartPage';
+import CartPage from '@pages/CartPage';
 import AuthGuard from '@/routers/AuthGuard';
-import { AppRoutes } from '@/utils/enums/enumRoutes';
-import AboutUsPage from '@/pages/AboutUsPage';
+import { AppRoutes } from '@enums/enumRoutes';
+import AboutUsPage from '@pages/AboutUsPage';
 
 export const AppRouter = createBrowserRouter([
   {

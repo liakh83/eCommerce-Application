@@ -161,7 +161,6 @@ const RegistrationForm = () => {
         dispatch(setCartId({ cartId: cart?.data?.results[0].id || '' }));
         dispatch(clearCart());
         cart?.data?.results[0].lineItems.forEach((product) => dispatch(setProductInCart(product.productId)));
-
         notifications.show('Registration was successful', {
           severity: 'success',
           autoHideDuration: 5000,

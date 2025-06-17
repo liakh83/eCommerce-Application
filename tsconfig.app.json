@@ -56,5 +56,5 @@
       "@TeamMemberCard/*": ["src/components/TeamMemberCard/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src", "node_modules/vitest/globals.d.ts"]
 }
