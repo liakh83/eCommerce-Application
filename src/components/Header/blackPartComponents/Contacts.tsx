@@ -1,9 +1,9 @@
 import { Box, Typography, IconButton, Link } from '@mui/material';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import InstagramIcon from '@mui/icons-material/Instagram';
-import { styles } from '@/components/Header/blackPartComponents/blackPartComponents.styles';
+import { styles } from '@components/Header/blackPartComponents/blackPartComponents.styles';
 
-export default function Contacts() {
+const Contacts = () => {
   return (
     <Box sx={styles.contactsContainer}>
       <Typography sx={styles.whiteText}>
@@ -27,4 +27,6 @@ export default function Contacts() {
       </Box>
     </Box>
   );
-}
+};
+
+export default Contacts;

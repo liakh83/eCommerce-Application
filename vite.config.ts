@@ -1,11 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import dotenv from 'dotenv';
-dotenv.config();
 
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [react()],
   resolve: {
     alias: {
@@ -19,6 +17,12 @@ export default defineConfig({
       '@UI': path.resolve(__dirname, 'src/UI'),
       '@interfaces': path.resolve(__dirname, 'src/utils/interfaces'),
       '@redux': path.resolve(__dirname, 'src/redux'),
+      '@layout': path.resolve(__dirname, 'src/layout'),
+      '@CatalogCards': path.resolve(__dirname, 'src/components/CatalogComponent/CatalogCards'),
+      '@schemes': path.resolve(__dirname, 'src/utils/schemes'),
+      '@enums': path.resolve(__dirname, 'src/utils/enums'),
+      '@PasswordInput': path.resolve(__dirname, 'src/components/InputComponents/PasswordInput'),
+      '@TeamMemberCard': path.resolve(__dirname, 'src/components/TeamMemberCard'),
     },
   },
   server: {

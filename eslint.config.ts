@@ -27,5 +27,6 @@ export default tseslint.config({ ignores: ['dist', 'node_modules'] }, prettier, 
     'react-refresh/only-export-components': ['error', { allowConstantExport: true }],
     'no-console': 'warn',
     'prettier/prettier': 'error',
+    '@typescript-eslint/no-explicit-any': 'error',
   },
 });

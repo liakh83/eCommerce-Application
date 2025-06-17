@@ -1,10 +1,15 @@
-import { defineConfig } from 'vitest/config';
-import react from '@vitejs/plugin-react';
+import viteConfig from './vite.config';
+import { defineConfig, mergeConfig } from 'vitest/config';
 
-export default defineConfig({
-  plugins: [react()],
-  test: {
-    environment: 'happy-dom',
-    include: ['src/**/*.spec.{ts, tsx}'],
-  },
-});
+export default mergeConfig(
+  viteConfig,
+  defineConfig({
+    test: {
+      globals: true,
+      environment: 'happy-dom',
+      include: ['**/*.spec.ts', '**/*.spec.tsx'],
+      exclude: ['node_modules', 'dist'],
+      setupFiles: './src/test/setup.ts',
+    },
+  }),
+);

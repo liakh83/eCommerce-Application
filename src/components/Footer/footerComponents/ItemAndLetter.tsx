@@ -1,5 +1,5 @@
 import { Box, Typography, TextField, Button, Stack } from '@mui/material';
-import { styles } from '@/components/Footer/Footer.styles';
+import { styles } from '@components/Footer/Footer.styles';
 
 const ItemAndLetter = () => {
   return (

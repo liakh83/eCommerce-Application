@@ -9,7 +9,7 @@ export const styles = {
     borderRadius: 1,
     backgroundColor: 'var(--color-light)',
     border: 0.2,
-    borderColor: '#000',
+    borderColor: 'var(--color-dark)',
   },
 
   titleSemiBold: {

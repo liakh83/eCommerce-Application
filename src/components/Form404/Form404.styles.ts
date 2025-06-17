@@ -11,12 +11,14 @@ export const styles = {
       backgroundColor: '#1565c0',
     },
   },
+
   buttonsBox: {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
     margin: '20px',
   },
+
   form404: {
     maxWidth: 500,
     margin: '0 auto',
