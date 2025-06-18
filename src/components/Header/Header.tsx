@@ -14,7 +14,6 @@ import { useGetCartByIdQuery } from '@/api/getCartByIdApi';
 const Header = () => {
   const cartId = useAppSelector((state) => state.cartId.cartId);
   const token = useAppSelector((state) => state.token.token);
-  //   const getCartById = useLazyGetCartByIdQuery()
   const { data } = useGetCartByIdQuery(
     { token, cartId },
     {
