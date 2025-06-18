@@ -21,6 +21,7 @@ export const styles = {
     width: '100%',
     border: '1px solid black',
     borderRadius: '5px',
+    overflow: 'hidden',
   },
 
   footer: {
