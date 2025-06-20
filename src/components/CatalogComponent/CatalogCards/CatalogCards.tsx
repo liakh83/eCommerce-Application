@@ -7,9 +7,9 @@ import { useLazyUpdateCartQuery } from '@/api/updateCartApi';
 import { setProductInCart } from '@/redux/productInCartSlice';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import { AppRoutes } from '@utils/enums/enumRoutes';
-import { useNotifications } from '@toolpad/core/useNotifications';
 import { ErrorMessage } from '@/utils/interfaces/errorMessageInterfaces';
 import { useGetCartByIdQuery } from '@/api/getCartByIdApi';
+import useNotify from '@/utils/notifications';
 
 export const CatalogCards = () => {
   const dispatch = useAppDispatch();
@@ -20,7 +20,7 @@ export const CatalogCards = () => {
   const cartId = useAppSelector((state) => state.cartId.cartId);
   const token = useAppSelector((state) => state.token.token);
   const productInCart = useAppSelector((state) => state.productInCart.productInCart);
-  const notifications = useNotifications();
+  const notify = useNotify();
   const { refetch } = useGetCartByIdQuery({ token, cartId }, { refetchOnMountOrArgChange: true });
 
   const handleClick = (id: string) => {
@@ -55,16 +55,10 @@ export const CatalogCards = () => {
         actions: [{ action: 'addLineItem', productId: id, variantId: 1, quantity: 1 }],
       });
       dispatch(setProductInCart(id));
-      notifications.show('Product added to cart', {
-        severity: 'success',
-        autoHideDuration: 5000,
-      });
+      notify.success('Product added to cart');
       await refetch();
     } catch (error) {
-      notifications.show((error as ErrorMessage).data.message, {
-        severity: 'error',
-        autoHideDuration: 5000,
-      });
+      notify.error((error as ErrorMessage).data.message);
     }
   };
   if (isFetching) {

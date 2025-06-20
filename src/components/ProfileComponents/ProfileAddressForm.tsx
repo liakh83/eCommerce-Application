@@ -9,7 +9,7 @@ import { useOutletContext } from 'react-router-dom';
 import { OutletContextType } from '@interfaces/profileInterfaces';
 import { useUpdateUserProfileMutation } from '@api/updateProfileApi';
 import { mapUserAddressesToForm } from '@/utils/formMappers';
-import { useNotifications } from '@toolpad/core/useNotifications';
+import useNotify from '@/utils/notifications';
 import { ErrorMessage } from '@interfaces/errorMessageInterfaces';
 
 const currencies = [{ value: 'USA' }, { value: 'Canada' }];
@@ -19,7 +19,7 @@ const ProfileAddressForm = () => {
   const [isDisabled, setIsDisabled] = useState(true);
   const [updateUserProfile] = useUpdateUserProfileMutation();
   const [isShippingAddress, setIsShippingAddress] = useState(false);
-  const notifications = useNotifications();
+  const notify = useNotify();
 
   const {
     register,
@@ -124,10 +124,8 @@ const ProfileAddressForm = () => {
       await refetch();
       setIsDisabled(true);
     } catch (error) {
-      notifications.show((error as ErrorMessage).data.message + 'Problem with update.', {
-        severity: 'error',
-        autoHideDuration: 6000,
-      });
+      const message = (error as ErrorMessage).data.message ?? 'Unknown error occurred';
+      notify.error(`${message} Problem with update.`);
     }
   };
 

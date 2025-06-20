@@ -16,8 +16,8 @@ import { setCartId } from '@/redux/cartIdSlice';
 import { clearCart, setProductInCart } from '@/redux/productInCartSlice';
 import { useAppDispatch, useAppSelector } from '@/hooks';
 import { AppRoutes } from '@utils/enums/enumRoutes';
-import { useNotifications } from '@toolpad/core/useNotifications';
 import PasswordInput from '../InputComponents/PasswordInput/PasswordInput';
+import useNotify from '@/utils/notifications';
 
 const currencies = [{ value: 'USA' }, { value: 'Canada' }];
 
@@ -47,7 +47,7 @@ const RegistrationForm = () => {
   const [getLoginTokens] = useLoginTokensMutation();
   const token = useAppSelector((state) => state.token.token);
   const [getCarts] = useLazyGetCartsQuery();
-  const notifications = useNotifications();
+  const notify = useNotify();
 
   const {
     register,
@@ -161,17 +161,12 @@ const RegistrationForm = () => {
         dispatch(setCartId({ cartId: cart?.data?.results[0].id || '' }));
         dispatch(clearCart());
         cart?.data?.results[0].lineItems.forEach((product) => dispatch(setProductInCart(product.productId)));
-        notifications.show('Registration was successful', {
-          severity: 'success',
-          autoHideDuration: 5000,
-        });
+        notify.success('Registration was successful');
         navigate(`/${AppRoutes.MAIN}`);
         return loginResponse;
       } catch (error) {
-        notifications.show((error as ErrorMessage).data.message + 'Log in, or use a different email address.', {
-          severity: 'error',
-          autoHideDuration: 5000,
-        });
+        const message = (error as ErrorMessage).data.message ?? 'Unknown error occurred';
+        notify.error(`${message} Log in, or use a different email address.`);
       }
     };
     handleSignup();

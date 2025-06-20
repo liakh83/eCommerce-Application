@@ -9,16 +9,16 @@ import { useOutletContext } from 'react-router-dom';
 import { useLoginTokensMutation } from '@api/getLoginTokensApi';
 import { setToken } from '@/redux/loginSlice';
 import { useAppDispatch } from '@/hooks';
-import { useNotifications } from '@toolpad/core/useNotifications';
 import { ErrorMessage } from '@/utils/interfaces/errorMessageInterfaces';
 import PasswordInput from '../InputComponents/PasswordInput/PasswordInput';
+import useNotify from '@/utils/notifications';
 
 const ProfilePasswordForm = () => {
   const { userData, token } = useOutletContext<OutletContextType>();
   const [changePassword] = useChangeUserPasswordMutation();
   const [loginTokens] = useLoginTokensMutation();
   const dispatch = useAppDispatch();
-  const notifications = useNotifications();
+  const notify = useNotify();
 
   const {
     register,
@@ -47,16 +47,11 @@ const ProfilePasswordForm = () => {
         password: formData.newPassword,
       }).unwrap();
       dispatch(setToken({ token: loginResponse.access_token }));
-      notifications.show('Registration was successful', {
-        severity: 'success',
-        autoHideDuration: 5000,
-      });
+      notify.success('Registration was successful');
       reset();
     } catch (error) {
-      notifications.show((error as ErrorMessage).data.message + 'Problem with password update.', {
-        severity: 'error',
-        autoHideDuration: 5000,
-      });
+      const message = (error as ErrorMessage).data.message ?? 'Unknown error occurred';
+      notify.error(`${message} Problem with password update.`);
     }
   };
 

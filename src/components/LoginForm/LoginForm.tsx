@@ -10,7 +10,7 @@ import { useNavigate } from 'react-router-dom';
 import { setToken } from '@redux/loginSlice';
 import { ErrorMessage } from '@interfaces/errorMessageInterfaces';
 import { AppRoutes } from '@enums/enumRoutes';
-import { useNotifications } from '@toolpad/core/useNotifications';
+import useNotify from '@/utils/notifications';
 import PasswordInput from '@PasswordInput/PasswordInput';
 import { setBasicToken } from '@/redux/tokenSlice';
 import { useLazyGetCartsQuery } from '@/api/getCartsApi';
@@ -24,7 +24,7 @@ const LoginForm = () => {
   const [loginUser] = useLoginUserMutation();
   const navigate = useNavigate();
   const token = useAppSelector((state) => state.token.token);
-  const notifications = useNotifications();
+  const notify = useNotify();
   const dispatch = useAppDispatch();
 
   const {
@@ -57,10 +57,8 @@ const LoginForm = () => {
       void customer;
       navigate(`/${AppRoutes.MAIN}`);
     } catch (error) {
-      notifications.show((error as ErrorMessage).data.message + 'Please try again or registration.', {
-        severity: 'error',
-        autoHideDuration: 5000,
-      });
+      const message = (error as ErrorMessage).data.message ?? 'Unknown error occurred';
+      notify.success(`${message} Please try again or registration.`);
     }
   };
 
@@ -95,7 +93,7 @@ const LoginForm = () => {
         Sign in
       </Button>
       <Typography component="h3" sx={styles.titleRegular}>
-        Don’t have an account?
+        Don`t have an account?
       </Typography>
       <Link component={RouterLink} to={`/${AppRoutes.REGISTERS}`} sx={styles.linkSignUp}>
         Registration
