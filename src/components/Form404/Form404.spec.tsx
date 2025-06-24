@@ -12,7 +12,7 @@ const Component = () => {
   return (
     <MemoryRouter initialEntries={['/404']}>
       <Routes>
-        <Route path="/404" element={[<Form404 />]} />
+        <Route path="/404" element={<Form404 />} />
         <Route path={AppRoutes.ROOT} element={<div>Main Page</div>} />
         <Route path={AppRoutes.CATALOG} element={<div>Catalog Page</div>} />
       </Routes>

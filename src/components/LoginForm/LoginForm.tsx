@@ -54,8 +54,8 @@ const LoginForm = () => {
       dispatch(setCartId({ cartId: cart?.data?.results[0].id || '' }));
       dispatch(clearCart());
       cart?.data?.results[0].lineItems.forEach((product) => dispatch(setProductInCart(product.productId)));
-      void customer;
       navigate(`/${AppRoutes.MAIN}`);
+      return customer;
     } catch (error) {
       const message = (error as ErrorMessage).data.message ?? 'Unknown error occurred';
       notify.success(`${message} Please try again or registration.`);
