@@ -106,7 +106,7 @@ const ProfileAddressForm = () => {
               streetName: formData.shippingAddressStreet,
               city: formData.shippingAddressCity,
               postalCode: formData.shippingAddressPostalCode,
-              country: formData.shippingAddressCountry.slice(0, 2),
+              country: formData.shippingAddressCountry.slice(0, 2).toUpperCase(),
             },
           },
           {
@@ -116,7 +116,7 @@ const ProfileAddressForm = () => {
               streetName: formData.billingAddressStreet,
               city: formData.billingAddressCity,
               postalCode: formData.billingAddressPostalCode,
-              country: formData.billingAddressCountry.slice(0, 2),
+              country: formData.billingAddressCountry.slice(0, 2).toUpperCase(),
             },
           },
         ],
