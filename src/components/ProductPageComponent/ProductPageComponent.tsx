@@ -141,7 +141,7 @@ const ProductPageComponent = () => {
         <SwiperImage images={images} onClickImage={handleModalOpen} swiperRef={swiperRef} />
       </Box>
       <Box sx={styles.discountedPrice}>{isDiscounted(data.masterData.current.masterVariant.prices[0])}</Box>
-      <Typography>{data?.masterData.current.description?.['en']}</Typography>
+      <Typography>{data?.masterData.current.description?.['en-GB']}</Typography>
       {buttonSelection(id || '')}
       <Dialog open={isModalOpen} onClose={handleModalClose} maxWidth="md">
         <IconButton onClick={handleModalClose} sx={styles.buttonClose} aria-label="close">

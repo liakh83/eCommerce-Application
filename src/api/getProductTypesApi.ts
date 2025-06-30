@@ -32,13 +32,13 @@ const getProductTypesApi = api.injectEndpoints({
         if (userInf.value === 'Sale products') {
           queryParams.append(
             'filter.query',
-            `variants.prices.discounted.discount.id:"7f5f67c8-ec4a-4306-ad92-53c79ff5693d"`,
+            `variants.prices.discounted.discount.id:"2fcb679c-2682-4293-8835-d12d0f851c3d"`,
           );
         }
         if (userInf.brand.length) {
           queryParams.append(
             'filter.query',
-            `variants.attributes.Brand:${userInf.brand.map((element) => `"${element}"`).join(', ')}`,
+            `variants.attributes.brand:${userInf.brand.map((element) => `"${element}"`).join(', ')}`,
           );
         }
         return {

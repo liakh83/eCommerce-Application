@@ -137,7 +137,7 @@ const CatalogComponent = () => {
           <ListItemButton
             sx={styles.listButton}
             selected={`${selectedIndex}` === '0'}
-            onClick={() => handleChangeCategory('988e8af4-b1ea-434a-ba20-e85ad7ecf3b4', 'laptop', '0')}
+            onClick={() => handleChangeCategory('980475ac-f8d3-414a-a727-cfba3c62339b', 'laptop', '0')}
           >
             <ListItemIcon sx={styles.listIcon}>
               <LaptopIcon />
@@ -147,7 +147,7 @@ const CatalogComponent = () => {
           <ListItemButton
             sx={styles.listButton}
             selected={`${selectedIndex}` === '1'}
-            onClick={() => handleChangeCategory('9902e93a-624c-4982-b966-140cac2836c9', 'PK', '1')}
+            onClick={() => handleChangeCategory('4796511b-414a-4959-a0bb-a6ea98672d3b', 'PK', '1')}
           >
             <ListItemIcon sx={styles.listIcon}>
               <PowerSettingsNewIcon />
@@ -157,7 +157,7 @@ const CatalogComponent = () => {
           <ListItemButton
             sx={styles.listButton}
             selected={`${selectedIndex}` === '2'}
-            onClick={() => handleChangeCategory('f7f2b5b2-098d-43e8-b085-56a7f96f486e', 'monitors', '2')}
+            onClick={() => handleChangeCategory('65db26bf-6b7b-4ddc-9027-19e157ee52cb', 'monitors', '2')}
           >
             <ListItemIcon sx={styles.listIcon}>
               <ScreenshotMonitorIcon />

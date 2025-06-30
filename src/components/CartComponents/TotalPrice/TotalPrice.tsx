@@ -29,7 +29,7 @@ const TotalPrice = (data: TotalPriceProps) => {
   const [message, setMessage] = useState('');
   const [updateCart] = useLazyUpdateCartQuery();
   const dispatch = useAppDispatch();
-  const validCode = 'HOT ТЕХНО SUMMER 2025';
+  const validCode = 'HOT SUMMER 2025';
   const discount = data.data?.discountOnTotalPrice?.discountedAmount?.centAmount / 100 || 0;
 
   const [openConfirm, setOpenConfirm] = useState(false);
