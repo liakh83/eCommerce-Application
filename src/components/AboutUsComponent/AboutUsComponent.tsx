@@ -6,6 +6,7 @@ import { members } from './TeamMembersData';
 const AboutUsComponent = () => {
   return (
     <Box sx={styles.container}>
+
       <Typography variant="h3" component="h1" sx={styles.headTitle}>
         Last Breath team
       </Typography>
@@ -14,6 +15,7 @@ const AboutUsComponent = () => {
         Vite. It leverages powerful tools like MUI for responsive UI components, Redux Toolkit and RTK Query for state
         and API management, as well as React Hook Form and Zod for form handling and validation.
       </Typography>
+
       <Typography variant="h6" component="h2" sx={styles.title}>
         Project goals and teamwork
       </Typography>

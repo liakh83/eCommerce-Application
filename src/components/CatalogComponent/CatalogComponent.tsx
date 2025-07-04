@@ -137,6 +137,7 @@ const CatalogComponent = () => {
           <ListItemButton
             sx={styles.listButton}
             selected={`${selectedIndex}` === '0'}
+
             onClick={() => handleChangeCategory('980475ac-f8d3-414a-a727-cfba3c62339b', 'laptop', '0')}
           >
             <ListItemIcon sx={styles.listIcon}>
@@ -157,6 +158,7 @@ const CatalogComponent = () => {
           <ListItemButton
             sx={styles.listButton}
             selected={`${selectedIndex}` === '2'}
+
             onClick={() => handleChangeCategory('65db26bf-6b7b-4ddc-9027-19e157ee52cb', 'monitors', '2')}
           >
             <ListItemIcon sx={styles.listIcon}>

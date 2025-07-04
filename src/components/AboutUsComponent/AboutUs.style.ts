@@ -27,7 +27,6 @@ export const styles = {
   logoContainer: {
     margin: '0 auto',
   },
-
   headTitle: {
     mt: 1,
     fontSize: '2rem',

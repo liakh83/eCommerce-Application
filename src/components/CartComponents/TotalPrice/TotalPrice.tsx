@@ -30,6 +30,7 @@ const TotalPrice = (data: TotalPriceProps) => {
   const [updateCart] = useLazyUpdateCartQuery();
   const dispatch = useAppDispatch();
   const validCode = 'HOT SUMMER 2025';
+
   const discount = data.data?.discountOnTotalPrice?.discountedAmount?.centAmount / 100 || 0;
 
   const [openConfirm, setOpenConfirm] = useState(false);

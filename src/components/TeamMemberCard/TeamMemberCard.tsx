@@ -61,6 +61,7 @@ const TeamMemberCard = ({
           aria-labelledby={`contribution-${githubUsername}`}
           subheader={
             <ListSubheader sx={styles.subTitle} component="h4" id={`contribution-${githubUsername}`}>
+
               Contribution:
             </ListSubheader>
           }

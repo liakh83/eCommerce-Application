@@ -23,7 +23,6 @@ const MainComponent = () => {
             <ContentCopyIcon />
           </IconButton>
         </Box>
-
         <Typography sx={styles.discountCode}>HOT SUMMER 2025</Typography>
       </Box>
     </>
