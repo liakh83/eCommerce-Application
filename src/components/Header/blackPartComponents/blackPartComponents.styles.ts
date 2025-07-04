@@ -4,7 +4,6 @@ export const styles = {
     alignItems: 'center',
     backgroundColor: 'black',
     width: 'fit-content',
-    borderRadius: 1,
   },
 
   contactsContainer: {

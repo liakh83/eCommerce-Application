@@ -41,27 +41,35 @@ const TeamMemberCard = ({
   };
 
   return (
-    <Card sx={styles.cardContainer}>
+    <Card sx={styles.cardContainer} component="article">
       <Avatar sx={styles.avatar} src={avatarSrc} alt={name} />
-      <CardContent sx={styles.cardContent}>
-        <Typography sx={styles.name}>{name}</Typography>
-        <Typography component="h3" onClick={handledToggleRole} sx={styles.role}>
+      <CardContent component="section">
+        <Typography variant="h6" component="h2" sx={styles.name}>
+          {name}
+        </Typography>
+        <Typography variant="subtitle1" component="h3" onClick={handledToggleRole} sx={styles.role}>
           {role}
         </Typography>
         <Collapse in={showRoleInfo}>
-          <Typography variant="body2">{roleDescription}</Typography>
+          <Typography variant="body2" component="p" sx={styles.roleInfo}>
+            {roleDescription}
+          </Typography>
         </Collapse>
         <Typography>{description}</Typography>
         <List
-          aria-labelledby="nested-list-subheader"
+          component="ul"
+          aria-labelledby={`contribution-${githubUsername}`}
           subheader={
-            <ListSubheader component="div" id="nested-list-subheader">
+            <ListSubheader sx={styles.subTitle} component="h4" id={`contribution-${githubUsername}`}>
+
               Contribution:
             </ListSubheader>
           }
         >
           {pages.map((page, index) => (
-            <ListItemText key={index} primary={page} />
+            <li key={index}>
+              <ListItemText primary={page} />
+            </li>
           ))}
         </List>
         <Link href={githubUrl} target="_blank" rel="noopener noreferrer" sx={styles.linkGit}>

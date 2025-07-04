@@ -55,7 +55,7 @@ const Avatars = () => {
           <Box role="presentation" onClick={toggleDrawer(false)}>
             <List sx={styles.navList}>
               <Box sx={styles.bigAvatarBox}>
-                <Avatar alt="User Avatar" src="/avatar-no-authorizated.png" sx={styles.bigAvatar} />
+                <Avatar alt="User Avatar" src="/avatar-no-authorizated.svg" sx={styles.bigAvatar} />
               </Box>
               <Button component={NavLink} to={`/${AppRoutes.PROFILE}`} variant="contained" sx={styles.navButtons}>
                 Profile

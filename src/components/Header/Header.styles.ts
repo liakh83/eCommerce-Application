@@ -27,8 +27,10 @@ export const styles = {
   whitePart: {
     height: '92px',
     background: '#fff',
-    width: '95%',
+    maxWidth: '1440px',
+    width: '100%',
     display: 'flex',
+    padding: '0 8px 0',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
@@ -69,8 +71,8 @@ export const styles = {
 
   usersButtons: {
     display: 'flex',
-    minWidth: '12%',
-    justifyContent: 'space-between',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 
   burgerMenu: {

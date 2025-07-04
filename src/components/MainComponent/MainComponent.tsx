@@ -3,7 +3,7 @@ import { styles } from './MainComponent.style';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 
 const MainComponent = () => {
-  const discountCode = 'HOT ТЕХНО SUMMER 2025';
+  const discountCode = 'HOT SUMMER 2025';
 
   return (
     <>
@@ -23,8 +23,7 @@ const MainComponent = () => {
             <ContentCopyIcon />
           </IconButton>
         </Box>
-
-        <Typography sx={styles.discountCode}>HOT ТЕХНО SUMMER 2025</Typography>
+        <Typography sx={styles.discountCode}>HOT SUMMER 2025</Typography>
       </Box>
     </>
   );
